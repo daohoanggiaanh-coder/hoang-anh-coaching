@@ -890,6 +890,1766 @@
     "Cong lưng khi cúi",
     "Đầu gối dậm sàn"
    ]
+  },
+  "bb_back_squat": {
+   "meo": "Đòn đặt trên cầu vai, siết bụng trước khi xuống, ngồi giữa hai gót tới đùi song song sàn.",
+   "loi": [
+    "Lưng dưới cong ở đáy",
+    "Gối sụp vào trong",
+    "Nhấc gót, dồn lực mũi chân"
+   ],
+   "anh": "Barbell_Squat",
+   "gan_dung": false
+  },
+  "bb_front_squat": {
+   "meo": "Đòn tựa trên vai trước, khuỷu tay nâng cao, giữ thân thẳng đứng suốt động tác.",
+   "loi": [
+    "Khuỷu tay rơi xuống làm đòn tuột",
+    "Đổ người về trước",
+    "Ngồi nông"
+   ],
+   "anh": "Front_Barbell_Squat",
+   "gan_dung": false
+  },
+  "smith_front_squat": {
+   "meo": "Thanh Smith tựa vai trước, chân đặt ngay dưới thanh, thân thẳng đứng, ngồi sâu.",
+   "loi": [
+    "Chân đặt quá xa phía trước",
+    "Khuỷu tay thấp",
+    "Gối khép vào"
+   ],
+   "anh": "Front_Barbell_Squat",
+   "gan_dung": true
+  },
+  "hack_squat": {
+   "meo": "Lưng áp sát đệm, chân rộng bằng vai giữa bàn đạp, hạ tới gối khoảng 90° rồi đạp cả bàn chân.",
+   "loi": [
+    "Mông nhấc khỏi đệm ở đáy",
+    "Khoá cứng gối khi đứng",
+    "Gối sụp vào trong"
+   ],
+   "anh": "Hack_Squat",
+   "gan_dung": false
+  },
+  "db_sumo_squat": {
+   "meo": "Chân rộng, mũi chân xoay ngoài, cầm 1 tạ thả giữa hai chân, gối mở theo mũi chân.",
+   "loi": [
+    "Gối khép vào",
+    "Gập lưng",
+    "Tạ đánh đung đưa"
+   ],
+   "anh": "Plie_Dumbbell_Squat",
+   "gan_dung": false
+  },
+  "db_goblet_heel": {
+   "meo": "Kê gót lên bánh tạ hoặc bục thấp, ôm tạ sát ngực, gối đi xa về trước để dồn vào đùi trước.",
+   "loi": [
+    "Thân đổ về trước",
+    "Ngồi nông",
+    "Tạ rời xa ngực"
+   ],
+   "anh": "Goblet_Squat",
+   "gan_dung": true
+  },
+  "kb_goblet": {
+   "meo": "Cầm hai bên quai kettlebell sát ngực, khuỷu tay đi vào giữa hai gối khi ngồi xuống.",
+   "loi": [
+    "Tạ kéo người đổ trước",
+    "Lưng cong ở đáy",
+    "Gót nhấc lên"
+   ],
+   "anh": "Goblet_Squat",
+   "gan_dung": true
+  },
+  "db_squat": {
+   "meo": "Hai tạ thả dọc thân, mắt nhìn thẳng, ngồi xuống như ngồi ghế, đứng lên bằng cả bàn chân.",
+   "loi": [
+    "Gối sụp vào trong",
+    "Cúi đầu cong lưng",
+    "Tạ đập vào đùi"
+   ],
+   "anh": "Dumbbell_Squat",
+   "gan_dung": false
+  },
+  "box_squat": {
+   "meo": "Ngồi chạm nhẹ ghế phía sau rồi đứng lên ngay, không thả lỏng người trên ghế — dùng để tập đúng độ sâu.",
+   "loi": [
+    "Ngồi phịch xuống ghế",
+    "Dùng đà bật lên",
+    "Gối khép vào"
+   ],
+   "anh": "Dumbbell_Squat_To_A_Bench",
+   "gan_dung": false
+  },
+  "bw_squat": {
+   "meo": "Tay đưa ra trước giữ thăng bằng, đẩy hông ra sau, ngồi sâu nhất có thể mà lưng vẫn thẳng.",
+   "loi": [
+    "Nhấc gót",
+    "Gối sụp vào trong",
+    "Cong lưng ở đáy"
+   ],
+   "anh": "Bodyweight_Squat",
+   "gan_dung": false
+  },
+  "leg_press_narrow": {
+   "meo": "Chân hẹp bằng hông, đặt thấp trên bàn đạp để dồn vào đùi trước, hạ có kiểm soát.",
+   "loi": [
+    "Mông bật khỏi ghế ở đáy",
+    "Khoá cứng gối",
+    "Đẩy bằng mũi chân"
+   ],
+   "anh": "Narrow_Stance_Leg_Press",
+   "gan_dung": false
+  },
+  "sl_leg_press": {
+   "meo": "Một chân giữa bàn đạp, chân kia đặt xuống sàn, tạ nhẹ hơn nhiều so với 2 chân.",
+   "loi": [
+    "Hông xoay lệch",
+    "Hạ quá sâu làm mông bật",
+    "Gối sụp vào"
+   ],
+   "anh": "Leg_Press",
+   "gan_dung": true
+  },
+  "smith_squat_pause": {
+   "meo": "Ngồi xuống đáy, dừng hẳn 2 giây vẫn siết bụng, rồi đứng lên mạnh.",
+   "loi": [
+    "Thả lỏng người khi dừng",
+    "Ngồi nông để dễ dừng",
+    "Bật nảy thay vì dừng"
+   ],
+   "anh": "Smith_Machine_Squat",
+   "gan_dung": true
+  },
+  "bb_sumo_deadlift": {
+   "meo": "Chân rất rộng, tay nắm trong chân, ép gối mở ra, đẩy sàn bằng chân rồi mới duỗi hông.",
+   "loi": [
+    "Hông bật lên trước ngực",
+    "Gối khép vào",
+    "Cong lưng khi kéo"
+   ],
+   "anh": "Sumo_Deadlift",
+   "gan_dung": false
+  },
+  "trap_bar_deadlift": {
+   "meo": "Đứng giữa đòn lục giác, ngồi xuống nắm tay cầm, ngực mở, đứng lên đẩy sàn bằng cả bàn chân.",
+   "loi": [
+    "Cong lưng ở đầu kéo",
+    "Ngửa người quá đà khi khoá",
+    "Gối khép vào"
+   ],
+   "anh": "Trap_Bar_Deadlift",
+   "gan_dung": false
+  },
+  "db_deadlift": {
+   "meo": "Hai tạ sát chân, đẩy hông ra sau, gối hơi chùng, lưng thẳng, đứng lên bằng cách đẩy hông tới trước.",
+   "loi": [
+    "Tạ rời xa chân",
+    "Cong lưng",
+    "Ngửa người khi đứng thẳng"
+   ],
+   "anh": "Stiff-Legged_Dumbbell_Deadlift",
+   "gan_dung": true
+  },
+  "db_sumo_deadlift": {
+   "meo": "Chân rộng, cầm 1 tạ dọc giữa hai chân, lưng thẳng, đứng lên bằng mông và đùi trong.",
+   "loi": [
+    "Gối khép vào",
+    "Cong lưng",
+    "Tạ đập xuống sàn"
+   ],
+   "anh": "Plie_Dumbbell_Squat",
+   "gan_dung": true
+  },
+  "kb_deadlift": {
+   "meo": "Kettlebell đặt giữa hai bàn chân, đẩy hông ra sau nắm quai, đứng lên siết mông.",
+   "loi": [
+    "Cong lưng",
+    "Kéo bằng tay",
+    "Đứng ngửa người"
+   ],
+   "anh": "Kettlebell_Dead_Clean",
+   "gan_dung": true
+  },
+  "smith_rdl": {
+   "meo": "Thanh đi sát đùi, đẩy hông ra sau tới khi căng đùi sau, gối hơi chùng, lưng thẳng.",
+   "loi": [
+    "Cong lưng để xuống sâu",
+    "Gối gập thành squat",
+    "Thanh rời xa đùi"
+   ],
+   "anh": "Smith_Machine_Stiff-Legged_Deadlift",
+   "gan_dung": false
+  },
+  "sl_rdl": {
+   "meo": "Đứng một chân, chân sau duỗi thẳng theo thân như bập bênh, hông vuông với sàn.",
+   "loi": [
+    "Hông mở xoay ngang",
+    "Cong lưng",
+    "Mất thăng bằng vì đi quá nhanh"
+   ],
+   "anh": "Kettlebell_One-Legged_Deadlift",
+   "gan_dung": true
+  },
+  "good_morning": {
+   "meo": "Đòn trên cầu vai, gối hơi chùng, đẩy hông ra sau cúi tới khi căng đùi sau, lưng luôn thẳng.",
+   "loi": [
+    "Cong lưng",
+    "Tạ quá nặng",
+    "Cúi quá sâu khi đùi sau chưa đủ dẻo"
+   ],
+   "anh": "Good_Morning",
+   "gan_dung": false
+  },
+  "db_hip_thrust": {
+   "meo": "Vai tựa ghế, tạ đặt trên hông, cằm thu, đẩy hông lên tới thân thẳng, siết mông 1 giây.",
+   "loi": [
+    "Ưỡn lưng dưới thay vì siết mông",
+    "Bàn chân quá xa",
+    "Đẩy bằng mũi chân"
+   ],
+   "anh": "Barbell_Hip_Thrust",
+   "gan_dung": true
+  },
+  "smith_hip_thrust": {
+   "meo": "Thanh Smith đặt ngang hông (lót đệm), vai tựa ghế, đẩy hông lên và giữ đỉnh 1 giây.",
+   "loi": [
+    "Ưỡn lưng ở đỉnh",
+    "Gót quá gần mông",
+    "Hạ không kiểm soát"
+   ],
+   "anh": "Smith_Machine_Hip_Raise",
+   "gan_dung": true
+  },
+  "bb_glute_bridge": {
+   "meo": "Nằm sàn, đòn trên hông, gót gần mông, đẩy hông lên siết mông rồi hạ chậm.",
+   "loi": [
+    "Ưỡn lưng dưới",
+    "Đẩy bằng mũi chân",
+    "Gối mở hoặc khép quá mức"
+   ],
+   "anh": "Barbell_Glute_Bridge",
+   "gan_dung": false
+  },
+  "db_glute_bridge": {
+   "meo": "Nằm sàn, tạ đơn đặt trên hông, đẩy hông lên siết mông, giữ 1 giây ở đỉnh.",
+   "loi": [
+    "Ưỡn lưng thay vì siết mông",
+    "Bàn chân quá xa",
+    "Hạ phịch xuống"
+   ],
+   "anh": "Barbell_Glute_Bridge",
+   "gan_dung": true
+  },
+  "back_ext_45": {
+   "meo": "Ôm bánh tạ trước ngực, lưng hơi tròn, mũi chân xoay ngoài, đẩy hông vào đệm bằng sức mông.",
+   "loi": [
+    "Ngửa quá đà ở đỉnh",
+    "Kéo bằng lưng dưới",
+    "Đi quá nhanh"
+   ],
+   "anh": "Hyperextensions_Back_Extensions",
+   "gan_dung": true
+  },
+  "reverse_hyper": {
+   "meo": "Nằm sấp, hông ở mép ghế, nâng hai chân thẳng ra sau bằng mông, hạ có kiểm soát.",
+   "loi": [
+    "Văng chân bằng đà",
+    "Ưỡn lưng quá mức",
+    "Gập gối"
+   ],
+   "anh": "Reverse_Hyperextension",
+   "gan_dung": false
+  },
+  "cable_rdl": {
+   "meo": "Đứng quay mặt vào cáp thấp, đẩy hông ra sau giữ lưng thẳng, đứng lên siết mông.",
+   "loi": [
+    "Cong lưng",
+    "Gập gối thành squat",
+    "Đứng quá gần máy"
+   ],
+   "anh": "Cable_Deadlifts",
+   "gan_dung": true
+  },
+  "bw_reverse_lunge": {
+   "meo": "Bước một chân ra sau, hạ thẳng xuống tới hai gối khoảng 90°, đẩy gót trước để đứng lên.",
+   "loi": [
+    "Thân đổ về trước",
+    "Gối trước sụp vào",
+    "Bước quá ngắn"
+   ],
+   "anh": "Bodyweight_Walking_Lunge",
+   "gan_dung": true
+  },
+  "bw_split_squat": {
+   "meo": "Đứng tư thế chân trước – sau cố định, hạ thẳng người xuống rồi lên, không bước.",
+   "loi": [
+    "Gối sau đập xuống sàn",
+    "Thân nghiêng",
+    "Dồn lực chân sau"
+   ],
+   "anh": "Split_Squats",
+   "gan_dung": false
+  },
+  "bw_stepup": {
+   "meo": "Đặt cả bàn chân lên bục, đẩy gót chân trên để bước lên, hạ chậm.",
+   "loi": [
+    "Bật chân dưới lấy đà",
+    "Gối sụp vào trong",
+    "Bục quá cao"
+   ],
+   "anh": "Dumbbell_Step_Ups",
+   "gan_dung": true
+  },
+  "db_split_squat": {
+   "meo": "Hai tạ thả dọc thân, chân cố định, hạ thẳng người tới gối sau gần chạm sàn.",
+   "loi": [
+    "Gối trước sụp vào",
+    "Thân đổ trước",
+    "Bước quá hẹp mất thăng bằng"
+   ],
+   "anh": "Split_Squat_with_Dumbbells",
+   "gan_dung": false
+  },
+  "db_forward_lunge": {
+   "meo": "Bước dài ra trước, hạ thẳng xuống, đẩy gót chân trước để lùi về vị trí.",
+   "loi": [
+    "Gối trước vượt quá xa mũi chân làm đau gối",
+    "Thân đổ",
+    "Bước quá ngắn"
+   ],
+   "anh": "Dumbbell_Lunges",
+   "gan_dung": false
+  },
+  "db_lateral_lunge": {
+   "meo": "Bước ngang rộng, ngồi xuống một bên đẩy hông ra sau, chân kia duỗi thẳng.",
+   "loi": [
+    "Gối sụp vào trong",
+    "Cong lưng",
+    "Nhấc gót chân ngồi"
+   ],
+   "anh": "Barbell_Side_Split_Squat",
+   "gan_dung": true
+  },
+  "smith_reverse_lunge": {
+   "meo": "Thanh trên vai, bước một chân ra sau, hạ thẳng, đẩy gót chân trước đứng lên.",
+   "loi": [
+    "Bước quá ngắn",
+    "Thân nghiêng",
+    "Gối trước sụp vào"
+   ],
+   "anh": "Smith_Single-Leg_Split_Squat",
+   "gan_dung": true
+  },
+  "smith_split_squat": {
+   "meo": "Chân cố định tư thế trước – sau dưới thanh Smith, hạ thẳng người xuống rồi lên.",
+   "loi": [
+    "Đứng lệch thanh",
+    "Dồn chân sau",
+    "Gối trước sụp vào"
+   ],
+   "anh": "Smith_Single-Leg_Split_Squat",
+   "gan_dung": false
+  },
+  "smith_bulgarian": {
+   "meo": "Mu bàn chân sau gác ghế, chân trước đặt đủ xa, hạ thẳng xuống dưới thanh Smith.",
+   "loi": [
+    "Chân trước quá gần ghế",
+    "Đẩy bằng chân sau",
+    "Hông xoay lệch"
+   ],
+   "anh": "Smith_Single-Leg_Split_Squat",
+   "gan_dung": true
+  },
+  "bb_reverse_lunge": {
+   "meo": "Đòn trên vai, bước lùi một chân, hạ thẳng xuống, siết bụng giữ thân vững.",
+   "loi": [
+    "Thân lắc ngang",
+    "Bước quá ngắn",
+    "Gối trước sụp vào"
+   ],
+   "anh": "Barbell_Lunge",
+   "gan_dung": true
+  },
+  "db_deficit_lunge": {
+   "meo": "Đứng trên bục thấp, bước lùi xuống sàn để hạ sâu hơn, đẩy gót chân trên bục để lên.",
+   "loi": [
+    "Bục quá cao",
+    "Thân đổ trước",
+    "Mất thăng bằng do đi nhanh"
+   ],
+   "anh": "Elevated_Back_Lunge",
+   "gan_dung": false
+  },
+  "pistol_squat": {
+   "meo": "Chân kia duỗi thẳng ra trước, tay đưa trước, ngồi xuống một chân có kiểm soát (có thể bám cột).",
+   "loi": [
+    "Gót nhấc lên",
+    "Gối sụp vào",
+    "Rơi phịch ở đáy"
+   ],
+   "anh": "Kettlebell_Pistol_Squat",
+   "gan_dung": true
+  },
+  "skater_squat": {
+   "meo": "Một chân, chân kia gập ra sau, hạ tới gối sau chạm nhẹ đệm, thân hơi đổ trước.",
+   "loi": [
+    "Đập gối xuống sàn",
+    "Gối trụ sụp vào",
+    "Dùng đà bật lên"
+   ],
+   "anh": "Single-Leg_High_Box_Squat",
+   "gan_dung": true
+  },
+  "knee_push_up": {
+   "meo": "Chống gối, thân thẳng từ đầu tới gối, hạ ngực gần sàn, khuỷu tay khoảng 45° so với thân.",
+   "loi": [
+    "Võng hông",
+    "Nhô mông lên",
+    "Khuỷu tay bè ngang 90°"
+   ],
+   "anh": "Pushups",
+   "gan_dung": true
+  },
+  "incline_push_up": {
+   "meo": "Tay chống ghế hoặc thanh Smith, thân thẳng như tấm ván, hạ ngực chạm mép ghế.",
+   "loi": [
+    "Võng hông",
+    "Đầu cúi trước",
+    "Hạ nửa chừng"
+   ],
+   "anh": "Incline_Push-Up",
+   "gan_dung": false
+  },
+  "decline_push_up": {
+   "meo": "Chân gác ghế, tay rộng hơn vai, siết bụng mông, hạ ngực gần sàn.",
+   "loi": [
+    "Võng lưng",
+    "Đầu chúi xuống",
+    "Khuỷu bè ngang"
+   ],
+   "anh": "Push-Ups_With_Feet_Elevated",
+   "gan_dung": false
+  },
+  "smith_bench": {
+   "meo": "Nằm sao cho thanh hạ chạm giữa ngực, bả vai ép ra sau, đẩy thẳng lên.",
+   "loi": [
+    "Thanh chạm cổ hoặc bụng",
+    "Nhấc mông",
+    "Khuỷu bè 90°"
+   ],
+   "anh": "Smith_Machine_Bench_Press",
+   "gan_dung": false
+  },
+  "smith_incline": {
+   "meo": "Ghế dốc 30°, thanh hạ chạm ngực trên, bả vai ép ra sau xuống dưới.",
+   "loi": [
+    "Ghế quá dốc thành bài vai",
+    "Nhún vai",
+    "Bật thanh khỏi ngực"
+   ],
+   "anh": "Smith_Machine_Incline_Bench_Press",
+   "gan_dung": false
+  },
+  "decline_bench": {
+   "meo": "Móc chân chắc, thanh hạ chạm ngực dưới, đẩy thẳng lên có kiểm soát.",
+   "loi": [
+    "Hạ thanh lên cổ",
+    "Bật nảy thanh",
+    "Không móc chân chặt"
+   ],
+   "anh": "Decline_Barbell_Bench_Press",
+   "gan_dung": false
+  },
+  "db_decline_bench": {
+   "meo": "Ghế dốc xuống nhẹ, hai tạ hạ ngang ngực dưới, đẩy chụm lên trên.",
+   "loi": [
+    "Tạ rơi ngang hông",
+    "Khuỷu bè",
+    "Đi quá nhanh"
+   ],
+   "anh": "Decline_Dumbbell_Bench_Press",
+   "gan_dung": false
+  },
+  "close_grip_bench": {
+   "meo": "Tay rộng bằng vai, khuỷu sát thân, thanh hạ chạm ngực dưới — dồn vào tay sau.",
+   "loi": [
+    "Tay quá hẹp đau cổ tay",
+    "Khuỷu bè ra",
+    "Bật thanh khỏi ngực"
+   ],
+   "anh": "Close-Grip_Barbell_Bench_Press",
+   "gan_dung": false
+  },
+  "db_floor_press": {
+   "meo": "Nằm sàn, hạ tạ tới khi khuỷu chạm sàn nhẹ, dừng 1 giây rồi đẩy lên.",
+   "loi": [
+    "Đập khuỷu xuống sàn",
+    "Khuỷu bè 90°",
+    "Dùng đà nảy"
+   ],
+   "anh": "Dumbbell_Floor_Press",
+   "gan_dung": false
+  },
+  "db_squeeze_press": {
+   "meo": "Ép hai tạ vào nhau suốt động tác, hạ xuống ngực, đẩy lên vẫn giữ ép.",
+   "loi": [
+    "Thả lỏng hai tạ",
+    "Hạ quá nhanh",
+    "Nhấc mông"
+   ],
+   "anh": "Close-Grip_Dumbbell_Press",
+   "gan_dung": true
+  },
+  "incline_chest_press": {
+   "meo": "Chỉnh ghế để tay cầm ngang ngực trên, bả vai ép vào đệm, đẩy không khoá cứng khuỷu.",
+   "loi": [
+    "Nhún vai",
+    "Lưng rời đệm",
+    "Khoá cứng khuỷu"
+   ],
+   "anh": "Leverage_Incline_Chest_Press",
+   "gan_dung": false
+  },
+  "cable_chest_press": {
+   "meo": "Đứng tấn trước – sau, siết bụng, đẩy hai tay cầm ra trước và hơi chụm lại.",
+   "loi": [
+    "Thân đổ theo cáp",
+    "Ưỡn lưng",
+    "Vai nhô lên"
+   ],
+   "anh": "Standing_Cable_Chest_Press",
+   "gan_dung": false
+  },
+  "assisted_dips": {
+   "meo": "Chọn mức hỗ trợ đủ, thân hơi đổ trước, hạ tới vai ngang khuỷu rồi đẩy lên.",
+   "loi": [
+    "Hạ quá sâu đau vai",
+    "Nhún vai",
+    "Khuỷu bè quá rộng"
+   ],
+   "anh": "Dip_Machine",
+   "gan_dung": true
+  },
+  "dips": {
+   "meo": "Thân hơi đổ trước, hạ có kiểm soát tới vai ngang khuỷu, đẩy lên không khoá cứng.",
+   "loi": [
+    "Hạ quá sâu",
+    "Vai nhô lên tai",
+    "Đung đưa chân lấy đà"
+   ],
+   "anh": "Dips_-_Chest_Version",
+   "gan_dung": false
+  },
+  "chest_supported_row": {
+   "meo": "Nằm sấp ghế dốc, kéo tạ về hông, ép bả vai lại ở đỉnh, hạ duỗi hết tay.",
+   "loi": [
+    "Nhấc ngực khỏi ghế",
+    "Kéo bằng tay",
+    "Nhún vai"
+   ],
+   "anh": "Dumbbell_Incline_Row",
+   "gan_dung": false
+  },
+  "db_bent_row": {
+   "meo": "Gập hông khoảng 45°, lưng thẳng, kéo hai tạ về phía hông, khuỷu sát thân.",
+   "loi": [
+    "Cong lưng",
+    "Đứng thẳng dần lên",
+    "Giật tạ bằng đà"
+   ],
+   "anh": "Bent_Over_Two-Dumbbell_Row",
+   "gan_dung": false
+  },
+  "smith_row": {
+   "meo": "Gập hông, lưng thẳng, kéo thanh Smith về rốn, ép bả vai ở đỉnh.",
+   "loi": [
+    "Cong lưng",
+    "Kéo lên ngực",
+    "Dùng hông nhún"
+   ],
+   "anh": "Smith_Machine_Bent_Over_Row",
+   "gan_dung": false
+  },
+  "tbar_row": {
+   "meo": "Gập hông, ngực mở, kéo tay cầm về sát bụng, hạ có kiểm soát.",
+   "loi": [
+    "Cong lưng",
+    "Giật bằng đà",
+    "Đứng quá thẳng"
+   ],
+   "anh": "T-Bar_Row_with_Handle",
+   "gan_dung": false
+  },
+  "pendlay_row": {
+   "meo": "Thân gần song song sàn, mỗi lần kéo đòn từ sàn lên chạm bụng dưới thật dứt khoát.",
+   "loi": [
+    "Nhấc thân theo đòn",
+    "Cong lưng",
+    "Không đặt đòn xuống sàn mỗi lần"
+   ],
+   "anh": "Bent_Over_Barbell_Row",
+   "gan_dung": true
+  },
+  "meadows_row": {
+   "meo": "Đứng ngang đầu đòn, tay nắm phần dày, kéo khuỷu lên cao về sau.",
+   "loi": [
+    "Xoay thân lấy đà",
+    "Cong lưng",
+    "Nhún vai"
+   ],
+   "anh": "Bent_Over_One-Arm_Long_Bar_Row",
+   "gan_dung": true
+  },
+  "machine_row": {
+   "meo": "Ngực tựa đệm, kéo tay cầm về sau ép bả vai, hạ duỗi hết tay.",
+   "loi": [
+    "Ngả người ra sau",
+    "Nhún vai",
+    "Kéo nửa chừng"
+   ],
+   "anh": "Leverage_Iso_Row",
+   "gan_dung": false
+  },
+  "cable_row_single": {
+   "meo": "Ngồi thẳng, kéo một tay về hông, cho vai duỗi ra trước khi thả.",
+   "loi": [
+    "Xoay thân kéo",
+    "Ngả lưng",
+    "Nhún vai"
+   ],
+   "anh": "Seated_One-arm_Cable_Pulley_Rows",
+   "gan_dung": false
+  },
+  "cable_wide_row": {
+   "meo": "Tay cầm thanh rộng, kéo về ngực dưới, khuỷu mở ngang để dồn lưng trên.",
+   "loi": [
+    "Ngả lưng ra sau",
+    "Giật bằng đà",
+    "Nhún vai"
+   ],
+   "anh": "Seated_Cable_Rows",
+   "gan_dung": true
+  },
+  "trx_row": {
+   "meo": "Thân thẳng như tấm ván, kéo ngực lên tay cầm, ép bả vai. Đứng càng thẳng càng dễ.",
+   "loi": [
+    "Võng hông",
+    "Kéo bằng tay",
+    "Thả rơi người"
+   ],
+   "anh": "Suspended_Row",
+   "gan_dung": false
+  },
+  "band_row": {
+   "meo": "Ngồi duỗi chân, dây vòng qua bàn chân, kéo về hông ép bả vai.",
+   "loi": [
+    "Ngả lưng",
+    "Nhún vai",
+    "Thả dây bật lại"
+   ],
+   "anh": "Seated_Cable_Rows",
+   "gan_dung": true
+  },
+  "kb_row": {
+   "meo": "Một tay chống ghế, lưng thẳng, kéo kettlebell về hông, hạ duỗi hết tay.",
+   "loi": [
+    "Xoay thân",
+    "Kéo lên vai",
+    "Cong lưng"
+   ],
+   "anh": "One-Arm_Kettlebell_Row",
+   "gan_dung": false
+  },
+  "wide_lat_pulldown": {
+   "meo": "Tay rộng hơn vai, ngực ưỡn nhẹ, kéo thanh xuống ngực trên bằng khuỷu tay.",
+   "loi": [
+    "Kéo ra sau gáy",
+    "Ngả người quá nhiều",
+    "Nhún vai"
+   ],
+   "anh": "Wide-Grip_Lat_Pulldown",
+   "gan_dung": false
+  },
+  "close_grip_pulldown": {
+   "meo": "Tay cầm tam giác, kéo xuống ngực, khuỷu sát thân đi xuống hông.",
+   "loi": [
+    "Gập thân lấy đà",
+    "Kéo nửa chừng",
+    "Nhún vai"
+   ],
+   "anh": "Close-Grip_Front_Lat_Pulldown",
+   "gan_dung": false
+  },
+  "reverse_pulldown": {
+   "meo": "Tay ngửa rộng bằng vai, kéo thanh xuống ngực trên, khuỷu kéo về hông.",
+   "loi": [
+    "Ngả ra sau quá nhiều",
+    "Kéo bằng tay trước",
+    "Thả rơi thanh"
+   ],
+   "anh": "Underhand_Cable_Pulldowns",
+   "gan_dung": false
+  },
+  "single_arm_pulldown": {
+   "meo": "Kéo một tay xuống hông, cho xô duỗi dài khi thả lên.",
+   "loi": [
+    "Xoay thân",
+    "Kéo nửa chừng",
+    "Nhún vai"
+   ],
+   "anh": "One_Arm_Lat_Pulldown",
+   "gan_dung": false
+  },
+  "kneeling_pulldown": {
+   "meo": "Quỳ trước cáp cao, siết bụng, kéo tay cầm xuống ngực bằng khuỷu tay.",
+   "loi": [
+    "Ngả người",
+    "Nhún vai",
+    "Gập thân lấy đà"
+   ],
+   "anh": "Kneeling_High_Pulley_Row",
+   "gan_dung": true
+  },
+  "straight_arm_pulldown": {
+   "meo": "Tay gần thẳng, hông hơi gập, kéo thanh từ ngang mặt xuống đùi bằng xô.",
+   "loi": [
+    "Gập khuỷu thành bài tay sau",
+    "Gập thân lấy đà",
+    "Nhún vai"
+   ],
+   "anh": "Straight-Arm_Pulldown",
+   "gan_dung": false
+  },
+  "db_pullover": {
+   "meo": "Nằm ghế, ôm một tạ, đưa qua đầu tới khi căng xô rồi kéo về ngang ngực, khuỷu hơi chùng.",
+   "loi": [
+    "Hạ quá sâu đau vai",
+    "Gập khuỷu nhiều",
+    "Ưỡn lưng"
+   ],
+   "anh": "Straight-Arm_Dumbbell_Pullover",
+   "gan_dung": false
+  },
+  "band_pullup": {
+   "meo": "Dây vòng qua gối hoặc bàn chân, kéo cằm qua xà, hạ chậm tới duỗi tay.",
+   "loi": [
+    "Đung đưa lấy đà",
+    "Kéo nửa chừng",
+    "Thả rơi"
+   ],
+   "anh": "Band_Assisted_Pull-Up",
+   "gan_dung": false
+  },
+  "negative_pullup": {
+   "meo": "Bước lên ghế để ở tư thế cằm qua xà, hạ người thật chậm 3–5 giây tới duỗi tay.",
+   "loi": [
+    "Rơi nhanh",
+    "Hạ nửa chừng",
+    "Nhún vai"
+   ],
+   "anh": "Pullups",
+   "gan_dung": true
+  },
+  "chin_up": {
+   "meo": "Tay ngửa rộng bằng vai, kéo ngực về xà, hạ có kiểm soát tới gần duỗi tay.",
+   "loi": [
+    "Đung đưa",
+    "Kéo cằm với lên",
+    "Nửa động tác"
+   ],
+   "anh": "Chin-Up",
+   "gan_dung": false
+  },
+  "bb_ohp": {
+   "meo": "Đứng siết bụng mông, đẩy đòn thẳng lên, đưa đầu ra sau nhẹ cho thanh đi qua rồi đầu về giữa.",
+   "loi": [
+    "Ưỡn lưng dưới",
+    "Thanh đi vòng xa mặt",
+    "Nhún gối lấy đà"
+   ],
+   "anh": "Standing_Military_Press",
+   "gan_dung": false
+  },
+  "standing_db_press": {
+   "meo": "Đứng siết bụng mông, đẩy hai tạ thẳng lên trên đầu, không ưỡn lưng.",
+   "loi": [
+    "Ưỡn lưng",
+    "Dùng gối nhún",
+    "Hạ tạ quá thấp"
+   ],
+   "anh": "Standing_Dumbbell_Press",
+   "gan_dung": false
+  },
+  "arnold_press": {
+   "meo": "Bắt đầu lòng bàn tay hướng vào mặt, vừa đẩy lên vừa xoay ra ngoài.",
+   "loi": [
+    "Xoay quá nhanh",
+    "Ưỡn lưng",
+    "Khoá cứng khuỷu"
+   ],
+   "anh": "Arnold_Dumbbell_Press",
+   "gan_dung": false
+  },
+  "db_push_press": {
+   "meo": "Nhún gối nhẹ rồi bật hông đẩy tạ lên, khoá tay trên đầu, hạ có kiểm soát.",
+   "loi": [
+    "Nhún quá sâu như squat",
+    "Ưỡn lưng",
+    "Không khoá tay"
+   ],
+   "anh": "Push_Press",
+   "gan_dung": true
+  },
+  "landmine_press": {
+   "meo": "Một đầu đòn cố định, cầm đầu kia trước vai, đẩy chéo lên trước, siết bụng.",
+   "loi": [
+    "Xoay thân",
+    "Ưỡn lưng",
+    "Nhún vai"
+   ],
+   "anh": "Landmine_Linear_Jammer",
+   "gan_dung": true
+  },
+  "half_kneeling_press": {
+   "meo": "Quỳ một gối, siết mông bên quỳ, đẩy tạ một tay thẳng lên trên.",
+   "loi": [
+    "Nghiêng thân",
+    "Ưỡn lưng",
+    "Hông chùng"
+   ],
+   "anh": "Dumbbell_One-Arm_Shoulder_Press",
+   "gan_dung": true
+  },
+  "pike_push_up": {
+   "meo": "Thân gập chữ V, hông cao, hạ đầu về phía trước tay rồi đẩy lên — tay rộng bằng vai.",
+   "loi": [
+    "Đầu cúi thẳng xuống",
+    "Khuỷu bè",
+    "Hông thấp thành chống đẩy thường"
+   ],
+   "anh": "Handstand_Push-Ups",
+   "gan_dung": true
+  },
+  "cable_shoulder_press": {
+   "meo": "Ngồi tựa ghế giữa hai cáp, đẩy tay cầm thẳng lên trên đầu.",
+   "loi": [
+    "Ưỡn lưng",
+    "Nhún vai",
+    "Khoá cứng khuỷu"
+   ],
+   "anh": "Seated_Cable_Shoulder_Press",
+   "gan_dung": false
+  },
+  "band_ohp": {
+   "meo": "Đứng lên dây, đẩy tay cầm lên trên đầu, siết bụng.",
+   "loi": [
+    "Ưỡn lưng",
+    "Dây trượt khỏi chân",
+    "Hạ quá nhanh"
+   ],
+   "anh": "Shoulder_Press_-_With_Bands",
+   "gan_dung": false
+  },
+  "seated_leg_curl": {
+   "meo": "Chỉnh đệm sát trên gối, gập gót về sau thật hết, hạ chậm.",
+   "loi": [
+    "Nhấc hông khỏi ghế",
+    "Hạ nhanh",
+    "Biên độ ngắn"
+   ],
+   "anh": "Seated_Leg_Curl",
+   "gan_dung": false
+  },
+  "lying_leg_curl": {
+   "meo": "Nằm sấp, gối ngay mép ghế, kéo gót về mông, hông áp xuống đệm.",
+   "loi": [
+    "Nhổm hông",
+    "Giật tạ",
+    "Hạ rơi tự do"
+   ],
+   "anh": "Lying_Leg_Curls",
+   "gan_dung": false
+  },
+  "db_leg_curl": {
+   "meo": "Nằm sấp trên ghế, kẹp tạ giữa hai bàn chân, gập gót về mông chậm rãi.",
+   "loi": [
+    "Tạ tuột",
+    "Nhổm hông",
+    "Đi quá nhanh"
+   ],
+   "anh": "Lying_Leg_Curls",
+   "gan_dung": true
+  },
+  "ball_leg_curl": {
+   "meo": "Nằm ngửa gót trên bóng, nâng hông, kéo bóng về mông rồi duỗi ra, giữ hông cao.",
+   "loi": [
+    "Hạ hông xuống",
+    "Bóng lệch hướng",
+    "Đi quá nhanh"
+   ],
+   "anh": "Ball_Leg_Curl",
+   "gan_dung": false
+  },
+  "nordic_curl": {
+   "meo": "Quỳ, có người giữ gót, đổ người xuống thật chậm bằng đùi sau, dùng tay đỡ ở cuối.",
+   "loi": [
+    "Gập hông",
+    "Rơi nhanh",
+    "Thiếu người giữ chân chắc"
+   ],
+   "anh": "Natural_Glute_Ham_Raise",
+   "gan_dung": true
+  },
+  "single_leg_ext": {
+   "meo": "Một chân, duỗi thẳng và giữ 1 giây ở đỉnh, hạ chậm.",
+   "loi": [
+    "Mông nhổm khỏi ghế",
+    "Giật tạ",
+    "Hạ rơi"
+   ],
+   "anh": "Single-Leg_Leg_Extension",
+   "gan_dung": false
+  },
+  "sissy_squat": {
+   "meo": "Bám cột, nhón gót, đẩy gối về trước và ngả thân ra sau thành một đường thẳng.",
+   "loi": [
+    "Gập hông",
+    "Xuống quá sâu khi gối chưa quen",
+    "Thả rơi"
+   ],
+   "anh": "Weighted_Sissy_Squat",
+   "gan_dung": true
+  },
+  "wall_sit": {
+   "meo": "Lưng áp tường, ngồi tới đùi song song sàn, giữ đúng thời gian.",
+   "loi": [
+    "Ngồi quá cao",
+    "Gối vượt mũi chân",
+    "Tay chống lên đùi"
+   ],
+   "anh": "Chair_Squat",
+   "gan_dung": true
+  },
+  "adduction": {
+   "meo": "Ngồi thẳng, khép hai đùi vào chậm, dừng 1 giây, mở ra có kiểm soát.",
+   "loi": [
+    "Thả tạ bật lại",
+    "Ngả người",
+    "Biên độ ngắn"
+   ],
+   "anh": "Thigh_Adductor",
+   "gan_dung": false
+  },
+  "cable_adduction": {
+   "meo": "Dây cáp ở cổ chân trong, kéo chân vắt chéo qua trước chân trụ.",
+   "loi": [
+    "Xoay thân",
+    "Đi quá nhanh",
+    "Nghiêng người"
+   ],
+   "anh": "Cable_Hip_Adduction",
+   "gan_dung": false
+  },
+  "cable_abduction": {
+   "meo": "Dây cáp ở cổ chân ngoài, dạng chân ra ngang bằng mông, thân thẳng.",
+   "loi": [
+    "Nghiêng thân",
+    "Xoay mũi chân lên trời",
+    "Văng chân"
+   ],
+   "anh": "Thigh_Abductor",
+   "gan_dung": true
+  },
+  "band_lateral_walk": {
+   "meo": "Mini band ở trên gối hoặc cổ chân, nửa ngồi, bước ngang giữ dây luôn căng.",
+   "loi": [
+    "Đứng thẳng người",
+    "Gối khép vào",
+    "Bước quá ngắn"
+   ],
+   "anh": "Monster_Walk",
+   "gan_dung": true
+  },
+  "monster_walk": {
+   "meo": "Mini band, nửa ngồi, bước chéo ra trước – ngang, giữ gối mở.",
+   "loi": [
+    "Gối khép vào",
+    "Đứng thẳng",
+    "Thân lắc"
+   ],
+   "anh": "Monster_Walk",
+   "gan_dung": false
+  },
+  "donkey_kick": {
+   "meo": "Chống 4 điểm, giữ gối gập 90°, đẩy gót lên trần bằng mông.",
+   "loi": [
+    "Ưỡn lưng",
+    "Xoay hông",
+    "Văng chân"
+   ],
+   "anh": "Glute_Kickback",
+   "gan_dung": false
+  },
+  "fire_hydrant": {
+   "meo": "Chống 4 điểm, nâng gối sang ngang mà hông không nghiêng.",
+   "loi": [
+    "Nghiêng thân",
+    "Ưỡn lưng",
+    "Đi quá nhanh"
+   ],
+   "anh": "Hip_Circles_prone",
+   "gan_dung": true
+  },
+  "sl_glute_bridge": {
+   "meo": "Nằm ngửa một chân co, chân kia duỗi, đẩy hông lên bằng mông chân trụ.",
+   "loi": [
+    "Hông lệch",
+    "Ưỡn lưng",
+    "Đẩy bằng mũi chân"
+   ],
+   "anh": "Single_Leg_Glute_Bridge",
+   "gan_dung": false
+  },
+  "standing_calf": {
+   "meo": "Mũi chân trên bục, hạ gót sâu rồi nhón cao nhất, dừng 1 giây.",
+   "loi": [
+    "Nảy bật",
+    "Biên độ ngắn",
+    "Gập gối"
+   ],
+   "anh": "Standing_Dumbbell_Calf_Raise",
+   "gan_dung": false
+  },
+  "seated_calf": {
+   "meo": "Ngồi, tạ đặt trên gối, hạ gót sâu và nhón cao hết cỡ.",
+   "loi": [
+    "Nảy nhanh",
+    "Biên độ ngắn",
+    "Dồn lực ngón cái"
+   ],
+   "anh": "Seated_Calf_Raise",
+   "gan_dung": false
+  },
+  "smith_calf": {
+   "meo": "Mũi chân trên bục dưới thanh Smith, hạ gót sâu, nhón cao, dừng ở đỉnh.",
+   "loi": [
+    "Gập gối",
+    "Nảy",
+    "Biên độ ngắn"
+   ],
+   "anh": "Smith_Machine_Calf_Raise",
+   "gan_dung": false
+  },
+  "leg_press_calf": {
+   "meo": "Mũi chân ở mép dưới bàn đạp, gối hơi chùng, đẩy mũi chân hết cỡ.",
+   "loi": [
+    "Khoá cứng gối",
+    "Chân trượt khỏi bàn đạp",
+    "Nảy"
+   ],
+   "anh": "Calf_Press_On_The_Leg_Press_Machine",
+   "gan_dung": false
+  },
+  "cable_lateral": {
+   "meo": "Cáp thấp phía đối diện, dạng tay ra ngang tới vai, khuỷu hơi chùng.",
+   "loi": [
+    "Nhún vai",
+    "Văng người",
+    "Nâng quá đầu"
+   ],
+   "anh": "Cable_Seated_Lateral_Raise",
+   "gan_dung": true
+  },
+  "machine_lateral": {
+   "meo": "Chỉnh trục máy ngang vai, đẩy khuỷu ra ngang tới vai.",
+   "loi": [
+    "Nhún vai",
+    "Giật tạ",
+    "Ngả người"
+   ],
+   "anh": "Side_Lateral_Raise",
+   "gan_dung": true
+  },
+  "seated_lateral": {
+   "meo": "Ngồi thẳng, dạng tạ ra ngang tới vai, dẫn bằng khuỷu tay.",
+   "loi": [
+    "Nhún vai",
+    "Nâng quá cao",
+    "Đung đưa thân"
+   ],
+   "anh": "Seated_Side_Lateral_Raise",
+   "gan_dung": false
+  },
+  "db_upright_row": {
+   "meo": "Kéo tạ dọc thân lên tới ngực dưới, khuỷu dẫn lên ngang vai, không cao hơn.",
+   "loi": [
+    "Kéo quá cao gây đau vai",
+    "Nhún vai",
+    "Dùng đà"
+   ],
+   "anh": "Standing_Dumbbell_Upright_Row",
+   "gan_dung": false
+  },
+  "db_front_raise": {
+   "meo": "Nâng tạ thẳng trước mặt tới ngang vai, hạ chậm.",
+   "loi": [
+    "Văng người",
+    "Nâng quá đầu",
+    "Nhún vai"
+   ],
+   "anh": "Front_Dumbbell_Raise",
+   "gan_dung": false
+  },
+  "plate_front_raise": {
+   "meo": "Cầm bánh tạ hai tay, nâng thẳng trước mặt tới ngang mắt, hạ chậm.",
+   "loi": [
+    "Ưỡn lưng",
+    "Dùng đà",
+    "Khuỷu gập nhiều"
+   ],
+   "anh": "Front_Plate_Raise",
+   "gan_dung": false
+  },
+  "db_rear_delt_fly": {
+   "meo": "Cúi người gần song song sàn, dang tạ ra ngang bằng vai sau, khuỷu hơi chùng.",
+   "loi": [
+    "Nhún vai ép bả vai",
+    "Đứng thẳng dần",
+    "Tạ quá nặng"
+   ],
+   "anh": "Seated_Bent-Over_Rear_Delt_Raise",
+   "gan_dung": false
+  },
+  "cable_rear_delt": {
+   "meo": "Hai cáp chéo ngang vai, kéo dang tay ra sau bằng vai sau.",
+   "loi": [
+    "Ngả người",
+    "Gập khuỷu thành kéo",
+    "Nhún vai"
+   ],
+   "anh": "Cable_Rear_Delt_Fly",
+   "gan_dung": false
+  },
+  "y_raise": {
+   "meo": "Nằm sấp ghế dốc, tạ nhẹ, nâng tay thành chữ Y, ngón cái hướng lên.",
+   "loi": [
+    "Tạ quá nặng",
+    "Nhún vai",
+    "Nhấc ngực khỏi ghế"
+   ],
+   "anh": "Dumbbell_Incline_Shoulder_Raise",
+   "gan_dung": true
+  },
+  "db_shrug": {
+   "meo": "Tạ thả dọc thân, nhún vai thẳng lên tai, dừng 1 giây, hạ chậm.",
+   "loi": [
+    "Xoay vai vòng tròn",
+    "Gập khuỷu",
+    "Biên độ ngắn"
+   ],
+   "anh": "Dumbbell_Shrug",
+   "gan_dung": false
+  },
+  "db_fly": {
+   "meo": "Nằm ghế, khuỷu hơi chùng cố định, mở tay ra tới căng ngực rồi ôm lại.",
+   "loi": [
+    "Hạ quá sâu đau vai",
+    "Gập duỗi khuỷu thành bài đẩy",
+    "Tạ quá nặng"
+   ],
+   "anh": "Dumbbell_Flyes",
+   "gan_dung": false
+  },
+  "incline_db_fly": {
+   "meo": "Ghế dốc 30°, mở tay rộng tới căng ngực trên, ôm lại trên ngực.",
+   "loi": [
+    "Hạ quá sâu",
+    "Gập khuỷu nhiều",
+    "Nhún vai"
+   ],
+   "anh": "Incline_Dumbbell_Flyes",
+   "gan_dung": false
+  },
+  "low_high_fly": {
+   "meo": "Cáp thấp, kéo hai tay từ dưới lên chéo trước ngực trên.",
+   "loi": [
+    "Nhún vai",
+    "Ngả người",
+    "Gập khuỷu nhiều"
+   ],
+   "anh": "Low_Cable_Crossover",
+   "gan_dung": false
+  },
+  "high_low_fly": {
+   "meo": "Cáp cao, bước tới trước, ép hai tay xuống chéo trước bụng dưới.",
+   "loi": [
+    "Gập thân lấy đà",
+    "Khuỷu gập thay đổi",
+    "Nhún vai"
+   ],
+   "anh": "Cable_Crossover",
+   "gan_dung": false
+  },
+  "bb_curl": {
+   "meo": "Khuỷu cố định sát thân, cuốn đòn lên tới vai, hạ chậm tới gần duỗi.",
+   "loi": [
+    "Đung đưa thân",
+    "Khuỷu đưa ra trước",
+    "Hạ rơi"
+   ],
+   "anh": "Barbell_Curl",
+   "gan_dung": false
+  },
+  "ez_curl": {
+   "meo": "Cầm đòn cong ở chỗ uốn, khuỷu sát thân, cuốn lên và hạ chậm.",
+   "loi": [
+    "Đung đưa",
+    "Biên độ ngắn",
+    "Nhún vai"
+   ],
+   "anh": "EZ-Bar_Curl",
+   "gan_dung": false
+  },
+  "cable_curl": {
+   "meo": "Đứng trước cáp thấp, khuỷu cố định, cuốn lên siết tay trước.",
+   "loi": [
+    "Ngả người",
+    "Khuỷu trượt ra trước",
+    "Hạ nhanh"
+   ],
+   "anh": "Standing_Biceps_Cable_Curl",
+   "gan_dung": false
+  },
+  "incline_db_curl": {
+   "meo": "Ngồi ghế dốc 45–60°, tay thả thẳng sau thân, cuốn lên không đưa khuỷu ra trước.",
+   "loi": [
+    "Khuỷu đưa ra trước",
+    "Đung đưa",
+    "Tạ quá nặng"
+   ],
+   "anh": "Incline_Dumbbell_Curl",
+   "gan_dung": false
+  },
+  "preacher_curl": {
+   "meo": "Nách sát mép ghế, cuốn lên, hạ chậm tới gần duỗi (không thả rơi).",
+   "loi": [
+    "Thả rơi ở cuối gây đau khuỷu",
+    "Nhấc người khỏi ghế",
+    "Biên độ ngắn"
+   ],
+   "anh": "Preacher_Curl",
+   "gan_dung": false
+  },
+  "concentration_curl": {
+   "meo": "Ngồi, khuỷu tựa đùi trong, cuốn tạ lên siết 1 giây.",
+   "loi": [
+    "Dùng vai",
+    "Lắc thân",
+    "Hạ nhanh"
+   ],
+   "anh": "Concentration_Curls",
+   "gan_dung": false
+  },
+  "rope_hammer": {
+   "meo": "Dây thừng cáp thấp, lòng bàn tay đối nhau, cuốn lên khuỷu cố định.",
+   "loi": [
+    "Ngả người",
+    "Khuỷu trượt",
+    "Hạ nhanh"
+   ],
+   "anh": "Cable_Hammer_Curls_-_Rope_Attachment",
+   "gan_dung": false
+  },
+  "rope_pushdown": {
+   "meo": "Khuỷu sát thân, đẩy dây xuống rồi tách hai đầu dây ra ở cuối.",
+   "loi": [
+    "Khuỷu đưa ra trước",
+    "Gập thân dồn sức",
+    "Nhún vai"
+   ],
+   "anh": "Triceps_Pushdown_-_Rope_Attachment",
+   "gan_dung": false
+  },
+  "db_overhead_ext": {
+   "meo": "Ôm một tạ sau đầu bằng hai tay, khuỷu chỉ lên trần, duỗi thẳng tay.",
+   "loi": [
+    "Khuỷu bè ra",
+    "Ưỡn lưng",
+    "Hạ quá nhanh"
+   ],
+   "anh": "Standing_Dumbbell_Triceps_Extension",
+   "gan_dung": false
+  },
+  "skull_crusher": {
+   "meo": "Nằm ghế, khuỷu cố định chỉ lên trần, hạ đòn về trán rồi duỗi lên.",
+   "loi": [
+    "Khuỷu bè ra",
+    "Hạ quá nhanh",
+    "Dùng vai đẩy"
+   ],
+   "anh": "EZ-Bar_Skullcrusher",
+   "gan_dung": false
+  },
+  "db_skull_crusher": {
+   "meo": "Nằm ghế, hai tạ, khuỷu cố định, hạ tạ cạnh tai rồi duỗi lên.",
+   "loi": [
+    "Khuỷu bè",
+    "Tạ chạm đầu",
+    "Đẩy bằng vai"
+   ],
+   "anh": "Lying_Dumbbell_Tricep_Extension",
+   "gan_dung": false
+  },
+  "db_kickback": {
+   "meo": "Cúi người, cánh tay áp thân song song sàn, duỗi thẳng ra sau, dừng 1 giây.",
+   "loi": [
+    "Khuỷu hạ xuống",
+    "Văng tạ",
+    "Thân đứng thẳng lên"
+   ],
+   "anh": "Tricep_Dumbbell_Kickback",
+   "gan_dung": false
+  },
+  "bench_dip": {
+   "meo": "Tay chống ghế sau lưng, mông sát ghế, hạ tới khuỷu 90° rồi đẩy lên.",
+   "loi": [
+    "Hạ quá sâu đau vai",
+    "Mông rời xa ghế",
+    "Nhún vai"
+   ],
+   "anh": "Bench_Dips",
+   "gan_dung": false
+  },
+  "diamond_push_up": {
+   "meo": "Hai tay chụm hình kim cương dưới ngực, khuỷu sát thân, hạ ngực chạm tay.",
+   "loi": [
+    "Võng hông",
+    "Khuỷu bè",
+    "Hạ nửa chừng"
+   ],
+   "anh": "Push-Ups_-_Close_Triceps_Position",
+   "gan_dung": false
+  },
+  "plank": {
+   "meo": "Chống khuỷu ngay dưới vai, siết bụng mông, thân thẳng từ đầu tới gót.",
+   "loi": [
+    "Võng hông",
+    "Nhô mông",
+    "Nín thở"
+   ],
+   "anh": "Plank",
+   "gan_dung": false
+  },
+  "crunch": {
+   "meo": "Nằm ngửa co gối, cuộn vai lên khỏi sàn bằng cơ bụng, cằm cách ngực một nắm tay.",
+   "loi": [
+    "Kéo cổ bằng tay",
+    "Bật lên bằng đà",
+    "Thả rơi xuống"
+   ],
+   "anh": "Crunches",
+   "gan_dung": false
+  },
+  "reverse_crunch": {
+   "meo": "Nằm ngửa, co gối, cuộn hông khỏi sàn về phía ngực, hạ chậm.",
+   "loi": [
+    "Văng chân lấy đà",
+    "Hạ rơi",
+    "Ưỡn lưng"
+   ],
+   "anh": "Reverse_Crunch",
+   "gan_dung": false
+  },
+  "machine_crunch": {
+   "meo": "Ngồi máy, cuộn thân xuống bằng cơ bụng, thở ra khi gập.",
+   "loi": [
+    "Kéo bằng tay",
+    "Tạ quá nặng",
+    "Dùng hông"
+   ],
+   "anh": "Ab_Crunch_Machine",
+   "gan_dung": false
+  },
+  "decline_situp": {
+   "meo": "Móc chân trên ghế dốc, cuộn thân lên bằng bụng, hạ chậm không chạm hẳn xuống.",
+   "loi": [
+    "Kéo cổ",
+    "Bật lên bằng đà",
+    "Ưỡn lưng khi hạ"
+   ],
+   "anh": "Decline_Crunch",
+   "gan_dung": true
+  },
+  "bicycle_crunch": {
+   "meo": "Nằm ngửa, đưa khuỷu chéo về gối đối diện, chân kia duỗi, đổi bên chậm.",
+   "loi": [
+    "Kéo cổ",
+    "Đi quá nhanh",
+    "Chân duỗi chạm sàn"
+   ],
+   "anh": "Cross-Body_Crunch",
+   "gan_dung": true
+  },
+  "heel_touch": {
+   "meo": "Nằm ngửa co gối, vai nhấc khỏi sàn, nghiêng sang chạm gót từng bên.",
+   "loi": [
+    "Hạ vai xuống sàn",
+    "Kéo cổ",
+    "Đi quá nhanh"
+   ],
+   "anh": "Alternate_Heel_Touchers",
+   "gan_dung": false
+  },
+  "russian_twist": {
+   "meo": "Ngồi ngả thân 45°, lưng thẳng, xoay thân đưa tạ sang hai bên.",
+   "loi": [
+    "Cong lưng",
+    "Chỉ đưa tay không xoay thân",
+    "Đi quá nhanh"
+   ],
+   "anh": "Russian_Twist",
+   "gan_dung": false
+  },
+  "db_side_bend": {
+   "meo": "Một tạ một bên, nghiêng thân sang bên tạ rồi kéo về bằng eo đối diện.",
+   "loi": [
+    "Cầm 2 tạ hai bên triệt tiêu lực",
+    "Gập người ra trước",
+    "Đi quá nhanh"
+   ],
+   "anh": "Dumbbell_Side_Bend",
+   "gan_dung": false
+  },
+  "cable_woodchop": {
+   "meo": "Đứng ngang cáp, xoay thân kéo tay cầm chéo xuống, tay gần thẳng, hông xoay theo.",
+   "loi": [
+    "Kéo bằng tay",
+    "Cong lưng",
+    "Xoay quá nhanh"
+   ],
+   "anh": "Standing_Cable_Wood_Chop",
+   "gan_dung": false
+  },
+  "flutter_kick": {
+   "meo": "Nằm ngửa, lưng dưới ép sàn, đá chân lên xuống nhỏ và nhanh.",
+   "loi": [
+    "Lưng dưới bật khỏi sàn",
+    "Chân quá thấp",
+    "Nín thở"
+   ],
+   "anh": "Flutter_Kicks",
+   "gan_dung": false
+  },
+  "plank_shoulder_tap": {
+   "meo": "Plank cao, chân rộng, chạm tay lên vai đối diện mà hông không lắc.",
+   "loi": [
+    "Hông lắc qua lại",
+    "Võng lưng",
+    "Đi quá nhanh"
+   ],
+   "anh": "Plank",
+   "gan_dung": true
+  },
+  "hollow_hold": {
+   "meo": "Nằm ngửa, lưng dưới ép sàn, nâng vai và chân khỏi sàn thành hình thuyền.",
+   "loi": [
+    "Lưng dưới bật lên",
+    "Chân quá thấp",
+    "Nín thở"
+   ],
+   "anh": "Plank",
+   "gan_dung": true
+  },
+  "v_up": {
+   "meo": "Nằm duỗi, đồng thời nâng thân và chân chạm tay vào chân, hạ có kiểm soát.",
+   "loi": [
+    "Bật bằng đà",
+    "Cong lưng khi hạ",
+    "Gập gối nhiều"
+   ],
+   "anh": "Jackknife_Sit-Up",
+   "gan_dung": false
+  },
+  "captain_chair": {
+   "meo": "Chống tay ghế, lưng tựa đệm, co gối lên ngực và cuộn hông lên.",
+   "loi": [
+    "Đung đưa chân",
+    "Chỉ nâng gối không cuộn hông",
+    "Nhún vai"
+   ],
+   "anh": "Knee_Hip_Raise_On_Parallel_Bars",
+   "gan_dung": false
+  },
+  "hanging_leg_raise": {
+   "meo": "Treo xà, siết bụng, nâng chân thẳng lên ngang hông, hạ chậm không đung đưa.",
+   "loi": [
+    "Đung đưa",
+    "Ưỡn lưng",
+    "Hạ rơi"
+   ],
+   "anh": "Hanging_Leg_Raise",
+   "gan_dung": false
+  },
+  "ab_wheel": {
+   "meo": "Quỳ, siết bụng mông, lăn ra tới khi còn giữ được lưng thẳng rồi kéo về.",
+   "loi": [
+    "Võng lưng",
+    "Lăn quá xa",
+    "Kéo về bằng hông"
+   ],
+   "anh": "Ab_Roller",
+   "gan_dung": false
+  },
+  "copenhagen_plank": {
+   "meo": "Nằm nghiêng, chân trên gác lên ghế, nâng hông thành đường thẳng bằng đùi trong.",
+   "loi": [
+    "Hông rơi xuống",
+    "Xoay thân",
+    "Gác chân quá xa gối đau"
+   ],
+   "anh": "Side_Bridge",
+   "gan_dung": true
+  },
+  "toes_to_bar": {
+   "meo": "Treo xà, cuộn hông, đưa mũi chân chạm xà, hạ có kiểm soát.",
+   "loi": [
+    "Đung đưa",
+    "Gập gối hết",
+    "Thả rơi"
+   ],
+   "anh": "Hanging_Pike",
+   "gan_dung": true
+  },
+  "sandbag_carry": {
+   "meo": "Ôm bao cát sát ngực, lưng thẳng, bước đều ngắn.",
+   "loi": [
+    "Cong lưng",
+    "Ngả ra sau",
+    "Bước quá dài"
+   ],
+   "anh": "Sandbag_Load",
+   "gan_dung": true
+  },
+  "lateral_sled_drag": {
+   "meo": "Dây kéo ở hông, đứng ngang, bước ngang đều giữ thân thẳng.",
+   "loi": [
+    "Bắt chéo chân",
+    "Đứng thẳng không ngồi tấn",
+    "Kéo bằng tay"
+   ],
+   "anh": "Bear_Crawl_Sled_Drags",
+   "gan_dung": true
+  },
+  "med_ball_throw": {
+   "meo": "Đứng tấn, ôm bóng trước ngực, đẩy mạnh ra trước vào tường.",
+   "loi": [
+    "Ném bằng tay không dùng chân",
+    "Ưỡn lưng",
+    "Bóng quá nặng"
+   ],
+   "anh": "Medicine_Ball_Chest_Pass",
+   "gan_dung": false
+  },
+  "foam_roll": {
+   "meo": "Lăn chậm từng vùng 30–60 giây, dừng ở điểm căng.",
+   "loi": [
+    "Lăn quá nhanh",
+    "Lăn trực tiếp lên khớp",
+    "Lăn lưng dưới"
+   ],
+   "anh": "Quadriceps-SMR",
+   "gan_dung": true
+  },
+  "hamstring_stretch": {
+   "meo": "Nằm ngửa, dây vòng qua bàn chân, kéo chân thẳng lên tới căng đùi sau.",
+   "loi": [
+    "Gập gối",
+    "Nhấc hông",
+    "Kéo giật"
+   ],
+   "anh": "Hamstring_Stretch",
+   "gan_dung": false
+  },
+  "figure4_stretch": {
+   "meo": "Nằm ngửa, gác cổ chân lên gối đối diện, kéo đùi về ngực.",
+   "loi": [
+    "Xoay hông lệch",
+    "Kéo quá mạnh",
+    "Nín thở"
+   ],
+   "anh": "Seated_Glute",
+   "gan_dung": true
+  },
+  "hip_90_90": {
+   "meo": "Ngồi hai chân gập 90° trước – sau, xoay gối đổi bên chậm, lưng thẳng.",
+   "loi": [
+    "Cong lưng",
+    "Tay chống quá nhiều",
+    "Đi quá nhanh"
+   ],
+   "anh": "90_90_Hamstring",
+   "gan_dung": true
+  },
+  "child_pose": {
+   "meo": "Quỳ, ngồi lên gót, đổ người về trước, tay duỗi dài, thở chậm.",
+   "loi": [
+    "Gồng vai",
+    "Nín thở",
+    "Nhấc mông"
+   ],
+   "anh": "Childs_Pose",
+   "gan_dung": false
+  },
+  "worlds_greatest": {
+   "meo": "Bước lunge sâu, tay cùng bên chống sàn, xoay thân mở tay lên trần.",
+   "loi": [
+    "Gối sau chạm sàn mạnh",
+    "Xoay quá nhanh",
+    "Cong lưng"
+   ],
+   "anh": "Worlds_Greatest_Stretch",
+   "gan_dung": false
+  },
+  "scap_push_up": {
+   "meo": "Tư thế chống đẩy tay thẳng, chỉ ép và đẩy bả vai, không gập khuỷu.",
+   "loi": [
+    "Gập khuỷu",
+    "Võng hông",
+    "Nhún vai"
+   ],
+   "anh": "Scapular_Pull-Up",
+   "gan_dung": true
+  },
+  "calf_stretch": {
+   "meo": "Tay chống tường, chân sau thẳng gót sát sàn, dồn hông về trước.",
+   "loi": [
+    "Gót nhấc lên",
+    "Gập gối sau",
+    "Bàn chân xoay ra"
+   ],
+   "anh": "Calf_Stretch_Hands_Against_Wall",
+   "gan_dung": false
+  },
+  "thoracic_ext": {
+   "meo": "Foam roller ngang lưng trên, tay đỡ đầu, ngả ra sau từng đoạn đốt sống.",
+   "loi": [
+    "Ngả ở lưng dưới",
+    "Kéo cổ",
+    "Đi quá nhanh"
+   ],
+   "anh": "Upper_Back-Leg_Grab",
+   "gan_dung": true
+  },
+  "band_dislocate": {
+   "meo": "Cầm dây rộng, tay thẳng, đưa từ trước ra sau lưng qua đầu chậm.",
+   "loi": [
+    "Tay quá hẹp",
+    "Gập khuỷu",
+    "Ưỡn lưng"
+   ],
+   "anh": "Round_The_World_Shoulder_Stretch",
+   "gan_dung": true
+  },
+  "pogo_jump": {
+   "meo": "Bật nhẹ liên tục bằng cổ chân, gối gần thẳng, tiếp đất mũi chân.",
+   "loi": [
+    "Gập gối nhiều",
+    "Tiếp đất bằng gót",
+    "Nhảy quá cao"
+   ],
+   "anh": "Fast_Skipping",
+   "gan_dung": true
+  },
+  "lateral_bound": {
+   "meo": "Bật ngang bằng một chân, tiếp đất êm chân kia, giữ 1 giây rồi bật lại.",
+   "loi": [
+    "Gối sụp vào khi tiếp đất",
+    "Tiếp đất cứng",
+    "Thân đổ"
+   ],
+   "anh": "Lateral_Bound",
+   "gan_dung": false
+  },
+  "sl_hop": {
+   "meo": "Bật một chân ra trước, tiếp đất êm trên cùng chân, gối hướng mũi chân.",
+   "loi": [
+    "Gối sụp vào",
+    "Tiếp đất cứng",
+    "Mất thăng bằng"
+   ],
+   "anh": "Single-Leg_Hop_Progression",
+   "gan_dung": false
+  },
+  "step_jump": {
+   "meo": "Đặt một chân lên bục, bật lên bằng chân trên, đổi chân trên không, tiếp đất êm.",
+   "loi": [
+    "Bục quá cao",
+    "Tiếp đất cứng",
+    "Gối sụp vào"
+   ],
+   "anh": "Front_Box_Jump",
+   "gan_dung": true
+  },
+  "treadmill_sprint": {
+   "meo": "Dốc 6–10%, chạy nhanh 15–30 giây rồi bước xuống hai bên hoặc giảm tốc đi bộ.",
+   "loi": [
+    "Bám tay vịn",
+    "Bước quá dài",
+    "Nhảy lên băng đang chạy nhanh"
+   ],
+   "anh": "Running_Treadmill",
+   "gan_dung": false
+  },
+  "bear_crawl": {
+   "meo": "Chống 4 điểm, gối cách sàn 5 cm, bò tay chân chéo, lưng phẳng.",
+   "loi": [
+    "Mông nhô cao",
+    "Lưng võng",
+    "Đi quá nhanh"
+   ],
+   "anh": "Bear_Crawl_Sled_Drags",
+   "gan_dung": true
+  },
+  "plank_jack": {
+   "meo": "Plank cao, bật dang – khép chân liên tục, hông không nhô.",
+   "loi": [
+    "Hông nhô cao",
+    "Võng lưng",
+    "Vai lệch khỏi cổ tay"
+   ],
+   "anh": "Mountain_Climbers",
+   "gan_dung": true
+  },
+  "db_snatch": {
+   "meo": "Tạ giữa hai chân, bật hông kéo tạ sát thân lên thẳng trên đầu một nhịp.",
+   "loi": [
+    "Kéo bằng tay",
+    "Tạ đi vòng xa người",
+    "Cong lưng"
+   ],
+   "anh": "One-Arm_Kettlebell_Snatch",
+   "gan_dung": true
+  },
+  "shadow_box": {
+   "meo": "Đứng tấn, nhún nhẹ, đấm thẳng – móc liên tục, siết bụng mỗi cú.",
+   "loi": [
+    "Khoá cứng khuỷu khi đấm",
+    "Đứng chôn chân",
+    "Nín thở"
+   ],
+   "anh": "Fast_Skipping",
+   "gan_dung": true
+  },
+  "step_up_fast": {
+   "meo": "Bước lên xuống bục nhanh, đặt cả bàn chân, đổi chân đều.",
+   "loi": [
+    "Bục quá cao",
+    "Chỉ đặt mũi chân",
+    "Cúi người"
+   ],
+   "anh": "Step_Mill",
+   "gan_dung": true
   }
  }
 }

@@ -172,7 +172,7 @@ def them(L: dict, k: dict, hs: dict, mt_: str, nu: bool) -> None:
         kq = None
     L["macro"] = None if not kq else {"tap": kq["tap"], "nghi": kq["nghi"], "dam_g_kg": kq["dam_g_kg"]}
     L["vi_chat"] = vi_chat(kq, nu)
-    L["bo_sung"] = [f"{x['icon']} {x['ten']} — {x['lieu']}" for x in dd.bo_sung(dd.HoSo.tu_dict(hs), hs.get("bo_sung"))] if hs else []
+    L["bo_sung"] = [f"{x['icon']} {x['ten']} — {x['lieu']}" for x in dd.bo_sung(dd.HoSo.tu_dict(hs), hs.get("bo_sung"), hs)] if hs else []
     L["phuc_hoi"] = ["Ngủ 7–9 tiếng / đêm, giờ ngủ cố định — ngủ thiếu làm giảm sức tập và khó giữ cơ khi giảm mỡ",
                      "Mỗi nhóm cơ nghỉ ≥ 48 giờ trước khi tập nặng lại",
                      "Ngày nghỉ: đi bộ, giãn cơ 10 phút; đau khớp nhói / sưng → báo HLV, không tập xuyên đau",

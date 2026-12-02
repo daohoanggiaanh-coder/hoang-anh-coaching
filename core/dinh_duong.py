@@ -844,8 +844,12 @@ GOI_Y_BO_SUNG = {"giam_mo": ["whey", "creatine", "caffeine", "xo"], "recomp": ["
                  "tang_co": ["creatine", "whey"], "giu": ["whey", "omega3"]}
 
 
-def bo_sung(h: HoSo, chon: list[str] | None = None) -> list[dict]:
-    """Danh sách bổ sung HLV đã chọn cho khách (để trống → gợi ý mặc định theo mục tiêu); bỏ món xung đột chế độ ăn."""
+def bo_sung(h: HoSo, chon: list[str] | None = None, hs: dict | None = None) -> list[dict]:
+    """Danh sách bổ sung cho khách. v4.5: có hồ sơ dinh dưỡng (hs) → theo đề xuất riêng (đang có + nên dùng);
+    không có → HLV đã chọn / gợi ý mặc định theo mục tiêu; bỏ món xung đột chế độ ăn."""
+    if hs is not None and (hs.get("loi_song") or hs.get("bs_dang_co")):
+        dx = de_xuat_bo_sung(h, hs)
+        return [x for x in dx["dang_co"] if x["trang_thai"] == "tiep_tuc"] + dx["nen"]
     ids = chon if chon else GOI_Y_BO_SUNG.get(h.muc_tieu, ["whey", "creatine"])
     if "khong_sua" in (h.che_do or []) or "thuan_chay" in (h.che_do or []):
         ids = [i for i in ids if i != "whey"]
@@ -855,3 +859,214 @@ def bo_sung(h: HoSo, chon: list[str] | None = None) -> list[dict]:
 def rau_qua(ngay: list[dict]) -> float:
     F = foods()
     return sum(g for b in ngay for m, g in b["mon"].items() if F[m]["nhom"] in ("rau", "trai_cay"))
+
+
+# ------------------------------------------------------------------ v4.5: đề xuất TPBS theo khách (đang có · lối sống · mục tiêu)
+# Mỗi món thêm: "khi" = thời điểm uống (sang / truoc_tap / sau_tap / bua / toi / tuy) để lập lịch uống trong ngày.
+BO_SUNG.update({
+    "nac": {"ten": "NAC (N-acetyl cysteine)", "icon": "🛡️", "lieu": "600 mg × 1–2 lần/ngày; ngày có nhậu: 600 mg sau bữa tối và sáng hôm sau",
+            "vi_sao": "Nguyên liệu để cơ thể tạo glutathione — chất chống oxy hoá gan dùng để xử lý sản phẩm của rượu bia.",
+            "luu_y": "Bằng chứng ở người còn hạn chế — KHÔNG giúp uống nhiều hơn mà an toàn. Hen suyễn, loét dạ dày, đang dùng nitroglycerin → hỏi bác sĩ.",
+            "muc_tieu": set(), "bang_chung": "Vừa – yếu (hỗ trợ gan khi hay uống rượu bia)"},
+    "b_complex": {"ten": "Vitamin nhóm B (B-complex có B1)", "icon": "🅱️", "lieu": "1 viên/ngày sau bữa sáng",
+                  "vi_sao": "Rượu bia làm hao hụt B1 (thiamin) và các vitamin nhóm B; thức khuya, ăn ngoài cũng dễ thiếu.",
+                  "luu_y": "Nước tiểu vàng đậm là bình thường (B2). Không cần liều 'mega'.",
+                  "muc_tieu": set(), "bang_chung": "Mạnh với người hay uống rượu (thiếu B1); còn lại chỉ có lợi khi đang thiếu"},
+    "magie": {"ten": "Magie (magnesium glycinate / citrate)", "icon": "🌙", "lieu": "200–400 mg magie nguyên tố, 1–2 giờ trước ngủ",
+              "vi_sao": "Hay thiếu ở người nhậu nhiều, ra nhiều mồ hôi, căng thẳng; hỗ trợ giấc ngủ, giảm chuột rút.",
+              "luu_y": "Dạng oxide dễ gây tiêu chảy. Bệnh thận → hỏi bác sĩ.",
+              "muc_tieu": set(), "bang_chung": "Vừa (có lợi khi thiếu / ngủ kém)"},
+    "kem": {"ten": "Kẽm (zinc)", "icon": "🔩", "lieu": "15–25 mg/ngày sau bữa ăn, dùng 2–3 tháng rồi nghỉ",
+            "vi_sao": "Rượu bia, mồ hôi nhiều, ăn ít thịt đỏ / hải sản dễ thiếu kẽm — liên quan miễn dịch, hồi phục.",
+            "luu_y": "Không quá 40 mg/ngày kéo dài (gây thiếu đồng). Uống lúc đói dễ buồn nôn.",
+            "muc_tieu": set(), "bang_chung": "Chỉ có lợi khi đang thiếu"},
+    "vitamin_tong_hop": {"ten": "Vitamin tổng hợp", "icon": "💊", "lieu": "1 viên/ngày sau bữa sáng",
+                         "vi_sao": "Lưới an toàn khi ăn ít rau trái, ăn ngoài nhiều, đang ăn kiêng giảm cân.",
+                         "luu_y": "Không thay được rau, trái cây. Đã uống tổng hợp thì không cần uống lẻ D, kẽm, B liều cao.",
+                         "muc_tieu": set(), "bang_chung": "Yếu – vừa (lợi khi chế độ ăn thiếu đa dạng)"},
+    "probiotic": {"ten": "Men vi sinh (probiotic)", "icon": "🦠", "lieu": "Theo hướng dẫn sản phẩm, uống đều 4 tuần rồi đánh giá",
+                  "vi_sao": "Có thể giúp tiêu hoá, đầy hơi, táo bón — hiệu quả tuỳ chủng.",
+                  "luu_y": "Ưu tiên rau, sữa chua, chất xơ trước. Suy giảm miễn dịch → hỏi bác sĩ.",
+                  "muc_tieu": set(), "bang_chung": "Yếu – vừa (tuỳ chủng, tuỳ người)"},
+    "ashwagandha": {"ten": "Ashwagandha (chiết xuất KSM-66)", "icon": "🌿", "lieu": "300–600 mg/ngày buổi tối, dùng 8 tuần rồi nghỉ",
+                    "vi_sao": "Giảm cảm giác căng thẳng, hỗ trợ giấc ngủ ở người áp lực công việc cao.",
+                    "luu_y": "Không dùng khi mang thai, cường giáp, bệnh gan, đang dùng thuốc an thần / tuyến giáp.",
+                    "muc_tieu": set(), "bang_chung": "Vừa (căng thẳng, giấc ngủ)"},
+    "melatonin": {"ten": "Melatonin", "icon": "😴", "lieu": "0,5–3 mg, 30–60 phút trước giờ ngủ — dùng ngắn hạn",
+                  "vi_sao": "Giúp chỉnh nhịp ngủ khi làm ca đêm, lệch múi giờ, khó vào giấc.",
+                  "luu_y": "Bắt đầu liều thấp; không lái xe sau khi uống. Đang dùng thuốc → hỏi bác sĩ.",
+                  "muc_tieu": set(), "bang_chung": "Vừa (lệch nhịp ngủ, ca đêm)"},
+    "collagen": {"ten": "Collagen thuỷ phân + vitamin C", "icon": "🦴", "lieu": "10–15 g collagen + 50 mg vitamin C, 30–60 phút trước tập",
+                 "vi_sao": "Có thể hỗ trợ gân, khớp khi tập nặng hoặc hay đau mỏi khớp.",
+                 "luu_y": "Không tính vào đạm mục tiêu (collagen là đạm kém chất lượng cho cơ).",
+                 "muc_tieu": set(), "bang_chung": "Yếu – vừa (gân, khớp)"},
+    "beta_alanine": {"ten": "Beta-alanine", "icon": "🔥", "lieu": "3,2–6,4 g/ngày chia 2–4 lần, dùng liên tục ≥ 4 tuần",
+                     "vi_sao": "Tăng sức bền cho hiệp 1–4 phút (HIIT, superset, tập nhóm cường độ cao).",
+                     "luu_y": "Tê râm ran da là bình thường — chia nhỏ liều để giảm.",
+                     "muc_tieu": {"tang_co", "recomp"}, "bang_chung": "Mạnh cho sức bền 1–4 phút (ISSN 2015)"},
+    "citrulline": {"ten": "L-citrulline", "icon": "🍉", "lieu": "6–8 g citrulline malate, 40–60 phút trước tập",
+                   "vi_sao": "Có thể tăng số lần tập được và giảm đau mỏi sau tập.",
+                   "luu_y": "Huyết áp thấp, đang dùng thuốc giãn mạch → hỏi bác sĩ.",
+                   "muc_tieu": {"tang_co", "recomp"}, "bang_chung": "Yếu – vừa"},
+    "sat": {"ten": "Sắt", "icon": "🩸", "lieu": "CHỈ dùng khi xét nghiệm thiếu sắt — theo liều bác sĩ",
+            "vi_sao": "Nữ có kinh nhiều, ăn chay dễ thiếu sắt → mệt, khó thở khi tập.",
+            "luu_y": "Thừa sắt có hại — không tự uống khi chưa xét nghiệm.", "muc_tieu": set(), "bang_chung": "Chỉ có lợi khi đang thiếu"},
+    "canxi": {"ten": "Canxi (+ D3)", "icon": "🥛", "lieu": "500 mg/lần, ≤ 2 lần/ngày, uống cùng bữa ăn",
+              "vi_sao": "Khi không dùng sữa và ít thực phẩm giàu canxi.", "luu_y": "Uống cách sắt, kẽm 2 giờ. Tiền sử sỏi thận → hỏi bác sĩ.",
+              "muc_tieu": set(), "bang_chung": "Vừa (khi ăn thiếu canxi)"},
+    # món khách hay có sẵn — để đánh giá có cần không
+    "bcaa": {"ten": "BCAA / EAA", "icon": "🧃", "lieu": "Không cần nếu ăn đủ đạm — nếu đã có: 5–10 g trong buổi tập",
+             "vi_sao": "Ăn đủ đạm mỗi ngày thì BCAA gần như không thêm lợi ích.",
+             "luu_y": "Tiền này nên dồn sang whey / thực phẩm giàu đạm.", "muc_tieu": set(), "bang_chung": "Yếu khi đã đủ đạm"},
+    "fat_burner": {"ten": "Thuốc đốt mỡ / L-carnitine", "icon": "🧨", "lieu": "Không khuyến nghị",
+                   "vi_sao": "Hầu như không giảm mỡ thêm đáng kể; nhiều loại chứa chất kích thích liều cao.",
+                   "luu_y": "Tim đập nhanh, mất ngủ, tăng huyết áp — dừng ngay nếu có dấu hiệu.", "muc_tieu": set(), "bang_chung": "Yếu"},
+    "pre_workout": {"ten": "Pre-workout (trước tập)", "icon": "🚀", "lieu": "Nửa muỗng trước, xem lượng caffeine trên nhãn",
+                    "vi_sao": "Phần có tác dụng chủ yếu là caffeine (+ citrulline, beta-alanine nếu đủ liều).",
+                    "luu_y": "Tính chung caffeine với cà phê trong ngày; không dùng khi tập tối, huyết áp cao.",
+                    "muc_tieu": set(), "bang_chung": "Tuỳ thành phần — xem nhãn"},
+    "mass_gainer": {"ten": "Sữa tăng cân (mass gainer)", "icon": "🥤", "lieu": "Chỉ dùng khi khó ăn đủ calo để tăng cơ",
+                    "vi_sao": "Nhiều đường + calo — tiện cho người ăn ít muốn tăng cân.",
+                    "luu_y": "Đang giảm mỡ thì không phù hợp. Có thể tự pha: whey + yến mạch + chuối.", "muc_tieu": {"tang_co"},
+                    "bang_chung": "Chỉ là nguồn calo tiện lợi"},
+})
+KHI = {"whey": "sau_tap", "creatine": "tuy", "caffeine": "truoc_tap", "omega3": "bua", "vitamin_d": "bua", "xo": "bua",
+       "dien_giai": "truoc_tap", "nac": "toi", "b_complex": "sang", "magie": "toi", "kem": "bua", "vitamin_tong_hop": "sang",
+       "probiotic": "sang", "ashwagandha": "toi", "melatonin": "toi", "collagen": "truoc_tap", "beta_alanine": "tuy",
+       "citrulline": "truoc_tap", "sat": "sang", "canxi": "bua", "bcaa": "truoc_tap", "fat_burner": "sang",
+       "pre_workout": "truoc_tap", "mass_gainer": "sau_tap"}
+KHI_TEN = {"sang": "🌅 Sáng (sau ăn)", "truoc_tap": "🏋️ Trước tập", "sau_tap": "💪 Sau tập", "bua": "🍽 Cùng bữa chính",
+           "toi": "🌙 Buổi tối", "tuy": "🕐 Lúc nào cũng được (đều mỗi ngày)"}
+KHONG_KHUYEN = {"fat_burner", "bcaa"}                   # khách có thì đánh giá, web không chủ động khuyên mua
+
+LOI_SONG = {
+    "nhau": "🍺 Hay uống rượu bia / tiếp khách", "van_phong": "💼 Ngồi văn phòng, ít ra nắng",
+    "ca_dem": "🌃 Làm ca đêm / hay thức khuya", "cang_thang": "😣 Áp lực công việc cao, căng thẳng",
+    "ngu_kem": "😴 Ngủ kém / khó ngủ", "mo_hoi": "☀️ Làm ngoài trời / ra nhiều mồ hôi",
+    "it_ca": "🐟 Ít ăn cá béo (< 2 bữa/tuần)", "it_rau": "🥦 Ít ăn rau, trái cây", "an_ngoai": "🍜 Ăn ngoài nhiều, ít tự nấu",
+    "kho_an_dam": "🍗 Khó ăn đủ đạm", "dau_khop": "🦵 Đau mỏi khớp / lao động nặng", "tieu_hoa": "🫃 Tiêu hoá kém, táo bón",
+    "hut_thuoc": "🚬 Hút thuốc", "kinh_nhieu": "🩸 Nữ — kinh nguyệt nhiều, hay mệt", "tap_nang": "🏃 Tập cường độ cao / HIIT nhiều",
+    "huyet_ap": "❤️ Huyết áp cao / bệnh tim mạch", "dung_thuoc": "💊 Đang dùng thuốc thường xuyên",
+}
+# lối sống → [(món, điểm, lý do riêng cho khách)]
+_LS_BS = {
+    "nhau": [("nac", 2, "hay uống rượu bia — NAC hỗ trợ gan tạo glutathione"),
+             ("b_complex", 2, "rượu bia làm hao hụt vitamin B1 và nhóm B"),
+             ("magie", 1, "rượu bia làm mất magie qua nước tiểu"), ("kem", 1, "người uống rượu thường thiếu kẽm"),
+             ("dien_giai", 1, "bù nước + muối khoáng sau hôm nhậu")],
+    "van_phong": [("vitamin_d", 2, "ít ra nắng — dễ thiếu vitamin D (nên xét nghiệm)")],
+    "ca_dem": [("vitamin_d", 2, "ngủ ngày, ít ánh nắng"), ("melatonin", 1, "chỉnh nhịp ngủ khi làm ca đêm"),
+               ("magie", 1, "hỗ trợ ngủ sâu hơn"), ("b_complex", 1, "thức khuya, ăn uống thất thường")],
+    "cang_thang": [("ashwagandha", 2, "áp lực công việc cao"), ("magie", 1, "căng thẳng làm tăng hao hụt magie")],
+    "ngu_kem": [("magie", 2, "hỗ trợ thư giãn, dễ ngủ"), ("ashwagandha", 1, "giúp vào giấc khi căng thẳng")],
+    "mo_hoi": [("dien_giai", 2, "ra nhiều mồ hôi"), ("magie", 1, "mất magie qua mồ hôi"), ("kem", 1, "mất kẽm qua mồ hôi")],
+    "it_ca": [("omega3", 2, "ăn ít cá béo")],
+    "it_rau": [("vitamin_tong_hop", 2, "ăn ít rau, trái cây"), ("xo", 2, "thiếu chất xơ")],
+    "an_ngoai": [("vitamin_tong_hop", 1, "ăn ngoài nhiều, khó đủ vi chất"), ("whey", 1, "ăn ngoài khó đủ đạm")],
+    "kho_an_dam": [("whey", 3, "khó ăn đủ đạm từ thức ăn")],
+    "dau_khop": [("collagen", 2, "hay đau mỏi khớp"), ("omega3", 1, "hỗ trợ giảm viêm khớp nhẹ")],
+    "tieu_hoa": [("probiotic", 2, "tiêu hoá kém"), ("xo", 1, "táo bón — cần thêm chất xơ hoà tan")],
+    "hut_thuoc": [("vitamin_tong_hop", 1, "hút thuốc làm tăng nhu cầu vitamin C")],
+    "kinh_nhieu": [("sat", 1, "kinh nguyệt nhiều dễ thiếu sắt — xét nghiệm trước")],
+    "tap_nang": [("beta_alanine", 1, "tập HIIT / superset nhiều"), ("dien_giai", 1, "tập nặng ra nhiều mồ hôi"),
+                 ("creatine", 1, "tập cường độ cao")],
+}
+_NGHE = [("nhau", r"kinh doanh|sale|bán hàng|tiếp khách|nhà hàng|quán|bar|giám đốc|chủ doanh nghiệp|môi giới|bất động sản"),
+         ("van_phong", r"văn phòng|kế toán|nhân viên|IT|lập trình|ngân hàng|hành chính|thiết kế|giáo viên|marketing|kỹ sư"),
+         ("ca_dem", r"ca đêm|bác sĩ|điều dưỡng|y tá|bảo vệ|công nhân|tài xế|phi công|tiếp viên"),
+         ("mo_hoi", r"ngoài trời|xây dựng|giao hàng|shipper|công trình|nông|thợ"),
+         ("cang_thang", r"giám đốc|quản lý|chủ doanh nghiệp|trưởng phòng|kinh doanh")]
+
+
+def loi_song_goi_y(nghe: str) -> list[str]:
+    """Gợi ý đặc thù lối sống từ nghề nghiệp trong hồ sơ (HLV sửa lại được)."""
+    import re as _re
+    s = str(nghe or "")
+    return [k for k, p in _NGHE if s and _re.search(p, s, _re.I)]
+
+
+def de_xuat_bo_sung(h: HoSo, hs: dict | None = None) -> dict:
+    """Đề xuất TPBS riêng cho khách.
+    → {"nen": [...], "co_the": [...], "dang_co": [...], "lich": {khi: [món]}, "canh_bao": [str]}
+    Mỗi món: {id, ten, icon, lieu (đã cá nhân hoá), vi_sao, luu_y, bang_chung, ly_do [str], muc ("nen"/"co_the"),
+              trang_thai (với món đang có: "tiep_tuc" / "chua_can" / "han_che")}."""
+    hs = hs or {}
+    ls = set(hs.get("loi_song") or [])
+    co = [x for x in (hs.get("bs_dang_co") or []) if x in BO_SUNG]
+    an = set(hs.get("bs_an") or [])
+    che = set(h.che_do or [])
+    diem: dict[str, int] = {}
+    ly_do: dict[str, list[str]] = {}
+
+    def them(i, d, lydo):
+        diem[i] = diem.get(i, 0) + d
+        ly_do.setdefault(i, [])
+        if lydo not in ly_do[i]:
+            ly_do[i].append(lydo)
+    mt = MUC_TIEU.get(h.muc_tieu, "")
+    for i in GOI_Y_BO_SUNG.get(h.muc_tieu, ["whey", "creatine"]):
+        them(i, 2 if i in ("creatine", "whey") else 1, f"hợp mục tiêu {mt.lower()}")
+    for f in ls:
+        for i, d, lydo in _LS_BS.get(f, []):
+            them(i, d, lydo)
+    if h.tuoi >= 50:
+        them("vitamin_d", 1, "trên 50 tuổi — da tổng hợp vitamin D kém hơn")
+        them("creatine", 1, "trên 50 tuổi — giúp giữ cơ, sức mạnh")
+    if "khong_sua" in che or "thuan_chay" in che:
+        them("canxi", 2, "không dùng sữa — dễ thiếu canxi")
+    if "thuan_chay" in che or "chay_trung_sua" in che:
+        them("b_complex", 2, "ăn chay — cần B12")
+        them("omega3", 1, "ăn chay — thiếu EPA/DHA từ cá (chọn omega-3 từ tảo)")
+    for i in (hs.get("bo_sung") or []):                     # HLV chọn tay → luôn khuyên
+        them(i, 3, "HLV chọn cho bạn")
+    # chặn / hạ theo tình trạng
+    canh_bao = []
+    if "huyet_ap" in ls:
+        for i in ("caffeine", "pre_workout", "fat_burner"):
+            diem[i] = -9
+        canh_bao.append("Huyết áp cao / tim mạch: tránh caffeine liều cao, pre-workout, thuốc đốt mỡ; hỏi bác sĩ trước khi dùng TPBS mới.")
+    if "ngu_kem" in ls or "ca_dem" in ls:
+        if "caffeine" in diem:
+            diem["caffeine"] = min(diem["caffeine"], 0)
+        canh_bao.append("Ngủ kém / ca đêm: không dùng caffeine trong 8 giờ trước giờ ngủ — giấc ngủ quan trọng hơn mọi TPBS.")
+    if "khong_sua" in che or "thuan_chay" in che:
+        diem["whey"] = min(diem.get("whey", 0), 0)
+        canh_bao.append("Không dùng sữa: thay whey bằng whey isolate (ít lactose) hoặc đạm thực vật (đậu nành, đậu Hà Lan).")
+    if "nhau" in ls:
+        canh_bao.append("Rượu bia làm giảm tổng hợp cơ tới 24–48 giờ và dễ tích mỡ bụng — TPBS không bù được. "
+                        "Ngày nhậu: ăn đủ đạm trước, xen 1 ly nước lọc mỗi ly bia, bỏ món chiên, hôm sau vẫn tập nhẹ.")
+    if "dung_thuoc" in ls:
+        canh_bao.append("Đang dùng thuốc thường xuyên: đưa danh sách TPBS cho bác sĩ / dược sĩ kiểm tra tương tác trước.")
+
+    def mon(i, muc):
+        x = {"id": i, **BO_SUNG[i], "ly_do": ly_do.get(i, []) or [BO_SUNG[i]["vi_sao"]], "muc": muc, "khi": KHI.get(i, "tuy")}
+        if i == "caffeine":
+            x["lieu"] += f" — với {h.kg:g} kg: khoảng {3 * h.kg:.0f}–{6 * h.kg:.0f} mg"
+        if i == "creatine":
+            x["lieu"] = f"{5 if h.kg >= 80 else 3}–5 g mỗi ngày (≈ {0.04 * h.kg:.1f} g với {h.kg:g} kg), uống lúc nào cũng được, không cần nạp liều"
+        if i == "whey":
+            x["lieu"] = f"1 muỗng (~25 g đạm){' × 2' if h.kg >= 85 else ''} khi bữa ăn chưa đủ đạm — sau tập hoặc bữa phụ"
+        return x
+    xep = sorted([i for i, d in diem.items() if d > 0 and i not in an and i not in KHONG_KHUYEN],
+                 key=lambda i: (-diem[i], list(BO_SUNG).index(i)))
+    moi = [i for i in xep if i not in co]
+    nen_id = [i for i in moi if diem[i] >= 2][:4]            # tối đa 4 món "nên" — khách dễ làm, đỡ tốn tiền
+    nen = [mon(i, "nen") for i in nen_id]
+    co_the = [mon(i, "co_the") for i in moi if i not in nen_id]
+    dang_co = []
+    for i in co:
+        x = mon(i, "nen" if diem.get(i, 0) >= 2 else "co_the")
+        d = diem.get(i, 0)
+        if d < 0 or i == "fat_burner":
+            x["trang_thai"], x["nhan"] = "han_che", "⚠️ Nên dừng / hỏi bác sĩ"
+        elif i in KHONG_KHUYEN or d == 0:
+            x["trang_thai"], x["nhan"] = "chua_can", "⏸ Chưa cần — có thể ngưng mua"
+        else:
+            x["trang_thai"], x["nhan"] = "tiep_tuc", "✅ Tiếp tục dùng"
+        dang_co.append(x)
+    dang_co.sort(key=lambda x: ["tiep_tuc", "han_che", "chua_can"].index(x["trang_thai"]))
+    lich: dict[str, list[dict]] = {}
+    for x in [y for y in dang_co if y["trang_thai"] == "tiep_tuc"] + nen:
+        lich.setdefault(x["khi"], []).append(x)
+    lich = {k: lich[k] for k in KHI_TEN if k in lich}
+    return {"nen": nen, "co_the": co_the, "dang_co": dang_co, "lich": lich, "canh_bao": canh_bao}

@@ -711,3 +711,17 @@ def test_v44_thu_vien_mo_rong_va_doi_bai():
     lai = ga.tu_bang(nb, ga.bang_buoi(nb, "giam_mo", 1, 1), "giam_mo", 1, 1)
     assert lai["bai"][1]["loai"] == "M"                                   # dạng HLV đổi được giữ khi sửa tiếp
     assert ga.canh_bao_bai([nb], 1, ["Lưng dưới"])                         # chọn được nhưng có nhắc
+
+
+def test_v45_de_xuat_bo_sung():
+    from core import dinh_duong as dd
+    h = dd.HoSo(gioi_tinh="Nam", tuoi=38, kg=82, muc_tieu="giam_mo")
+    r = dd.de_xuat_bo_sung(h, {"loi_song": ["nhau", "huyet_ap"], "bs_dang_co": ["nac", "bcaa", "fat_burner", "caffeine"]})
+    tt = {x["id"]: x["trang_thai"] for x in r["dang_co"]}
+    assert tt == {"nac": "tiep_tuc", "bcaa": "chua_can", "fat_burner": "han_che", "caffeine": "han_che"}
+    ids = [x["id"] for x in r["nen"]]
+    assert "b_complex" in ids and "caffeine" not in ids and len(ids) <= 4
+    assert any("Rượu bia" in w for w in r["canh_bao"]) and any("Huyết áp" in w for w in r["canh_bao"])
+    assert "nhau" in dd.loi_song_goi_y("Giám đốc kinh doanh") and dd.loi_song_goi_y("") == []
+    assert dd.de_xuat_bo_sung(h, {})["nen"]                                   # chưa thiết lập vẫn có gợi ý theo mục tiêu
+    assert all(i in dd.KHI for i in dd.BO_SUNG)

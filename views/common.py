@@ -123,10 +123,23 @@ def form_dd(k: dict, hs: dict, vai: str, nguoi: str):
             kct = a.number_input("Ghi đè kcal TB / ngày", 0, 6000, int(hs.get("kcal_tay") or 0), step=50, help="0 = để web tự tính")
             dgk = b.number_input("Ghi đè đạm (g/kg cân nặng)", 0.0, 3.5, float(hs.get("dam_g_kg") or 0), step=0.1,
                                  help="0 = theo mức đạm ở trên. Người BMI ≥ 30 có thể đặt thấp hơn (VD 1,6) để quy về cân mục tiêu")
-            ui.sec("Thực phẩm bổ sung khuyến nghị (khách thấy — không bắt buộc)")
-            bs = st.multiselect("Chọn món gợi ý cho khách", list(dd.BO_SUNG), format_func=lambda x: f"{dd.BO_SUNG[x]['icon']} {dd.BO_SUNG[x]['ten']}",
-                                default=[x for x in (hs.get("bo_sung") or dd.GOI_Y_BO_SUNG.get(hs.get("muc_tieu", "giam_mo"), [])) if x in dd.BO_SUNG],
-                                help="Để trống = gợi ý mặc định theo mục tiêu")
+            ui.sec("Thực phẩm bổ sung (TPBS) — web tự đề xuất theo khách")
+            _bs_ten = lambda x: f"{dd.BO_SUNG[x]['icon']} {dd.BO_SUNG[x]['ten']}"  # noqa: E731
+            a, b = st.columns(2)
+            bs_co = a.multiselect("TPBS khách đang có / đang uống", list(dd.BO_SUNG), format_func=_bs_ten,
+                                  default=[x for x in hs.get("bs_dang_co") or [] if x in dd.BO_SUNG],
+                                  help="Web đánh giá từng món: tiếp tục dùng · chưa cần · nên dừng — và liều dùng theo cân nặng")
+            ls_goi_y = dd.loi_song_goi_y(k.get("nghe_nghiep"))
+            ls = b.multiselect("Đặc thù công việc / lối sống", list(dd.LOI_SONG), format_func=dd.LOI_SONG.get,
+                               default=[x for x in (hs.get("loi_song") if hs.get("loi_song") is not None else ls_goi_y) if x in dd.LOI_SONG],
+                               help=("Nghề nghiệp trong hồ sơ: " + (k.get("nghe_nghiep") or "chưa ghi")
+                                     + (" → đã tick sẵn gợi ý, anh sửa lại cho đúng" if ls_goi_y and hs.get("loi_song") is None else "")))
+            a, b = st.columns(2)
+            bs = a.multiselect("Thêm tay món muốn khuyên", [x for x in dd.BO_SUNG if x not in dd.KHONG_KHUYEN], format_func=_bs_ten,
+                               default=[x for x in (hs.get("bo_sung") if hs.get("loi_song") is not None else []) or [] if x in dd.BO_SUNG],
+                               help="Ngoài các món web tự đề xuất")
+            bs_an = b.multiselect("Ẩn món không muốn khuyên", list(dd.BO_SUNG), format_func=_bs_ten,
+                                  default=[x for x in hs.get("bs_an") or [] if x in dd.BO_SUNG])
         ui.sec("Thói quen ăn")
         kt = st.radio("Kiểu thực đơn", ["viet", "tach"], index=0 if hs.get("kieu_td", "viet") != "tach" else 1, horizontal=True,
                       format_func={"viet": "🇻🇳 Món Việt (phở, bún, cơm phần…)", "tach": "🥡 Món tách (meal-prep: đạm · tinh bột · rau)"}.get)
@@ -145,7 +158,7 @@ def form_dd(k: dict, hs: dict, vai: str, nguoi: str):
                 moi.update({"gioi_tinh": gt, "tuoi": tuoi, "cao": cao, "kg": kg, "pbf": pbf or None, "bo_pbf": not pbf,
                             "van_dong": vd, "buoi_tuan": bt, "phut_buoi": pb, "cuong_do": cd, "cardio_phut_tuan": cardio,
                             "ngay_tap": ngay_tap, "muc_tieu": mt, "toc_do": tdo, "kcal_tay": kct or None, "dam_g_kg": dgk or None, "bmr_inbody": bmr_ib or None,
-                            "muc_dam": mdam, "bo_sung": bs})
+                            "muc_dam": mdam, "bo_sung": bs, "bs_dang_co": bs_co, "loi_song": ls, "bs_an": bs_an})
             if luu_hs_dd(k["ma"], moi, nguoi):
                 if hlv:
                     from core import thong_tin as ttin
@@ -191,6 +204,10 @@ DD_CSS = """<style>
 .dd-bsc{background:#fff;border:1px solid #E6DCC6;border-radius:16px;padding:14px 16px}
 .dd-bsc h4{margin:0 0 4px;font-size:1rem}.dd-bsc .l{font-weight:700;color:#7A5B14;font-size:.84rem;margin:4px 0}
 .dd-bsc p{margin:2px 0;font-size:.82rem;color:#4a463f}.dd-bsc .w{color:#B4442F}.dd-bsc .e{color:#8b8577;font-size:.72rem;margin-top:6px}
+.dd-bsc .v{color:#2E5E3A}.dd-bsc .t{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 9px;border-radius:99px;margin-bottom:6px;background:#EAF3EC;color:#2E5E3A}
+.dd-bsc .t.chua_can{background:#F2EEE4;color:#7a7364}.dd-bsc .t.han_che{background:#FBE9E5;color:#B4442F}
+.dd-bsl{display:grid;gap:8px;margin:4px 0 12px}.dd-bsl>div{background:#fff;border:1px solid #E6DCC6;border-radius:12px;padding:10px 14px;display:flex;gap:14px;flex-wrap:wrap;font-size:.85rem}
+.dd-bsl b{min-width:190px;color:#7A5B14}
 .dd-week{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:6px 0 12px}
 @media(max-width:760px){.dd-week{grid-template-columns:repeat(4,1fr)}}
 .dd-wd{background:#fff;border:1px solid #E6DCC6;border-radius:14px;padding:10px;text-align:center}
@@ -269,10 +286,14 @@ def _the_bo_sung(ds: list[dict], h) -> str:
     out = ""
     for x in ds:
         lieu = x["lieu"]
-        if x["id"] == "caffeine":
+        if x["id"] == "caffeine" and "với" not in lieu:
             lieu += f" — với {h.kg:g} kg: khoảng {3 * h.kg:.0f}–{6 * h.kg:.0f} mg"
-        out += (f'<div class="dd-bsc"><h4>{x["icon"]} {E(x["ten"])}</h4><div class="l">{E(lieu)}</div>'
-                f'<p>{E(x["vi_sao"])}</p><p class="w">⚠️ {E(x["luu_y"])}</p><div class="e">Mức bằng chứng: {E(x["bang_chung"])}</div></div>')
+        nhan = f'<span class="t {x.get("trang_thai", "")}">{E(x["nhan"])}</span>' if x.get("nhan") else ""
+        vi = (f'<p class="v">🎯 Hợp với bạn vì: {E("; ".join(x["ly_do"]))}</p>' if x.get("ly_do") and x.get("trang_thai") != "chua_can"
+              else f'<p>{E(x["vi_sao"])}</p>')
+        khi = f' · {E(dd.KHI_TEN.get(x["khi"], ""))}' if x.get("khi") and x.get("trang_thai") != "chua_can" else ""
+        out += (f'<div class="dd-bsc">{nhan}<h4>{x["icon"]} {E(x["ten"])}</h4><div class="l">{E(lieu)}{khi}</div>'
+                f'{vi}<p class="w">⚠️ {E(x["luu_y"])}</p><div class="e">Mức bằng chứng: {E(x["bang_chung"])}</div></div>')
     return f'<div class="dd-bs">{out}</div>'
 
 
@@ -419,10 +440,32 @@ def dinh_duong(k: dict, vai: str, nguoi: str, q: dict | None = None):
 
     if "bs" in T:
         with T["bs"]:
-            ds = dd.bo_sung(h, hs.get("bo_sung"))
-            ui.note("<b>Không bắt buộc</b> — ăn đủ theo thực đơn là nền tảng. Đây là những món có bằng chứng tốt, phù hợp mục tiêu "
-                    f"<b>{E(dd.MUC_TIEU.get(h.muc_tieu, ''))}</b>. Đang dùng thuốc, có bệnh nền, mang thai → hỏi bác sĩ trước.")
-            st.markdown(_the_bo_sung(ds, h), unsafe_allow_html=True)
+            hs_bs = dict(hs)
+            if hs_bs.get("loi_song") is None:                 # chưa thiết lập → gợi ý từ nghề nghiệp
+                hs_bs["loi_song"] = dd.loi_song_goi_y(k.get("nghe_nghiep"))
+            dx = dd.de_xuat_bo_sung(h, hs_bs)
+            ls_txt = ", ".join(dd.LOI_SONG[x].split(" ", 1)[1].lower() for x in hs_bs.get("loi_song") or [] if x in dd.LOI_SONG)
+            ui.note("<b>Không bắt buộc</b> — ăn đủ theo thực đơn là nền tảng. Đề xuất riêng theo mục tiêu "
+                    f"<b>{E(dd.MUC_TIEU.get(h.muc_tieu, '').lower())}</b>" + (f", lối sống: <b>{E(ls_txt)}</b>" if ls_txt else "")
+                    + ". Đang dùng thuốc, có bệnh nền, mang thai → hỏi bác sĩ trước.")
+            if hlv and hs.get("loi_song") is None:
+                st.caption("💡 Chưa thiết lập TPBS cho khách — vào ⚙️ Thông số tính thực đơn → mục TPBS để chọn món khách đang có và lối sống.")
+            for w in dx["canh_bao"]:
+                st.warning(w)
+            if dx["dang_co"]:
+                ui.sec(f"💊 TPBS bạn đang có ({len(dx['dang_co'])})")
+                st.markdown(_the_bo_sung(dx["dang_co"], h), unsafe_allow_html=True)
+            if dx["nen"]:
+                ui.sec("✅ Nên dùng — hợp với bạn nhất" if not dx["dang_co"] else "➕ Nên cân nhắc thêm")
+                st.markdown(_the_bo_sung(dx["nen"], h), unsafe_allow_html=True)
+            if dx["lich"]:
+                ui.sec("⏰ Lịch uống trong ngày")
+                st.markdown('<div class="dd-bsl">' + "".join(
+                    f'<div><b>{E(dd.KHI_TEN[kh])}</b><span>{" · ".join(E(x["icon"] + " " + x["ten"]) for x in ds_)}</span></div>'
+                    for kh, ds_ in dx["lich"].items()) + "</div>", unsafe_allow_html=True)
+            if dx["co_the"]:
+                with st.expander(f"Có thể dùng thêm nếu muốn ({len(dx['co_the'])}) — không ưu tiên"):
+                    st.markdown(_the_bo_sung(dx["co_the"], h), unsafe_allow_html=True)
             st.caption("Nguồn: các tuyên bố quan điểm của Hiệp hội Dinh dưỡng Thể thao Quốc tế (ISSN): đạm (Jäger et al., 2017), "
                        "creatine (Kreider et al., 2017), caffeine (Guest et al., 2021). Chọn sản phẩm có kiểm định bên thứ ba.")
 

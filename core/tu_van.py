@@ -544,17 +544,51 @@ def to_row(h: dict) -> dict:
 
 
 # ------------------------------------------------------------------ giáo án mẫu buổi F2 (theo mục tiêu)
+BAI_THEM = "tvbai|"           # v4.4: bài HLV tự thêm vào thư viện (bảng GiaoAn, ma_kh = THU_VIEN)
+THU_VIEN = "_thu_vien"
+_LIB: dict = {}
+
+
+def _bai_them() -> list[dict]:
+    try:
+        from core import db
+        return [v for k, v in db.latest("GiaoAn", THU_VIEN).items() if k.startswith(BAI_THEM) and v.get("id") and v.get("ten")]
+    except Exception:  # noqa: BLE001 — chưa có kết nối dữ liệu → chỉ dùng thư viện gốc
+        return []
+
+
 def library() -> dict:
-    return config.load_json("thu_vien_bai_tap.json")
+    """Thư viện bài tập (file gốc) + bài HLV tự thêm. Nhớ kết quả, chỉ tính lại khi danh sách bài thêm đổi."""
+    base = config.load_json("thu_vien_bai_tap.json")
+    them = _bai_them()
+    sig = tuple(sorted((str(x["id"]), str(x.get("_luc", ""))) for x in them))
+    if _LIB.get("sig") == sig and _LIB.get("base") is base:
+        return _LIB["lib"]
+    lib = base
+    if them:
+        nhom = {k: {**v, "bai": list(v["bai"])} for k, v in base["nhom"].items()}
+        co = {b["id"] for n in nhom.values() for b in n["bai"]}
+        for x in them:
+            nk = x.get("nhom") if x.get("nhom") in nhom else "core"
+            b = {k: x[k] for k in ("id", "ten", "loai", "dung_cu", "kho", "co") if k in x}
+            b.update({"mo_rong": True, "tu_them": True})
+            if b["id"] in co:                          # sửa lại bài đã thêm
+                for n in nhom.values():
+                    n["bai"] = [b if y["id"] == b["id"] else y for y in n["bai"]]
+            else:
+                nhom[nk]["bai"].append(b)
+                co.add(b["id"])
+        lib = {**base, "nhom": nhom}
+    idx = {b["id"]: {**b, "nhom": nk, "nhom_ten": n["ten"]} for nk, n in lib["nhom"].items() for b in n["bai"]}
+    _LIB.update({"sig": sig, "base": base, "lib": lib, "idx": idx})
+    return lib
 
 
 def exercise(eid: str) -> dict | None:
-    """Tra bài theo id → {id, ten, loai, dung_cu, nhom, nhom_ten}."""
-    for nk, n in library()["nhom"].items():
-        for b in n["bai"]:
-            if b["id"] == eid:
-                return {**b, "nhom": nk, "nhom_ten": n["ten"]}
-    return None
+    """Tra bài theo id → {id, ten, loai, dung_cu, kho, nhom, nhom_ten}."""
+    library()
+    e = _LIB["idx"].get(eid)
+    return dict(e) if e else None
 
 
 def exercise_choices(nhom: str) -> list[str]:

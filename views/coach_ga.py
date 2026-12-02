@@ -62,6 +62,47 @@ def _ten(eid):
     return ga.ex(eid)["ten"]
 
 
+def _nhan_doi(x: str, goc: str) -> str:
+    """Nhãn bài thay trong ô đổi bài: ＝ cùng độ khó · ↓ dễ hơn · ↑ khó hơn (chỉ HLV)."""
+    d = ga.do_kho(x) - ga.do_kho(goc)
+    dau = "＝" if d == 0 else ("↓ dễ hơn" if d < 0 else "↑ khó hơn")
+    return f"{dau} · {_ten(x)}  ·  {ga.dang(x)[0]} · {ga.ex(x).get('dung_cu', '')} · độ khó {ga.do_kho(x)}/5"
+
+
+def them_bai_ui(nguoi: str, key: str) -> None:
+    """v4.4: HLV thêm bài chưa có vào thư viện — dùng được ngay trong bảng giáo án, ô đổi bài và bản đồ cơ."""
+    from core import db, volume as vo
+    import re
+    import unicodedata
+    lib = tv.library()["nhom"]
+    with st.form(key=f"{key}_form", clear_on_submit=True, border=False):
+        a, b = st.columns([1.6, 1])
+        ten = a.text_input("Tên bài (ghi rõ thanh đòn / tạ đơn / máy…)", placeholder="VD Dumbbell Hip Thrust một chân")
+        nh = b.selectbox("Nhóm động tác", list(lib), format_func=lambda x: lib[x]["ten"])
+        a, b, c, d = st.columns(4)
+        lo = a.selectbox("Dạng", list(ga.DANG), format_func=ga.DANG.get)
+        dc = b.text_input("Dụng cụ", placeholder="VD Tạ đơn + ghế")
+        kho = c.select_slider("Độ khó", [1, 2, 3, 4, 5], value=2, help="1 dễ nhất · 5 khó nhất — dùng để xếp bài thay cho khách")
+        co = d.selectbox("Cơ chính", list(vo.CO), format_func=lambda x: vo.CO[x][0])
+        gui = st.form_submit_button("➕ Thêm vào thư viện", type="primary")
+    if not gui:
+        return
+    ten_s = re.sub(r"\s+", " ", ten or "").strip()
+    if not ten_s:
+        st.warning("Nhập tên bài trước.")
+        return
+    if ten_s.lower() in {x["ten"].lower() for v in lib.values() for x in v["bai"]}:
+        st.info(f"**{ten_s}** đã có trong thư viện — chọn trực tiếp trong bảng.")
+        return
+    slug = unicodedata.normalize("NFKD", ten_s.replace("đ", "d").replace("Đ", "D")).encode("ascii", "ignore").decode()
+    eid = "tu_" + (re.sub(r"[^a-z0-9]+", "_", slug.lower()).strip("_")[:40] or "bai")
+    bai = {"id": eid, "ten": ten_s, "nhom": nh, "loai": lo, "dung_cu": dc.strip(), "kho": int(kho), "co": co}
+    if db.append("GiaoAn", tv.BAI_THEM + eid, bai, nguoi, tv.THU_VIEN):
+        st.toast(f"Đã thêm {ten_s} vào thư viện — chọn được ngay trong bảng")
+        st.rerun()
+    st.error("Chưa lưu được — kiểm tra kết nối rồi thử lại.")
+
+
 def _cc(fn, *a, **kw):
     try:
         return fn(*a, alignment="center", **kw)
@@ -191,14 +232,19 @@ def trang(user: dict, k: dict):
         wk = ga.week_no(start, bt.today())
         st.markdown(f'<div class="gs-flow">Tuần {wk} · {ga.PHASES[ga.phase_of(wk)]} · liều tự đổi theo giai đoạn (tuần 1–4 · 5–8 · 9–12) · '
                     f'Cardio: {E(ga.cardio(goal, wk))}</div>', unsafe_allow_html=True)
-        st.caption("✏️ Bấm thẳng vào ô để sửa: **Bài** · **Hiệp × lần** (VD 4x8, 3x12–15, 3x40 giây) · **RPE** (VD 7–8) · **Nghỉ** · "
-                   "**STT** · **SS** = superset, ghi cùng chữ A / B cho các bài tập liền nhau. Thêm bài ở dòng trống cuối bảng.")
         lib = tv.library()["nhom"]
-        ten_ok = [b_["ten"] for nh in lib for b_ in sorted(lib[nh]["bai"], key=lambda b_: ga.do_kho(b_["id"])) if ga.allowed(b_["id"], lv, lim)]
+        n_bai = sum(len(v["bai"]) for v in lib.values())
+        st.caption(f"✏️ Bấm thẳng vào ô để sửa — **mọi cột đều sửa được**: **Bài** (đủ {n_bai} bài, gõ vài chữ để tìm) · **Dạng** "
+                   "(Compound / Multi / Isolate / Core… — liều tự tính theo dạng mới) · **Hiệp × lần** (VD 4x8, 3x12–15, 3x40 giây) · "
+                   "**RPE** (VD 7–8) · **Nghỉ** · **STT** · **SS** = superset, ghi cùng chữ A / B cho các bài tập liền nhau. "
+                   "Thêm bài ở dòng trống cuối bảng. Chưa có bài cần tìm → mục **➕ Thêm bài mới vào thư viện** bên dưới.")
+        # v4.4: HLV chọn được MỌI bài (không lọc theo trình độ / vùng chấn thương — chỉ cảnh báo bên dưới)
+        ten_ok = [b_["ten"] for nh in lib for b_ in sorted(lib[nh]["bai"], key=lambda b_: (ga.do_kho(b_["id"]), bool(b_.get("mo_rong"))))]
         ten_ok += [it["ten"] for bu in work["buoi"] for it in bu["bai"] if it["ten"] not in ten_ok]
         cfg = {"STT": _cc(st.column_config.NumberColumn, "STT", min_value=1, max_value=30, step=1, width="small"),
                "Bài": st.column_config.SelectboxColumn("Bài tập", options=ten_ok, required=True, width="medium"),
-               "Dạng": _cc(st.column_config.TextColumn, "Dạng", disabled=True, width="small"),
+               "Dạng": _cc(st.column_config.SelectboxColumn, "Dạng", options=list(ga.DANG.values()), width="small",
+                           help="Đổi dạng bài: liều (hiệp × lần, nghỉ) tự tính lại theo dạng mới, trừ ô HLV đã ghi tay"),
                "Superset": _cc(st.column_config.TextColumn, "SS", max_chars=2, width="small"),
                "Hiệp × lần": _cc(st.column_config.TextColumn, "Hiệp × lần", width="small"),
                "RPE": _cc(st.column_config.TextColumn, "RPE", width="small"),
@@ -209,6 +255,7 @@ def trang(user: dict, k: dict):
                         f'<span class="gs-n">{len(bu["bai"])} bài' + (" · mạch bài" if bu.get("circuit") else "") + "</span></div>",
                         unsafe_allow_html=True)
             ed = st.data_editor(pd.DataFrame(ga.bang_buoi(bu, goal, wk, lv)), column_config=cfg, num_rows="dynamic",
+                                column_order=[c_ for c_ in ("STT", "Bài", "Dạng", "Superset", "Hiệp × lần", "RPE", "Nghỉ")],
                                 hide_index=True, use_container_width=True, key=f"de_{ma}_{bu['ma']}_{ver}_{wk}")
             nb = ga.tu_bang(bu, ed.to_dict("records"), goal, wk, lv)
             st.markdown(f'<div class="gs-flow">{_flow(nb["bai"])}</div>', unsafe_allow_html=True)
@@ -233,7 +280,9 @@ def trang(user: dict, k: dict):
                 st.warning("Không tìm được bài thay phù hợp — chọn bài khác trong bảng.")
         if S.get("_ga_doi"):
             st.success("Đã đổi: " + " · ".join(f"{a_} → **{b_}**" for a_, b_ in S.pop("_ga_doi")))
-        for w in ga.check(new_plan, kieu):
+        with st.expander("➕ Thêm bài mới vào thư viện (chưa có trong danh sách chọn)"):
+            them_bai_ui(user["name"], f"tb_{ma}")
+        for w in ga.check(new_plan, kieu) + ga.canh_bao_bai(new_plan, lv, lim):
             st.warning(w)
         chua_luu = not plan or plan["buoi"] != new_plan or _sig(plan) != _sig(params) or str(plan.get("ngay_bat_dau"))[:10] != start.isoformat()
         note = st.text_input("Ghi chú giáo án (khách thấy — VD khởi động, lưu ý kỹ thuật)", value=work.get("ghi_chu", ""), key=f"gc_{ma}")
@@ -393,14 +442,16 @@ def ghi_buoi(k: dict, P_: dict, nguoi: str, vai: str = "hlv", chua_luu: bool = F
     st.markdown(f'<div class="gs-h"><span class="gs-ma">{"PHỤC HỒI" if bm_luu == "PH" else "BUỔI " + E(str(bm))}</span>'
                 f'<span class="gs-t">{E(bu["ten"])}</span><span class="gs-n">Tuần {wk} · {E(ga.PHASES[ga.phase_of(wk)])}</span></div>',
                 unsafe_allow_html=True)
-    st.caption("Bấm vào **tên bài** để đổi sang bài tương đương. Ghi kg và số lần thực tế từng hiệp; để trống hiệp không tập.")
+    st.caption("Bấm vào **tên bài** để đổi bài: đầu danh sách là bài **cùng biến thể, cùng độ khó** (＝), sau đó **dễ dần** (↓). "
+               "Ghi kg và số lần thực tế từng hiệp; để trống hiệp không tập.")
     nhan = ga.nhan_ss(bu["bai"])
     ids = {it["id"] for it in bu["bai"]}
     lau_cur = None
     bai = []
     for j, it0 in enumerate(bu["bai"]):
         lim_ = sorted(set(P_.get("han_che") or []) | set(CT))
-        alt = [it0["id"]] + ga.ung_vien(it0["id"], ids, P_["trinh_do"], lim_, n=8)
+        # v4.4: cùng biến thể + cùng độ khó trước, rồi xuống dần bài dễ hơn (HLV thấy thêm bài khó hơn ở cuối)
+        alt = [it0["id"]] + ga.ung_vien_khach(it0["id"], ids, P_["trinh_do"], lim_, kho_hon=hlv)
         t_ = ga.tang(it0["id"])
         if t_ and t_ != lau_cur and it0.get("loai") not in ("S", "T"):
             st.markdown(f'<div class="gx-lau">{"⬇️" if t_ == 1 else "⬆️"} LẦU {t_}</div>', unsafe_allow_html=True)
@@ -411,8 +462,7 @@ def ghi_buoi(k: dict, P_: dict, nguoi: str, vai: str = "hlv", chua_luu: bool = F
         with st.container(key=f"gx_{km}_{bm_luu}_{j}"):
             head = st.empty()
             eid = st.selectbox("Bài tập", alt, key=f"sw_{km}_{bm_luu}_{j}", label_visibility="collapsed",
-                               format_func=lambda x, o=it0["id"]: _ten(x) if x == o else
-                               f"↺ {_ten(x)}  ·  {ga.dang(x)[0]} · {ga.ex(x).get('dung_cu', '')}")
+                               format_func=lambda x, o=it0["id"]: _ten(x) if x == o else _nhan_doi(x, o))
             e = ga.ex(eid)
             it = it0 if eid == it0["id"] else {**it0, **{x: e[x] for x in ("id", "ten", "nhom", "loai", "dung_cu")},
                                                 "thay_cho": it0.get("thay_cho") or it0["ten"]}

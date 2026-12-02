@@ -1,5 +1,5 @@
 {
- "_phien_ban": "v3.59",
+ "_phien_ban": "v4.4 · 2026-12-02",
  "loai": {
   "A": {
    "ten": "Kích hoạt · sửa tư thế",
@@ -50,25 +50,133 @@
      "id": "smith_squat",
      "ten": "Smith Machine Squat",
      "loai": "C",
-     "dung_cu": "Smith"
+     "dung_cu": "Smith",
+     "kho": 3
     },
     {
      "id": "smith_sumo",
      "ten": "Smith Sumo Squat",
      "loai": "C",
-     "dung_cu": "Smith"
+     "dung_cu": "Smith",
+     "kho": 3
     },
     {
      "id": "db_goblet",
      "ten": "Dumbbell Goblet Squat",
      "loai": "C",
-     "dung_cu": "Tạ đơn"
+     "dung_cu": "Tạ đơn",
+     "kho": 2
     },
     {
      "id": "leg_press",
      "ten": "Leg Press (máy)",
      "loai": "C",
-     "dung_cu": "Máy"
+     "dung_cu": "Máy",
+     "kho": 2
+    },
+    {
+     "id": "bb_back_squat",
+     "ten": "Barbell Back Squat (squat đòn sau vai)",
+     "loai": "C",
+     "dung_cu": "Thanh đòn + rack",
+     "kho": 4,
+     "mo_rong": true
+    },
+    {
+     "id": "bb_front_squat",
+     "ten": "Barbell Front Squat (squat đòn trước ngực)",
+     "loai": "C",
+     "dung_cu": "Thanh đòn + rack",
+     "kho": 5,
+     "mo_rong": true
+    },
+    {
+     "id": "smith_front_squat",
+     "ten": "Smith Front Squat",
+     "loai": "C",
+     "dung_cu": "Smith",
+     "kho": 4,
+     "mo_rong": true
+    },
+    {
+     "id": "hack_squat",
+     "ten": "Hack Squat (máy)",
+     "loai": "C",
+     "dung_cu": "Máy",
+     "kho": 3,
+     "mo_rong": true
+    },
+    {
+     "id": "db_sumo_squat",
+     "ten": "Dumbbell Sumo Squat (squat sumo tạ đơn)",
+     "loai": "C",
+     "dung_cu": "Tạ đơn",
+     "kho": 2,
+     "mo_rong": true
+    },
+    {
+     "id": "db_goblet_heel",
+     "ten": "Dumbbell Goblet Squat kê gót (thiên đùi trước)",
+     "loai": "C",
+     "dung_cu": "Tạ đơn + bục",
+     "kho": 2,
+     "mo_rong": true
+    },
+    {
+     "id": "kb_goblet",
+     "ten": "Kettlebell Goblet Squat",
+     "loai": "C",
+     "dung_cu": "Kettlebell",
+     "kho": 2,
+     "mo_rong": true
+    },
+    {
+     "id": "db_squat",
+     "ten": "Dumbbell Squat (2 tạ đơn hai bên)",
+     "loai": "C",
+     "dung_cu": "Tạ đơn",
+     "kho": 3,
+     "mo_rong": true
+    },
+    {
+     "id": "box_squat",
+     "ten": "Box Squat tạ đơn (ngồi chạm ghế)",
+     "loai": "C",
+     "dung_cu": "Tạ đơn + ghế",
+     "kho": 1,
+     "mo_rong": true
+    },
+    {
+     "id": "bw_squat",
+     "ten": "Bodyweight Squat (squat tay không)",
+     "loai": "C",
+     "dung_cu": "Không cần",
+     "kho": 1,
+     "mo_rong": true
+    },
+    {
+     "id": "leg_press_narrow",
+     "ten": "Leg Press chân hẹp (máy)",
+     "loai": "C",
+     "dung_cu": "Máy",
+     "kho": 2,
+     "mo_rong": true
+    },
+    {
+     "id": "sl_leg_press",
+     "ten": "Single-leg Leg Press (đạp đùi một chân)",
+     "loai": "M",
+     "dung_cu": "Máy",
+     "kho": 3,
+     "mo_rong": true
+    },
+    {
+     "id": "smith_squat_pause",
+     "ten": "Smith Pause Squat (dừng 2 giây ở đáy)",
+     "loai": "C",
+     "dung_cu": "Smith",
+     "kho": 4,
+     "mo_rong": true
     }
    ]
   },
@@ -79,55 +187,184 @@
      "id": "db_rdl",
      "ten": "Dumbbell Romanian Deadlift",
      "loai": "C",
-     "dung_cu": "Tạ đơn"
+     "dung_cu": "Tạ đơn",
+     "kho": 3
     },
     {
      "id": "bb_rdl",
      "ten": "Barbell Romanian Deadlift",
      "loai": "C",
-     "dung_cu": "Thanh đòn"
+     "dung_cu": "Thanh đòn",
+     "kho": 4
     },
     {
      "id": "bb_deadlift",
      "ten": "Barbell Conventional Deadlift",
      "loai": "C",
-     "dung_cu": "Thanh đòn"
+     "dung_cu": "Thanh đòn",
+     "kho": 5
     },
     {
      "id": "bb_hip_thrust",
      "ten": "Barbell Hip Thrust",
      "loai": "M",
-     "dung_cu": "Thanh đòn + ghế"
+     "dung_cu": "Thanh đòn + ghế",
+     "kho": 3
     },
     {
      "id": "glute_trainer",
      "ten": "Glute Trainer (máy)",
      "loai": "M",
-     "dung_cu": "Máy"
+     "dung_cu": "Máy",
+     "kho": 2
     },
     {
      "id": "back_ext",
      "ten": "Hyperextension (máy)",
      "loai": "M",
-     "dung_cu": "Máy"
+     "dung_cu": "Máy",
+     "kho": 2
     },
     {
      "id": "b_stance_rdl",
      "ten": "RDL tư thế chữ B tạ đơn (B-stance)",
      "loai": "C",
-     "dung_cu": "Tạ đơn"
+     "dung_cu": "Tạ đơn",
+     "kho": 3
     },
     {
      "id": "cable_pull_through",
      "ten": "Cable Pull Through (kéo cáp qua háng)",
      "loai": "M",
-     "dung_cu": "Cáp"
+     "dung_cu": "Cáp",
+     "kho": 2
     },
     {
      "id": "sl_hip_thrust",
      "ten": "Hip Thrust một chân",
      "loai": "M",
-     "dung_cu": "Ghế"
+     "dung_cu": "Ghế",
+     "kho": 3
+    },
+    {
+     "id": "bb_sumo_deadlift",
+     "ten": "Barbell Sumo Deadlift",
+     "loai": "C",
+     "dung_cu": "Thanh đòn",
+     "kho": 5,
+     "mo_rong": true
+    },
+    {
+     "id": "trap_bar_deadlift",
+     "ten": "Trap Bar Deadlift (đòn lục giác)",
+     "loai": "C",
+     "dung_cu": "Đòn lục giác",
+     "kho": 4,
+     "mo_rong": true
+    },
+    {
+     "id": "db_deadlift",
+     "ten": "Dumbbell Deadlift",
+     "loai": "C",
+     "dung_cu": "Tạ đơn",
+     "kho": 2,
+     "mo_rong": true
+    },
+    {
+     "id": "db_sumo_deadlift",
+     "ten": "Dumbbell Sumo Deadlift",
+     "loai": "C",
+     "dung_cu": "Tạ đơn",
+     "kho": 2,
+     "mo_rong": true
+    },
+    {
+     "id": "kb_deadlift",
+     "ten": "Kettlebell Deadlift",
+     "loai": "C",
+     "dung_cu": "Kettlebell",
+     "kho": 1,
+     "mo_rong": true
+    },
+    {
+     "id": "smith_rdl",
+     "ten": "Smith Romanian Deadlift",
+     "loai": "C",
+     "dung_cu": "Smith",
+     "kho": 3,
+     "mo_rong": true
+    },
+    {
+     "id": "sl_rdl",
+     "ten": "Single-leg Dumbbell RDL (RDL một chân)",
+     "loai": "M",
+     "dung_cu": "Tạ đơn",
+     "kho": 4,
+     "mo_rong": true
+    },
+    {
+     "id": "good_morning",
+     "ten": "Barbell Good Morning",
+     "loai": "C",
+     "dung_cu": "Thanh đòn",
+     "kho": 4,
+     "mo_rong": true
+    },
+    {
+     "id": "db_hip_thrust",
+     "ten": "Dumbbell Hip Thrust",
+     "loai": "M",
+     "dung_cu": "Tạ đơn + ghế",
+     "kho": 2,
+     "mo_rong": true
+    },
+    {
+     "id": "smith_hip_thrust",
+     "ten": "Smith Hip Thrust",
+     "loai": "M",
+     "dung_cu": "Smith + ghế",
+     "kho": 3,
+     "mo_rong": true
+    },
+    {
+     "id": "bb_glute_bridge",
+     "ten": "Barbell Glute Bridge (cầu mông thanh đòn)",
+     "loai": "M",
+     "dung_cu": "Thanh đòn",
+     "kho": 2,
+     "mo_rong": true
+    },
+    {
+     "id": "db_glute_bridge",
+     "ten": "Dumbbell Glute Bridge (cầu mông tạ đơn)",
+     "loai": "M",
+     "dung_cu": "Tạ đơn",
+     "kho": 1,
+     "mo_rong": true
+    },
+    {
+     "id": "back_ext_45",
+     "ten": "45° Back Extension ôm tạ (thiên mông)",
+     "loai": "M",
+     "dung_cu": "Máy + bánh tạ",
+     "kho": 3,
+     "mo_rong": true
+    },
+    {
+     "id": "reverse_hyper",
+     "ten": "Reverse Hyperextension (nâng chân sau)",
+     "loai": "M",
+     "dung_cu": "Máy",
+     "kho": 3,
+     "mo_rong": true
+    },
+    {
+     "id": "cable_rdl",
+     "ten": "Cable Romanian Deadlift",
+     "loai": "C",
+     "dung_cu": "Cáp",
+     "kho": 2,
+     "mo_rong": true
     }
    ]
   },
@@ -138,31 +375,140 @@
      "id": "db_reverse_lunge",
      "ten": "Dumbbell Reverse Lunge",
      "loai": "M",
-     "dung_cu": "Tạ đơn"
+     "dung_cu": "Tạ đơn",
+     "kho": 3
     },
     {
      "id": "db_walking_lunge",
      "ten": "Dumbbell Walking Lunge",
      "loai": "M",
-     "dung_cu": "Tạ đơn"
+     "dung_cu": "Tạ đơn",
+     "kho": 3
     },
     {
      "id": "db_bulgarian",
      "ten": "Dumbbell Bulgarian Split Squat",
      "loai": "M",
-     "dung_cu": "Tạ đơn + ghế"
+     "dung_cu": "Tạ đơn + ghế",
+     "kho": 4
     },
     {
      "id": "db_stepup",
      "ten": "Dumbbell Step Up",
      "loai": "M",
-     "dung_cu": "Tạ đơn + bục"
+     "dung_cu": "Tạ đơn + bục",
+     "kho": 3
     },
     {
      "id": "curtsy_lunge",
      "ten": "Curtsy Lunge tạ đơn (lunge chéo sau)",
      "loai": "M",
-     "dung_cu": "Tạ đơn"
+     "dung_cu": "Tạ đơn",
+     "kho": 3
+    },
+    {
+     "id": "bw_reverse_lunge",
+     "ten": "Reverse Lunge tay không",
+     "loai": "M",
+     "dung_cu": "Không cần",
+     "kho": 1,
+     "mo_rong": true
+    },
+    {
+     "id": "bw_split_squat",
+     "ten": "Split Squat tay không (lunge tại chỗ)",
+     "loai": "M",
+     "dung_cu": "Không cần",
+     "kho": 1,
+     "mo_rong": true
+    },
+    {
+     "id": "bw_stepup",
+     "ten": "Step Up tay không",
+     "loai": "M",
+     "dung_cu": "Bục / ghế",
+     "kho": 1,
+     "mo_rong": true
+    },
+    {
+     "id": "db_split_squat",
+     "ten": "Dumbbell Split Squat (lunge tại chỗ tạ đơn)",
+     "loai": "M",
+     "dung_cu": "Tạ đơn",
+     "kho": 2,
+     "mo_rong": true
+    },
+    {
+     "id": "db_forward_lunge",
+     "ten": "Dumbbell Forward Lunge (lunge bước tới)",
+     "loai": "M",
+     "dung_cu": "Tạ đơn",
+     "kho": 3,
+     "mo_rong": true
+    },
+    {
+     "id": "db_lateral_lunge",
+     "ten": "Dumbbell Lateral Lunge (lunge ngang)",
+     "loai": "M",
+     "dung_cu": "Tạ đơn",
+     "kho": 3,
+     "mo_rong": true
+    },
+    {
+     "id": "smith_reverse_lunge",
+     "ten": "Smith Reverse Lunge",
+     "loai": "M",
+     "dung_cu": "Smith",
+     "kho": 3,
+     "mo_rong": true
+    },
+    {
+     "id": "smith_split_squat",
+     "ten": "Smith Split Squat",
+     "loai": "M",
+     "dung_cu": "Smith",
+     "kho": 3,
+     "mo_rong": true
+    },
+    {
+     "id": "smith_bulgarian",
+     "ten": "Smith Bulgarian Split Squat",
+     "loai": "M",
+     "dung_cu": "Smith + ghế",
+     "kho": 4,
+     "mo_rong": true
+    },
+    {
+     "id": "bb_reverse_lunge",
+     "ten": "Barbell Reverse Lunge",
+     "loai": "M",
+     "dung_cu": "Thanh đòn + rack",
+     "kho": 4,
+     "mo_rong": true
+    },
+    {
+     "id": "db_deficit_lunge",
+     "ten": "Dumbbell Deficit Reverse Lunge (đứng trên bục)",
+     "loai": "M",
+     "dung_cu": "Tạ đơn + bục",
+     "kho": 4,
+     "mo_rong": true
+    },
+    {
+     "id": "pistol_squat",
+     "ten": "Pistol Squat (squat một chân tới đáy)",
+     "loai": "M",
+     "dung_cu": "Không cần",
+     "kho": 5,
+     "mo_rong": true
+    },
+    {
+     "id": "skater_squat",
+     "ten": "Skater Squat (squat một chân gối chạm sàn)",
+     "loai": "M",
+     "dung_cu": "Không cần",
+     "kho": 5,
+     "mo_rong": true
     }
    ]
   },
@@ -173,37 +519,155 @@
      "id": "bb_bench",
      "ten": "Barbell Bench Press",
      "loai": "C",
-     "dung_cu": "Máy"
+     "dung_cu": "Máy",
+     "kho": 4
     },
     {
      "id": "db_bench",
      "ten": "Dumbbell Bench Press",
      "loai": "C",
-     "dung_cu": "Tạ đơn + ghế"
+     "dung_cu": "Tạ đơn + ghế",
+     "kho": 3
     },
     {
      "id": "bb_incline",
      "ten": "Barbell Incline Bench Press",
      "loai": "C",
-     "dung_cu": "Máy"
+     "dung_cu": "Máy",
+     "kho": 4
     },
     {
      "id": "db_incline",
      "ten": "Dumbbell Incline Bench Press",
      "loai": "C",
-     "dung_cu": "Tạ đơn + ghế"
+     "dung_cu": "Tạ đơn + ghế",
+     "kho": 3
     },
     {
      "id": "push_up",
      "ten": "Push Up",
      "loai": "C",
-     "dung_cu": "Không cần"
+     "dung_cu": "Không cần",
+     "kho": 2
     },
     {
      "id": "chest_press",
      "ten": "Chest Press (máy)",
      "loai": "M",
-     "dung_cu": "Máy"
+     "dung_cu": "Máy",
+     "kho": 2
+    },
+    {
+     "id": "knee_push_up",
+     "ten": "Push Up chống gối",
+     "loai": "C",
+     "dung_cu": "Không cần",
+     "kho": 1,
+     "mo_rong": true
+    },
+    {
+     "id": "incline_push_up",
+     "ten": "Incline Push Up (chống tay lên ghế)",
+     "loai": "C",
+     "dung_cu": "Ghế",
+     "kho": 1,
+     "mo_rong": true
+    },
+    {
+     "id": "decline_push_up",
+     "ten": "Decline Push Up (chân gác ghế)",
+     "loai": "C",
+     "dung_cu": "Ghế",
+     "kho": 3,
+     "mo_rong": true
+    },
+    {
+     "id": "smith_bench",
+     "ten": "Smith Bench Press",
+     "loai": "C",
+     "dung_cu": "Smith + ghế",
+     "kho": 3,
+     "mo_rong": true
+    },
+    {
+     "id": "smith_incline",
+     "ten": "Smith Incline Bench Press",
+     "loai": "C",
+     "dung_cu": "Smith + ghế",
+     "kho": 3,
+     "mo_rong": true
+    },
+    {
+     "id": "decline_bench",
+     "ten": "Barbell Decline Bench Press (máy Decline)",
+     "loai": "C",
+     "dung_cu": "Máy",
+     "kho": 4,
+     "mo_rong": true
+    },
+    {
+     "id": "db_decline_bench",
+     "ten": "Dumbbell Decline Bench Press",
+     "loai": "C",
+     "dung_cu": "Tạ đơn + ghế",
+     "kho": 3,
+     "mo_rong": true
+    },
+    {
+     "id": "close_grip_bench",
+     "ten": "Barbell Close-grip Bench Press (đẩy tay hẹp)",
+     "loai": "C",
+     "dung_cu": "Máy",
+     "kho": 4,
+     "mo_rong": true
+    },
+    {
+     "id": "db_floor_press",
+     "ten": "Dumbbell Floor Press (đẩy tạ nằm sàn)",
+     "loai": "C",
+     "dung_cu": "Tạ đơn",
+     "kho": 2,
+     "mo_rong": true
+    },
+    {
+     "id": "db_squeeze_press",
+     "ten": "Dumbbell Squeeze Press (ép 2 tạ đẩy ngực)",
+     "loai": "M",
+     "dung_cu": "Tạ đơn + ghế",
+     "kho": 2,
+     "mo_rong": true
+    },
+    {
+     "id": "incline_chest_press",
+     "ten": "Incline Chest Press (máy)",
+     "loai": "M",
+     "dung_cu": "Máy",
+     "kho": 2,
+     "mo_rong": true
+    },
+    {
+     "id": "cable_chest_press",
+     "ten": "Cable Chest Press (đẩy ngực cáp đứng)",
+     "loai": "M",
+     "dung_cu": "Cáp",
+     "kho": 2,
+     "mo_rong": true
+    },
+    {
+     "id": "assisted_dips",
+     "ten": "Assisted Dips (máy hỗ trợ xà kép)",
+     "loai": "C",
+     "dung_cu": "Máy",
+     "kho": 3,
+     "mo_rong": true
+    },
+    {
+     "id": "dips",
+     "ten": "Dips (xà kép)",
+     "loai": "C",
+     "dung_cu": "Xà kép",
+     "kho": 5,
+     "mo_rong": true
     }
    ]
   },
@@ -214,25 +678,125 @@
      "id": "db_row",
      "ten": "One-arm Dumbbell Row",
      "loai": "C",
-     "dung_cu": "Tạ đơn + ghế"
+     "dung_cu": "Tạ đơn + ghế",
+     "kho": 3
     },
     {
      "id": "bb_row",
      "ten": "Barbell Bent-over Row",
      "loai": "C",
-     "dung_cu": "Thanh đòn"
+     "dung_cu": "Thanh đòn",
+     "kho": 4
     },
     {
      "id": "cable_row",
      "ten": "Seated Cable Row",
      "loai": "M",
-     "dung_cu": "Máy"
+     "dung_cu": "Máy",
+     "kho": 2
     },
     {
      "id": "smith_inverted",
      "ten": "Inverted Row (thanh Smith)",
      "loai": "M",
-     "dung_cu": "Smith"
+     "dung_cu": "Smith",
+     "kho": 3
+    },
+    {
+     "id": "chest_supported_row",
+     "ten": "Dumbbell Chest-supported Row (nằm sấp ghế dốc)",
+     "loai": "C",
+     "dung_cu": "Tạ đơn + ghế",
+     "kho": 2,
+     "mo_rong": true
+    },
+    {
+     "id": "db_bent_row",
+     "ten": "Dumbbell Bent-over Row (2 tay)",
+     "loai": "C",
+     "dung_cu": "Tạ đơn",
+     "kho": 3,
+     "mo_rong": true
+    },
+    {
+     "id": "smith_row",
+     "ten": "Smith Bent-over Row",
+     "loai": "C",
+     "dung_cu": "Smith",
+     "kho": 3,
+     "mo_rong": true
+    },
+    {
+     "id": "tbar_row",
+     "ten": "T-bar Row (kéo đòn chữ T)",
+     "loai": "C",
+     "dung_cu": "Thanh đòn",
+     "kho": 4,
+     "mo_rong": true
+    },
+    {
+     "id": "pendlay_row",
+     "ten": "Barbell Pendlay Row (kéo đòn từ sàn)",
+     "loai": "C",
+     "dung_cu": "Thanh đòn",
+     "kho": 5,
+     "mo_rong": true
+    },
+    {
+     "id": "meadows_row",
+     "ten": "Meadows Row (kéo đầu đòn một tay)",
+     "loai": "C",
+     "dung_cu": "Thanh đòn",
+     "kho": 4,
+     "mo_rong": true
+    },
+    {
+     "id": "machine_row",
+     "ten": "Seated Row (máy tựa ngực)",
+     "loai": "M",
+     "dung_cu": "Máy",
+     "kho": 2,
+     "mo_rong": true
+    },
+    {
+     "id": "cable_row_single",
+     "ten": "Single-arm Cable Row (kéo cáp một tay)",
+     "loai": "M",
+     "dung_cu": "Cáp",
+     "kho": 2,
+     "mo_rong": true
+    },
+    {
+     "id": "cable_wide_row",
+     "ten": "Wide-grip Cable Row (kéo cáp tay rộng)",
+     "loai": "M",
+     "dung_cu": "Máy",
+     "kho": 2,
+     "mo_rong": true
+    },
+    {
+     "id": "trx_row",
+     "ten": "TRX Row (kéo dây treo)",
+     "loai": "M",
+     "dung_cu": "Dây treo",
+     "kho": 2,
+     "mo_rong": true
+    },
+    {
+     "id": "band_row",
+     "ten": "Seated Band Row (kéo dây kháng lực)",
+     "loai": "M",
+     "dung_cu": "Dây kháng lực",
+     "kho": 1,
+     "mo_rong": true
+    },
+    {
+     "id": "kb_row",
+     "ten": "Kettlebell Row một tay",
+     "loai": "C",
+     "dung_cu": "Kettlebell + ghế",
+     "kho": 2,
+     "mo_rong": true
     }
    ]
   },
@@ -243,19 +807,102 @@
      "id": "lat_pulldown",
      "ten": "Lat Pulldown (máy)",
      "loai": "M",
-     "dung_cu": "Máy"
+     "dung_cu": "Máy",
+     "kho": 2
     },
     {
      "id": "assisted_pullup",
      "ten": "Assisted Pull Up (máy hỗ trợ)",
      "loai": "C",
-     "dung_cu": "Máy"
+     "dung_cu": "Máy",
+     "kho": 3
     },
     {
      "id": "pull_up",
      "ten": "Pull Up",
      "loai": "C",
-     "dung_cu": "Xà"
+     "dung_cu": "Xà",
+     "kho": 5
+    },
+    {
+     "id": "wide_lat_pulldown",
+     "ten": "Wide-grip Lat Pulldown (kéo xô tay rộng)",
+     "loai": "M",
+     "dung_cu": "Máy",
+     "kho": 2,
+     "mo_rong": true
+    },
+    {
+     "id": "close_grip_pulldown",
+     "ten": "Close-grip Lat Pulldown (kéo xô tay hẹp, tay tam giác)",
+     "loai": "M",
+     "dung_cu": "Máy",
+     "kho": 2,
+     "mo_rong": true
+    },
+    {
+     "id": "reverse_pulldown",
+     "ten": "Reverse-grip Lat Pulldown (kéo xô tay ngửa)",
+     "loai": "M",
+     "dung_cu": "Máy",
+     "kho": 2,
+     "mo_rong": true
+    },
+    {
+     "id": "single_arm_pulldown",
+     "ten": "Single-arm Cable Pulldown (kéo cáp dọc một tay)",
+     "loai": "M",
+     "dung_cu": "Cáp",
+     "kho": 2,
+     "mo_rong": true
+    },
+    {
+     "id": "kneeling_pulldown",
+     "ten": "Half-kneeling Cable Pulldown (quỳ kéo cáp)",
+     "loai": "M",
+     "dung_cu": "Cáp",
+     "kho": 1,
+     "mo_rong": true
+    },
+    {
+     "id": "straight_arm_pulldown",
+     "ten": "Straight-arm Pulldown (kéo cáp tay thẳng)",
+     "loai": "I",
+     "dung_cu": "Cáp",
+     "kho": 2,
+     "mo_rong": true
+    },
+    {
+     "id": "db_pullover",
+     "ten": "Dumbbell Pullover (nằm ghế kéo tạ qua đầu)",
+     "loai": "I",
+     "dung_cu": "Tạ đơn + ghế",
+     "kho": 2,
+     "mo_rong": true
+    },
+    {
+     "id": "band_pullup",
+     "ten": "Band-assisted Pull Up (xà đơn dây hỗ trợ)",
+     "loai": "C",
+     "dung_cu": "Xà + dây kháng lực",
+     "kho": 4,
+     "mo_rong": true
+    },
+    {
+     "id": "negative_pullup",
+     "ten": "Negative Pull Up (hạ chậm trên xà)",
+     "loai": "C",
+     "dung_cu": "Xà",
+     "kho": 4,
+     "mo_rong": true
+    },
+    {
+     "id": "chin_up",
+     "ten": "Chin Up (xà đơn tay ngửa)",
+     "loai": "C",
+     "dung_cu": "Xà",
+     "kho": 5,
+     "mo_rong": true
     }
    ]
   },
@@ -266,19 +913,94 @@
      "id": "db_shoulder",
      "ten": "Dumbbell Shoulder Press",
      "loai": "C",
-     "dung_cu": "Tạ đơn + ghế"
+     "dung_cu": "Tạ đơn + ghế",
+     "kho": 3
     },
     {
      "id": "smith_ohp",
      "ten": "Smith Overhead Press",
      "loai": "C",
-     "dung_cu": "Smith"
+     "dung_cu": "Smith",
+     "kho": 3
     },
     {
      "id": "shoulder_press",
      "ten": "Shoulder Press (máy)",
      "loai": "M",
-     "dung_cu": "Máy"
+     "dung_cu": "Máy",
+     "kho": 2
+    },
+    {
+     "id": "bb_ohp",
+     "ten": "Barbell Overhead Press (đẩy đòn qua đầu đứng)",
+     "loai": "C",
+     "dung_cu": "Thanh đòn + rack",
+     "kho": 5,
+     "mo_rong": true
+    },
+    {
+     "id": "standing_db_press",
+     "ten": "Dumbbell Standing Shoulder Press (đẩy vai đứng)",
+     "loai": "C",
+     "dung_cu": "Tạ đơn",
+     "kho": 4,
+     "mo_rong": true
+    },
+    {
+     "id": "arnold_press",
+     "ten": "Dumbbell Arnold Press",
+     "loai": "C",
+     "dung_cu": "Tạ đơn + ghế",
+     "kho": 3,
+     "mo_rong": true
+    },
+    {
+     "id": "db_push_press",
+     "ten": "Dumbbell Push Press (đẩy vai có nhún gối)",
+     "loai": "C",
+     "dung_cu": "Tạ đơn",
+     "kho": 4,
+     "mo_rong": true
+    },
+    {
+     "id": "landmine_press",
+     "ten": "Landmine Press (đẩy đầu đòn một tay)",
+     "loai": "M",
+     "dung_cu": "Thanh đòn",
+     "kho": 3,
+     "mo_rong": true
+    },
+    {
+     "id": "half_kneeling_press",
+     "ten": "Half-kneeling Dumbbell Press (quỳ 1 chân đẩy 1 tay)",
+     "loai": "M",
+     "dung_cu": "Tạ đơn",
+     "kho": 2,
+     "mo_rong": true
+    },
+    {
+     "id": "pike_push_up",
+     "ten": "Pike Push Up (chống đẩy chữ V)",
+     "loai": "C",
+     "dung_cu": "Không cần",
+     "kho": 3,
+     "mo_rong": true
+    },
+    {
+     "id": "cable_shoulder_press",
+     "ten": "Cable Shoulder Press (đẩy vai cáp)",
+     "loai": "M",
+     "dung_cu": "Cáp",
+     "kho": 2,
+     "mo_rong": true
+    },
+    {
+     "id": "band_ohp",
+     "ten": "Band Overhead Press (đẩy vai dây kháng lực)",
+     "loai": "M",
+     "dung_cu": "Dây kháng lực",
+     "kho": 1,
+     "mo_rong": true
     }
    ]
   },
@@ -289,31 +1011,196 @@
      "id": "leg_curl",
      "ten": "Leg Curl (máy)",
      "loai": "I",
-     "dung_cu": "Máy"
+     "dung_cu": "Máy",
+     "kho": 2
     },
     {
      "id": "leg_ext",
      "ten": "Leg Extension (máy)",
      "loai": "I",
-     "dung_cu": "Máy"
+     "dung_cu": "Máy",
+     "kho": 2
     },
     {
      "id": "abduction",
      "ten": "Hip Abduction (máy)",
      "loai": "I",
-     "dung_cu": "Máy"
+     "dung_cu": "Máy",
+     "kho": 1
     },
     {
      "id": "cable_kickback",
      "ten": "Cable Glute Kickback",
      "loai": "I",
-     "dung_cu": "Cáp"
+     "dung_cu": "Cáp",
+     "kho": 2
     },
     {
      "id": "frog_pump",
      "ten": "Frog Pump (cầu mông chân ếch)",
      "loai": "I",
-     "dung_cu": "Thảm"
+     "dung_cu": "Thảm",
+     "kho": 1
+    },
+    {
+     "id": "seated_leg_curl",
+     "ten": "Seated Leg Curl (máy ngồi)",
+     "loai": "I",
+     "dung_cu": "Máy",
+     "kho": 2,
+     "mo_rong": true
+    },
+    {
+     "id": "lying_leg_curl",
+     "ten": "Lying Leg Curl (máy nằm sấp)",
+     "loai": "I",
+     "dung_cu": "Máy",
+     "kho": 2,
+     "mo_rong": true
+    },
+    {
+     "id": "db_leg_curl",
+     "ten": "Dumbbell Leg Curl (kẹp tạ nằm sấp)",
+     "loai": "I",
+     "dung_cu": "Tạ đơn + ghế",
+     "kho": 3,
+     "mo_rong": true
+    },
+    {
+     "id": "ball_leg_curl",
+     "ten": "Stability Ball Leg Curl (co gối trên bóng)",
+     "loai": "I",
+     "dung_cu": "Bóng",
+     "kho": 3,
+     "mo_rong": true
+    },
+    {
+     "id": "nordic_curl",
+     "ten": "Nordic Hamstring Curl (quỳ đổ người)",
+     "loai": "I",
+     "dung_cu": "Không cần",
+     "kho": 5,
+     "mo_rong": true
+    },
+    {
+     "id": "single_leg_ext",
+     "ten": "Single-leg Leg Extension (đá đùi một chân)",
+     "loai": "I",
+     "dung_cu": "Máy",
+     "kho": 2,
+     "mo_rong": true
+    },
+    {
+     "id": "sissy_squat",
+     "ten": "Sissy Squat",
+     "loai": "I",
+     "dung_cu": "Không cần",
+     "kho": 4,
+     "mo_rong": true
+    },
+    {
+     "id": "wall_sit",
+     "ten": "Wall Sit (ngồi tựa tường)",
+     "loai": "I",
+     "dung_cu": "Tường",
+     "kho": 1,
+     "mo_rong": true
+    },
+    {
+     "id": "adduction",
+     "ten": "Hip Adduction (máy khép đùi)",
+     "loai": "I",
+     "dung_cu": "Máy",
+     "kho": 1,
+     "mo_rong": true
+    },
+    {
+     "id": "cable_adduction",
+     "ten": "Cable Hip Adduction (khép đùi cáp)",
+     "loai": "I",
+     "dung_cu": "Cáp",
+     "kho": 2,
+     "mo_rong": true
+    },
+    {
+     "id": "cable_abduction",
+     "ten": "Cable Hip Abduction (dạng chân cáp)",
+     "loai": "I",
+     "dung_cu": "Cáp",
+     "kho": 2,
+     "mo_rong": true
+    },
+    {
+     "id": "band_lateral_walk",
+     "ten": "Banded Lateral Walk (bước ngang mini band)",
+     "loai": "I",
+     "dung_cu": "Mini band",
+     "kho": 1,
+     "mo_rong": true
+    },
+    {
+     "id": "monster_walk",
+     "ten": "Monster Walk (bước chéo mini band)",
+     "loai": "I",
+     "dung_cu": "Mini band",
+     "kho": 1,
+     "mo_rong": true
+    },
+    {
+     "id": "donkey_kick",
+     "ten": "Donkey Kick (đá chân sau chống 4 điểm)",
+     "loai": "I",
+     "dung_cu": "Thảm",
+     "kho": 1,
+     "mo_rong": true
+    },
+    {
+     "id": "fire_hydrant",
+     "ten": "Fire Hydrant (dạng chân chống 4 điểm)",
+     "loai": "I",
+     "dung_cu": "Thảm",
+     "kho": 1,
+     "mo_rong": true
+    },
+    {
+     "id": "sl_glute_bridge",
+     "ten": "Single-leg Glute Bridge (cầu mông một chân)",
+     "loai": "I",
+     "dung_cu": "Thảm",
+     "kho": 2,
+     "mo_rong": true
+    },
+    {
+     "id": "standing_calf",
+     "ten": "Standing Calf Raise (nhón bắp chân đứng)",
+     "loai": "I",
+     "dung_cu": "Tạ đơn",
+     "kho": 1,
+     "mo_rong": true
+    },
+    {
+     "id": "seated_calf",
+     "ten": "Seated Calf Raise (nhón bắp chân ngồi)",
+     "loai": "I",
+     "dung_cu": "Tạ đơn + ghế",
+     "kho": 1,
+     "mo_rong": true
+    },
+    {
+     "id": "smith_calf",
+     "ten": "Smith Calf Raise",
+     "loai": "I",
+     "dung_cu": "Smith",
+     "kho": 2,
+     "mo_rong": true
+    },
+    {
+     "id": "leg_press_calf",
+     "ten": "Leg Press Calf Raise (nhón trên máy đạp đùi)",
+     "loai": "I",
+     "dung_cu": "Máy",
+     "kho": 2,
+     "mo_rong": true
     }
    ]
   },
@@ -324,31 +1211,148 @@
      "id": "db_lateral",
      "ten": "Dumbbell Lateral Raise",
      "loai": "I",
-     "dung_cu": "Tạ đơn"
+     "dung_cu": "Tạ đơn",
+     "kho": 2
     },
     {
      "id": "rear_delt",
      "ten": "Rear Delt Fly (máy Pec Deck)",
      "loai": "I",
-     "dung_cu": "Máy"
+     "dung_cu": "Máy",
+     "kho": 2
     },
     {
      "id": "cable_face_pull",
      "ten": "Cable Face Pull",
      "loai": "I",
-     "dung_cu": "Cáp"
+     "dung_cu": "Cáp",
+     "kho": 2
     },
     {
      "id": "pec_deck",
      "ten": "Pec Deck Fly (máy)",
      "loai": "I",
-     "dung_cu": "Máy"
+     "dung_cu": "Máy",
+     "kho": 1
     },
     {
      "id": "cable_crossover",
      "ten": "Cable Crossover",
      "loai": "I",
-     "dung_cu": "Máy"
+     "dung_cu": "Máy",
+     "kho": 2
+    },
+    {
+     "id": "cable_lateral",
+     "ten": "Cable Lateral Raise (dạng vai cáp)",
+     "loai": "I",
+     "dung_cu": "Cáp",
+     "kho": 2,
+     "mo_rong": true
+    },
+    {
+     "id": "machine_lateral",
+     "ten": "Lateral Raise (máy)",
+     "loai": "I",
+     "dung_cu": "Máy",
+     "kho": 1,
+     "mo_rong": true
+    },
+    {
+     "id": "seated_lateral",
+     "ten": "Seated Dumbbell Lateral Raise (ngồi dạng vai)",
+     "loai": "I",
+     "dung_cu": "Tạ đơn + ghế",
+     "kho": 2,
+     "mo_rong": true
+    },
+    {
+     "id": "db_upright_row",
+     "ten": "Dumbbell Upright Row (kéo tạ dọc thân)",
+     "loai": "I",
+     "dung_cu": "Tạ đơn",
+     "kho": 3,
+     "mo_rong": true
+    },
+    {
+     "id": "db_front_raise",
+     "ten": "Dumbbell Front Raise (nâng tạ trước)",
+     "loai": "I",
+     "dung_cu": "Tạ đơn",
+     "kho": 1,
+     "mo_rong": true
+    },
+    {
+     "id": "plate_front_raise",
+     "ten": "Plate Front Raise (nâng bánh tạ trước)",
+     "loai": "I",
+     "dung_cu": "Bánh tạ",
+     "kho": 1,
+     "mo_rong": true
+    },
+    {
+     "id": "db_rear_delt_fly",
+     "ten": "Dumbbell Rear Delt Fly (cúi người dang tạ)",
+     "loai": "I",
+     "dung_cu": "Tạ đơn",
+     "kho": 2,
+     "mo_rong": true
+    },
+    {
+     "id": "cable_rear_delt",
+     "ten": "Cable Reverse Fly (dang cáp vai sau)",
+     "loai": "I",
+     "dung_cu": "Cáp",
+     "kho": 2,
+     "mo_rong": true
+    },
+    {
+     "id": "y_raise",
+     "ten": "Incline Y Raise (nằm sấp ghế dốc nâng chữ Y)",
+     "loai": "I",
+     "dung_cu": "Tạ đơn + ghế",
+     "kho": 1,
+     "mo_rong": true
+    },
+    {
+     "id": "db_shrug",
+     "ten": "Dumbbell Shrug (nhún vai)",
+     "loai": "I",
+     "dung_cu": "Tạ đơn",
+     "kho": 1,
+     "mo_rong": true
+    },
+    {
+     "id": "db_fly",
+     "ten": "Dumbbell Chest Fly (nằm ghế ép ngực tạ đơn)",
+     "loai": "I",
+     "dung_cu": "Tạ đơn + ghế",
+     "kho": 2,
+     "mo_rong": true
+    },
+    {
+     "id": "incline_db_fly",
+     "ten": "Incline Dumbbell Fly (ép ngực ghế dốc)",
+     "loai": "I",
+     "dung_cu": "Tạ đơn + ghế",
+     "kho": 2,
+     "mo_rong": true
+    },
+    {
+     "id": "low_high_fly",
+     "ten": "Cable Low-to-High Fly (ép ngực cáp từ dưới lên)",
+     "loai": "I",
+     "dung_cu": "Cáp",
+     "kho": 2,
+     "mo_rong": true
+    },
+    {
+     "id": "high_low_fly",
+     "ten": "Cable High-to-Low Fly (ép ngực cáp từ trên xuống)",
+     "loai": "I",
+     "dung_cu": "Cáp",
+     "kho": 2,
+     "mo_rong": true
     }
    ]
   },
@@ -359,25 +1363,141 @@
      "id": "db_curl",
      "ten": "Dumbbell Biceps Curl",
      "loai": "I",
-     "dung_cu": "Tạ đơn"
+     "dung_cu": "Tạ đơn",
+     "kho": 1
     },
     {
      "id": "db_hammer",
      "ten": "Dumbbell Hammer Curl",
      "loai": "I",
-     "dung_cu": "Tạ đơn"
+     "dung_cu": "Tạ đơn",
+     "kho": 1
     },
     {
      "id": "cable_pushdown",
      "ten": "Cable Triceps Pushdown",
      "loai": "I",
-     "dung_cu": "Cáp"
+     "dung_cu": "Cáp",
+     "kho": 1
     },
     {
      "id": "cable_overhead_ext",
      "ten": "Cable Overhead Triceps Extension",
      "loai": "I",
-     "dung_cu": "Cáp"
+     "dung_cu": "Cáp",
+     "kho": 2
+    },
+    {
+     "id": "bb_curl",
+     "ten": "Barbell Biceps Curl (cuốn tay thanh đòn)",
+     "loai": "I",
+     "dung_cu": "Thanh đòn",
+     "kho": 2,
+     "mo_rong": true
+    },
+    {
+     "id": "ez_curl",
+     "ten": "EZ-bar Curl (cuốn tay đòn cong)",
+     "loai": "I",
+     "dung_cu": "Đòn EZ",
+     "kho": 2,
+     "mo_rong": true
+    },
+    {
+     "id": "cable_curl",
+     "ten": "Cable Biceps Curl (cuốn tay cáp)",
+     "loai": "I",
+     "dung_cu": "Cáp",
+     "kho": 1,
+     "mo_rong": true
+    },
+    {
+     "id": "incline_db_curl",
+     "ten": "Incline Dumbbell Curl (ngồi ghế dốc cuốn tay)",
+     "loai": "I",
+     "dung_cu": "Tạ đơn + ghế",
+     "kho": 2,
+     "mo_rong": true
+    },
+    {
+     "id": "preacher_curl",
+     "ten": "Preacher Curl (ghế cuốn tay)",
+     "loai": "I",
+     "dung_cu": "Ghế cuốn tay",
+     "kho": 2,
+     "mo_rong": true
+    },
+    {
+     "id": "concentration_curl",
+     "ten": "Concentration Curl (ngồi cuốn tay một bên)",
+     "loai": "I",
+     "dung_cu": "Tạ đơn + ghế",
+     "kho": 1,
+     "mo_rong": true
+    },
+    {
+     "id": "rope_hammer",
+     "ten": "Cable Rope Hammer Curl (cuốn tay dây thừng)",
+     "loai": "I",
+     "dung_cu": "Cáp",
+     "kho": 1,
+     "mo_rong": true
+    },
+    {
+     "id": "rope_pushdown",
+     "ten": "Cable Rope Pushdown (đẩy cáp dây thừng)",
+     "loai": "I",
+     "dung_cu": "Cáp",
+     "kho": 1,
+     "mo_rong": true
+    },
+    {
+     "id": "db_overhead_ext",
+     "ten": "Dumbbell Overhead Triceps Extension (duỗi tay sau qua đầu)",
+     "loai": "I",
+     "dung_cu": "Tạ đơn",
+     "kho": 2,
+     "mo_rong": true
+    },
+    {
+     "id": "skull_crusher",
+     "ten": "EZ-bar Skull Crusher (nằm ghế duỗi tay sau)",
+     "loai": "I",
+     "dung_cu": "Đòn EZ + ghế",
+     "kho": 3,
+     "mo_rong": true
+    },
+    {
+     "id": "db_skull_crusher",
+     "ten": "Dumbbell Skull Crusher",
+     "loai": "I",
+     "dung_cu": "Tạ đơn + ghế",
+     "kho": 2,
+     "mo_rong": true
+    },
+    {
+     "id": "db_kickback",
+     "ten": "Dumbbell Triceps Kickback (cúi người duỗi tay sau)",
+     "loai": "I",
+     "dung_cu": "Tạ đơn",
+     "kho": 1,
+     "mo_rong": true
+    },
+    {
+     "id": "bench_dip",
+     "ten": "Bench Dip (chống ghế sau lưng)",
+     "loai": "I",
+     "dung_cu": "Ghế",
+     "kho": 2,
+     "mo_rong": true
+    },
+    {
+     "id": "diamond_push_up",
+     "ten": "Diamond Push Up (chống đẩy tay hẹp)",
+     "loai": "I",
+     "dung_cu": "Không cần",
+     "kho": 3,
+     "mo_rong": true
     }
    ]
   },
@@ -388,49 +1508,209 @@
      "id": "weighted_plank",
      "ten": "Plank có tạ",
      "loai": "Core",
-     "dung_cu": "Bánh tạ"
+     "dung_cu": "Bánh tạ",
+     "kho": 3
     },
     {
      "id": "lying_leg_raise",
      "ten": "Lying Leg Raise (ghế Tầng 1)",
      "loai": "Core",
-     "dung_cu": "Máy"
+     "dung_cu": "Máy",
+     "kho": 2
     },
     {
      "id": "cable_crunch",
      "ten": "Cable Crunch",
      "loai": "Core",
-     "dung_cu": "Cáp"
+     "dung_cu": "Cáp",
+     "kho": 2
     },
     {
      "id": "dead_bug",
      "ten": "Dead Bug",
      "loai": "Core",
-     "dung_cu": "Thảm"
+     "dung_cu": "Thảm",
+     "kho": 1
     },
     {
      "id": "side_plank",
      "ten": "Side Plank",
      "loai": "Core",
-     "dung_cu": "Thảm"
+     "dung_cu": "Thảm",
+     "kho": 2
     },
     {
      "id": "pallof_press",
      "ten": "Pallof Press (chống xoay)",
      "loai": "Core",
-     "dung_cu": "Cáp"
+     "dung_cu": "Cáp",
+     "kho": 2
     },
     {
      "id": "mcgill_curl_up",
      "ten": "McGill Curl-up",
      "loai": "Core",
-     "dung_cu": "Thảm"
+     "dung_cu": "Thảm",
+     "kho": 1
     },
     {
      "id": "bird_dog_core",
      "ten": "Bird Dog (giữ 8–10 giây)",
      "loai": "Core",
-     "dung_cu": "Thảm"
+     "dung_cu": "Thảm",
+     "kho": 1
+    },
+    {
+     "id": "plank",
+     "ten": "Plank (tay không)",
+     "loai": "Core",
+     "dung_cu": "Thảm",
+     "kho": 1,
+     "mo_rong": true
+    },
+    {
+     "id": "crunch",
+     "ten": "Crunch (gập bụng)",
+     "loai": "Core",
+     "dung_cu": "Thảm",
+     "kho": 1,
+     "mo_rong": true
+    },
+    {
+     "id": "reverse_crunch",
+     "ten": "Reverse Crunch (gập bụng ngược)",
+     "loai": "Core",
+     "dung_cu": "Thảm / ghế",
+     "kho": 2,
+     "mo_rong": true
+    },
+    {
+     "id": "machine_crunch",
+     "ten": "Abs Crunch (máy)",
+     "loai": "Core",
+     "dung_cu": "Máy",
+     "kho": 2,
+     "mo_rong": true
+    },
+    {
+     "id": "decline_situp",
+     "ten": "Decline Sit Up (ghế dốc bụng)",
+     "loai": "Core",
+     "dung_cu": "Ghế bụng",
+     "kho": 3,
+     "mo_rong": true
+    },
+    {
+     "id": "bicycle_crunch",
+     "ten": "Bicycle Crunch (gập bụng đạp xe)",
+     "loai": "Core",
+     "dung_cu": "Thảm",
+     "kho": 2,
+     "mo_rong": true
+    },
+    {
+     "id": "heel_touch",
+     "ten": "Heel Touch (chạm gót)",
+     "loai": "Core",
+     "dung_cu": "Thảm",
+     "kho": 1,
+     "mo_rong": true
+    },
+    {
+     "id": "russian_twist",
+     "ten": "Russian Twist (xoay người có tạ)",
+     "loai": "Core",
+     "dung_cu": "Bánh tạ",
+     "kho": 2,
+     "mo_rong": true
+    },
+    {
+     "id": "db_side_bend",
+     "ten": "Dumbbell Side Bend (nghiêng người tạ đơn)",
+     "loai": "Core",
+     "dung_cu": "Tạ đơn",
+     "kho": 1,
+     "mo_rong": true
+    },
+    {
+     "id": "cable_woodchop",
+     "ten": "Cable Woodchop (chặt gỗ cáp)",
+     "loai": "Core",
+     "dung_cu": "Cáp",
+     "kho": 2,
+     "mo_rong": true
+    },
+    {
+     "id": "flutter_kick",
+     "ten": "Flutter Kick (đá chân luân phiên)",
+     "loai": "Core",
+     "dung_cu": "Thảm",
+     "kho": 2,
+     "mo_rong": true
+    },
+    {
+     "id": "plank_shoulder_tap",
+     "ten": "Plank Shoulder Tap (plank chạm vai)",
+     "loai": "Core",
+     "dung_cu": "Thảm",
+     "kho": 2,
+     "mo_rong": true
+    },
+    {
+     "id": "hollow_hold",
+     "ten": "Hollow Body Hold (giữ thân chữ C)",
+     "loai": "Core",
+     "dung_cu": "Thảm",
+     "kho": 3,
+     "mo_rong": true
+    },
+    {
+     "id": "v_up",
+     "ten": "V-up (gập người chữ V)",
+     "loai": "Core",
+     "dung_cu": "Thảm",
+     "kho": 3,
+     "mo_rong": true
+    },
+    {
+     "id": "captain_chair",
+     "ten": "Captain's Chair Knee Raise (chống tay nâng gối)",
+     "loai": "Core",
+     "dung_cu": "Ghế chống tay",
+     "kho": 3,
+     "mo_rong": true
+    },
+    {
+     "id": "hanging_leg_raise",
+     "ten": "Hanging Leg Raise (treo xà nâng chân thẳng)",
+     "loai": "Core",
+     "dung_cu": "Xà",
+     "kho": 4,
+     "mo_rong": true
+    },
+    {
+     "id": "ab_wheel",
+     "ten": "Ab Wheel Rollout (con lăn bụng)",
+     "loai": "Core",
+     "dung_cu": "Con lăn",
+     "kho": 4,
+     "mo_rong": true
+    },
+    {
+     "id": "copenhagen_plank",
+     "ten": "Copenhagen Plank (plank nghiêng khép đùi)",
+     "loai": "Core",
+     "dung_cu": "Ghế",
+     "kho": 4,
+     "mo_rong": true
+    },
+    {
+     "id": "toes_to_bar",
+     "ten": "Toes to Bar (treo xà chạm chân lên xà)",
+     "loai": "Core",
+     "dung_cu": "Xà",
+     "kho": 5,
+     "mo_rong": true
     }
    ]
   },
@@ -441,55 +1721,88 @@
      "id": "sled_push",
      "ten": "Sled Push (đẩy xe trượt)",
      "loai": "S",
-     "dung_cu": "Sled"
+     "dung_cu": "Sled",
+     "kho": 3
     },
     {
      "id": "sled_pull",
      "ten": "Sled Pull (kéo xe trượt đi lùi)",
      "loai": "S",
-     "dung_cu": "Sled"
+     "dung_cu": "Sled",
+     "kho": 3
     },
     {
      "id": "ball_slam",
      "ten": "Slam Ball (ném bóng tạ xuống sàn)",
      "loai": "S",
-     "dung_cu": "Bóng tạ"
+     "dung_cu": "Bóng tạ",
+     "kho": 2
     },
     {
      "id": "farmer_carry",
      "ten": "Farmer Carry (xách tạ đi bộ)",
      "loai": "S",
-     "dung_cu": "Tạ đơn"
+     "dung_cu": "Tạ đơn",
+     "kho": 2
     },
     {
      "id": "suitcase_carry",
      "ten": "Suitcase Carry (xách tạ 1 bên đi bộ)",
      "loai": "S",
-     "dung_cu": "Tạ đơn"
+     "dung_cu": "Tạ đơn",
+     "kho": 2
     },
     {
      "id": "front_plate_carry",
      "ten": "Plate Carry (ôm bánh tạ trước ngực đi bộ)",
      "loai": "S",
-     "dung_cu": "Bánh tạ"
+     "dung_cu": "Bánh tạ",
+     "kho": 1
     },
     {
      "id": "overhead_carry",
      "ten": "Overhead Carry (giữ tạ đơn trên đầu đi bộ)",
      "loai": "S",
-     "dung_cu": "Tạ đơn"
+     "dung_cu": "Tạ đơn",
+     "kho": 3
     },
     {
      "id": "kb_rack_carry",
      "ten": "Rack Carry (giữ kettlebell trước vai đi bộ)",
      "loai": "S",
-     "dung_cu": "Kettlebell"
+     "dung_cu": "Kettlebell",
+     "kho": 2
     },
     {
      "id": "ball_carry",
      "ten": "Bear Hug Carry (ôm bóng tạ đi bộ)",
      "loai": "S",
-     "dung_cu": "Bóng tạ"
+     "dung_cu": "Bóng tạ",
+     "kho": 2
+    },
+    {
+     "id": "sandbag_carry",
+     "ten": "Sandbag Carry (ôm bao cát đi bộ)",
+     "loai": "S",
+     "dung_cu": "Bao cát",
+     "kho": 2,
+     "mo_rong": true
+    },
+    {
+     "id": "lateral_sled_drag",
+     "ten": "Lateral Sled Drag (kéo xe trượt đi ngang)",
+     "loai": "S",
+     "dung_cu": "Sled",
+     "kho": 2,
+     "mo_rong": true
+    },
+    {
+     "id": "med_ball_throw",
+     "ten": "Medicine Ball Chest Throw (ném bóng tạ trước ngực)",
+     "loai": "S",
+     "dung_cu": "Bóng tạ",
+     "kho": 2,
+     "mo_rong": true
     }
    ]
   },
@@ -500,73 +1813,165 @@
      "id": "band_pull_apart",
      "ten": "Kéo dây kháng lực mở ngực (Band Pull Apart)",
      "loai": "A",
-     "dung_cu": "Dây kháng lực"
+     "dung_cu": "Dây kháng lực",
+     "kho": 1
     },
     {
      "id": "chin_tuck",
      "ten": "Thu cằm áp tường (Chin Tuck)",
      "loai": "A",
-     "dung_cu": "Tường"
+     "dung_cu": "Tường",
+     "kho": 1
     },
     {
      "id": "wall_angel",
      "ten": "Thiên thần áp tường (Wall Angel)",
      "loai": "A",
-     "dung_cu": "Tường"
+     "dung_cu": "Tường",
+     "kho": 1
     },
     {
      "id": "open_book",
      "ten": "Xoay cột sống ngực nằm nghiêng (Open Book)",
      "loai": "A",
-     "dung_cu": "Thảm"
+     "dung_cu": "Thảm",
+     "kho": 1
     },
     {
      "id": "cat_cow",
      "ten": "Mèo – bò (Cat-Cow)",
      "loai": "A",
-     "dung_cu": "Thảm"
+     "dung_cu": "Thảm",
+     "kho": 1
     },
     {
      "id": "bird_dog",
      "ten": "Bird Dog (chống 4 điểm duỗi chéo)",
      "loai": "A",
-     "dung_cu": "Thảm"
+     "dung_cu": "Thảm",
+     "kho": 1
     },
     {
      "id": "glute_bridge",
      "ten": "Cầu mông (Glute Bridge)",
      "loai": "A",
-     "dung_cu": "Thảm"
+     "dung_cu": "Thảm",
+     "kho": 1
     },
     {
      "id": "side_lying_clam",
      "ten": "Clamshell nằm nghiêng (dây kháng lực)",
      "loai": "A",
-     "dung_cu": "Dây kháng lực"
+     "dung_cu": "Dây kháng lực",
+     "kho": 1
     },
     {
      "id": "hip_flexor_stretch",
      "ten": "Giãn cơ gập hông quỳ 1 chân",
      "loai": "A",
-     "dung_cu": "Thảm"
+     "dung_cu": "Thảm",
+     "kho": 1
     },
     {
      "id": "pec_stretch",
      "ten": "Giãn ngực áp tường / khung cửa",
      "loai": "A",
-     "dung_cu": "Tường"
+     "dung_cu": "Tường",
+     "kho": 1
     },
     {
      "id": "dead_hang",
      "ten": "Treo xà thụ động (Dead Hang)",
      "loai": "A",
-     "dung_cu": "Xà đơn"
+     "dung_cu": "Xà đơn",
+     "kho": 1
     },
     {
      "id": "hang_knee_raise",
      "ten": "Treo xà co gối (Hanging Knee Raise)",
      "loai": "A",
-     "dung_cu": "Xà đơn"
+     "dung_cu": "Xà đơn",
+     "kho": 1
+    },
+    {
+     "id": "foam_roll",
+     "ten": "Lăn cơ foam roller (đùi, lưng, bắp chân)",
+     "loai": "A",
+     "dung_cu": "Foam roller",
+     "kho": 1,
+     "mo_rong": true
+    },
+    {
+     "id": "hamstring_stretch",
+     "ten": "Giãn đùi sau nằm ngửa (dây / khăn)",
+     "loai": "A",
+     "dung_cu": "Thảm",
+     "kho": 1,
+     "mo_rong": true
+    },
+    {
+     "id": "figure4_stretch",
+     "ten": "Giãn mông hình số 4 (Figure-4)",
+     "loai": "A",
+     "dung_cu": "Thảm",
+     "kho": 1,
+     "mo_rong": true
+    },
+    {
+     "id": "hip_90_90",
+     "ten": "Xoay khớp háng 90/90",
+     "loai": "A",
+     "dung_cu": "Thảm",
+     "kho": 1,
+     "mo_rong": true
+    },
+    {
+     "id": "child_pose",
+     "ten": "Tư thế em bé (Child's Pose)",
+     "loai": "A",
+     "dung_cu": "Thảm",
+     "kho": 1,
+     "mo_rong": true
+    },
+    {
+     "id": "worlds_greatest",
+     "ten": "World's Greatest Stretch (giãn toàn thân)",
+     "loai": "A",
+     "dung_cu": "Thảm",
+     "kho": 2,
+     "mo_rong": true
+    },
+    {
+     "id": "scap_push_up",
+     "ten": "Scapular Push Up (chống đẩy bả vai)",
+     "loai": "A",
+     "dung_cu": "Thảm",
+     "kho": 1,
+     "mo_rong": true
+    },
+    {
+     "id": "calf_stretch",
+     "ten": "Giãn bắp chân áp tường",
+     "loai": "A",
+     "dung_cu": "Tường",
+     "kho": 1,
+     "mo_rong": true
+    },
+    {
+     "id": "thoracic_ext",
+     "ten": "Duỗi lưng trên trên foam roller",
+     "loai": "A",
+     "dung_cu": "Foam roller",
+     "kho": 1,
+     "mo_rong": true
+    },
+    {
+     "id": "band_dislocate",
+     "ten": "Xoay vai qua đầu với dây (Band Dislocate)",
+     "loai": "A",
+     "dung_cu": "Dây kháng lực",
+     "kho": 1,
+     "mo_rong": true
     }
    ]
   },
@@ -577,37 +1982,75 @@
      "id": "box_jump",
      "ten": "Bật nhảy lên hộp (Box Jump)",
      "loai": "P",
-     "dung_cu": "Hộp nhảy"
+     "dung_cu": "Hộp nhảy",
+     "kho": 3
     },
     {
      "id": "jump_squat",
      "ten": "Squat bật nhảy",
      "loai": "P",
-     "dung_cu": "Không dụng cụ"
+     "dung_cu": "Không dụng cụ",
+     "kho": 2
     },
     {
      "id": "broad_jump",
      "ten": "Bật xa tại chỗ",
      "loai": "P",
-     "dung_cu": "Không dụng cụ"
+     "dung_cu": "Không dụng cụ",
+     "kho": 3
     },
     {
      "id": "jump_rope",
      "ten": "Nhảy dây",
      "loai": "P",
-     "dung_cu": "Dây nhảy"
+     "dung_cu": "Dây nhảy",
+     "kho": 1
     },
     {
      "id": "skater_jump",
      "ten": "Bật nhảy sang ngang (Skater Jump)",
      "loai": "P",
-     "dung_cu": "Không dụng cụ"
+     "dung_cu": "Không dụng cụ",
+     "kho": 3
     },
     {
      "id": "tuck_jump",
      "ten": "Bật nhảy co gối (Tuck Jump)",
      "loai": "P",
-     "dung_cu": "Không dụng cụ"
+     "dung_cu": "Không dụng cụ",
+     "kho": 4
+    },
+    {
+     "id": "pogo_jump",
+     "ten": "Pogo Jump (bật cổ chân tại chỗ)",
+     "loai": "P",
+     "dung_cu": "Không cần",
+     "kho": 1,
+     "mo_rong": true
+    },
+    {
+     "id": "lateral_bound",
+     "ten": "Lateral Bound (bật ngang một chân)",
+     "loai": "P",
+     "dung_cu": "Không cần",
+     "kho": 3,
+     "mo_rong": true
+    },
+    {
+     "id": "sl_hop",
+     "ten": "Single-leg Hop (bật một chân)",
+     "loai": "P",
+     "dung_cu": "Không cần",
+     "kho": 4,
+     "mo_rong": true
+    },
+    {
+     "id": "step_jump",
+     "ten": "Box Step-up Jump (bật lên bục từ bước chân)",
+     "loai": "P",
+     "dung_cu": "Bục",
+     "kho": 2,
+     "mo_rong": true
     }
    ]
   },
@@ -618,55 +2061,112 @@
      "id": "kb_swing",
      "ten": "Kettlebell Swing",
      "loai": "T",
-     "dung_cu": "Kettlebell"
+     "dung_cu": "Kettlebell",
+     "kho": 3
     },
     {
      "id": "battle_rope",
      "ten": "Battle Rope (đánh sóng dây)",
      "loai": "T",
-     "dung_cu": "Dây thừng"
+     "dung_cu": "Dây thừng",
+     "kho": 2
     },
     {
      "id": "air_bike_sprint",
      "ten": "Air Bike nước rút",
      "loai": "T",
-     "dung_cu": "Air bike"
+     "dung_cu": "Air bike",
+     "kho": 3
     },
     {
      "id": "mountain_climber",
      "ten": "Mountain Climber (leo núi)",
      "loai": "T",
-     "dung_cu": "Không dụng cụ"
+     "dung_cu": "Không dụng cụ",
+     "kho": 2
     },
     {
      "id": "burpee",
      "ten": "Burpee",
      "loai": "T",
-     "dung_cu": "Không dụng cụ"
+     "dung_cu": "Không dụng cụ",
+     "kho": 3
     },
     {
      "id": "db_thruster",
      "ten": "Dumbbell Thruster (squat đẩy tạ)",
      "loai": "T",
-     "dung_cu": "Tạ đơn"
+     "dung_cu": "Tạ đơn",
+     "kho": 3
     },
     {
      "id": "jumping_jack",
      "ten": "Jumping Jack (bật nhảy dang tay chân)",
      "loai": "T",
-     "dung_cu": "Không dụng cụ"
+     "dung_cu": "Không dụng cụ",
+     "kho": 1
     },
     {
      "id": "high_knees",
      "ten": "High Knees (chạy nâng cao gối tại chỗ)",
      "loai": "T",
-     "dung_cu": "Không dụng cụ"
+     "dung_cu": "Không dụng cụ",
+     "kho": 1
     },
     {
      "id": "squat_thrust",
      "ten": "Squat Thrust (burpee không bật)",
      "loai": "T",
-     "dung_cu": "Không dụng cụ"
+     "dung_cu": "Không dụng cụ",
+     "kho": 2
+    },
+    {
+     "id": "treadmill_sprint",
+     "ten": "Chạy nước rút máy chạy bộ (dốc)",
+     "loai": "T",
+     "dung_cu": "Máy chạy bộ",
+     "kho": 3,
+     "mo_rong": true
+    },
+    {
+     "id": "bear_crawl",
+     "ten": "Bear Crawl (bò gấu)",
+     "loai": "T",
+     "dung_cu": "Không cần",
+     "kho": 2,
+     "mo_rong": true
+    },
+    {
+     "id": "plank_jack",
+     "ten": "Plank Jack (plank bật dang chân)",
+     "loai": "T",
+     "dung_cu": "Không cần",
+     "kho": 2,
+     "mo_rong": true
+    },
+    {
+     "id": "db_snatch",
+     "ten": "Dumbbell Snatch một tay (giật tạ qua đầu)",
+     "loai": "T",
+     "dung_cu": "Tạ đơn",
+     "kho": 4,
+     "mo_rong": true
+    },
+    {
+     "id": "shadow_box",
+     "ten": "Shadow Boxing (đấm gió)",
+     "loai": "T",
+     "dung_cu": "Không cần",
+     "kho": 1,
+     "mo_rong": true
+    },
+    {
+     "id": "step_up_fast",
+     "ten": "Step Up nhanh lên bục",
+     "loai": "T",
+     "dung_cu": "Bục",
+     "kho": 1,
+     "mo_rong": true
     }
    ]
   }

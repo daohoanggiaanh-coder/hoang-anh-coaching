@@ -30,12 +30,32 @@ HAN_CHE = {  # vùng cần tránh → bài loại khỏi giáo án
             "ball_slam"},
     "Cổ tay": {"push_up", "bb_row", "burpee", "mountain_climber", "squat_thrust", "kb_rack_carry"},
 }
+# v4.4: bài mở rộng của thư viện — vẫn cảnh báo / lọc khỏi gợi ý đổi bài của khách khi trùng vùng chấn thương
+HAN_CHE["Lưng dưới"] |= {"bb_sumo_deadlift", "trap_bar_deadlift", "good_morning", "pendlay_row", "tbar_row", "meadows_row",
+                         "bb_back_squat", "bb_front_squat", "bb_ohp", "hanging_leg_raise", "toes_to_bar", "v_up", "flutter_kick",
+                         "decline_situp", "ab_wheel", "russian_twist", "bicycle_crunch", "crunch", "machine_crunch",
+                         "captain_chair", "reverse_hyper", "db_snatch"}
+HAN_CHE["Gối"] |= {"pistol_squat", "skater_squat", "sissy_squat", "db_forward_lunge", "db_lateral_lunge", "smith_bulgarian",
+                   "bb_reverse_lunge", "db_deficit_lunge", "bb_front_squat", "lateral_bound", "sl_hop", "step_jump", "pogo_jump",
+                   "plank_jack", "treadmill_sprint", "nordic_curl"}
+HAN_CHE["Vai"] |= {"bb_ohp", "standing_db_press", "db_push_press", "arnold_press", "dips", "assisted_dips", "db_upright_row",
+                   "chin_up", "negative_pullup", "band_pullup", "close_grip_bench", "skull_crusher", "bench_dip", "pike_push_up",
+                   "hanging_leg_raise", "toes_to_bar", "db_snatch", "decline_push_up"}
+HAN_CHE["Cổ tay"] |= {"knee_push_up", "incline_push_up", "decline_push_up", "diamond_push_up", "plank_shoulder_tap", "pike_push_up",
+                      "ab_wheel", "bear_crawl", "plank_jack", "ez_curl", "bb_curl"}
 MIN_LV = {"bb_deadlift": 3, "pull_up": 3, "bb_row": 2, "bb_rdl": 2, "bb_bench": 1, "bb_incline": 1, "smith_ohp": 1,
-          "db_bulgarian": 1, "db_walking_lunge": 1, "bb_hip_thrust": 1, "smith_inverted": 1, "smith_sumo": 1}
+          "db_bulgarian": 1, "db_walking_lunge": 1, "bb_hip_thrust": 1, "smith_inverted": 1, "smith_sumo": 1,
+          # v4.4: bài mở rộng
+          "bb_back_squat": 2, "bb_front_squat": 3, "bb_sumo_deadlift": 3, "trap_bar_deadlift": 2, "good_morning": 3, "sl_rdl": 1,
+          "pistol_squat": 4, "skater_squat": 3, "smith_bulgarian": 1, "bb_reverse_lunge": 2, "db_deficit_lunge": 2,
+          "close_grip_bench": 1, "decline_bench": 1, "dips": 3, "tbar_row": 2, "pendlay_row": 3, "meadows_row": 2,
+          "chin_up": 3, "negative_pullup": 2, "band_pullup": 2, "bb_ohp": 2, "db_push_press": 2, "standing_db_press": 1,
+          "nordic_curl": 3, "sissy_squat": 2, "hanging_leg_raise": 2, "toes_to_bar": 3, "ab_wheel": 2, "copenhagen_plank": 2,
+          "skull_crusher": 1, "db_snatch": 2, "sl_hop": 2}
 HEAVY_HINGE = {"bb_deadlift", "bb_rdl", "db_rdl"}
 QUAD = {"smith_squat", "smith_sumo", "db_goblet", "leg_press", "db_bulgarian", "db_stepup",
         "db_walking_lunge", "db_reverse_lunge", "curtsy_lunge"}     # v3.58: đùi trước nặng (squat + 1 bài 1 chân / buổi; leg ext là cô lập)
-TIME_CORE = {"weighted_plank", "side_plank", "bird_dog_core"}
+TIME_CORE = {"weighted_plank", "side_plank", "bird_dog_core", "plank", "hollow_hold", "copenhagen_plank", "plank_shoulder_tap"}
 # HAC v1.4: core giữ thẳng cột sống (chống duỗi / chống xoay / chống nghiêng) — ưu tiên khi lưng dưới yếu / đau
 CORE_LUNG = ["dead_bug", "bird_dog_core", "side_plank", "pallof_press", "mcgill_curl_up", "weighted_plank"]
 
@@ -509,7 +529,7 @@ def generate(goal: str, level: int, per_week: int, gioi: str = "Nam", limits: li
             slots = [(g, CORE_LUNG[i % 3:] + CORE_LUNG[:i % 3]) if g == "core" else (g, pr) for g, pr in slots]
         picked: list[str] = []
         for si, (g, prefs) in enumerate(slots):
-            cands = prefs + [b["id"] for b in lib.get(g, {}).get("bai", []) if b["id"] not in prefs]
+            cands = prefs + [b["id"] for b in lib.get(g, {}).get("bai", []) if b["id"] not in prefs and not b.get("mo_rong")]
             cands = [c for c in cands if allowed(c, level, limits)]
             if g.startswith("iso") and CO_DICH.get(prefs[0] if prefs else ""):      # v3.58: cô lập đúng cơ đích (VD leg extension)
                 cands = [c for c in cands if CO_DICH.get(c) == CO_DICH[prefs[0]]] or cands
@@ -547,7 +567,7 @@ def generate(goal: str, level: int, per_week: int, gioi: str = "Nam", limits: li
                 bo = next((p for p in reversed(picked[:-1]) if ex(p)["nhom"] != "core"), picked[-2])
                 picked.remove(bo)
         if not any(ex(p)["nhom"] == "core" for p in picked):            # HAC v1.4: buổi nào cũng có ≥ 1 bài bụng / core
-            pool = (CORE_LUNG if "Lưng dưới" in limits else []) + [b["id"] for b in lib["core"]["bai"]]
+            pool = (CORE_LUNG if "Lưng dưới" in limits else []) + [b["id"] for b in lib["core"]["bai"] if not b.get("mo_rong")]
             truoc = {x["id"] for x in out[-1]["bai"]} if out else set()
             cc = [c for c in dict.fromkeys(pool) if allowed(c, level, limits)]
             cc = next((c for c in cc if c not in used and c not in truoc), None) or next((c for c in cc if c not in truoc), None) \
@@ -588,13 +608,32 @@ CO_DICH = {  # cơ đích của bài cô lập (cùng nhóm "iso_*" nhưng khác
     "pec_deck": "nguc", "cable_crossover": "nguc", "db_curl": "tay_truoc", "db_hammer": "tay_truoc",
     "cable_pushdown": "tay_sau", "cable_overhead_ext": "tay_sau",
 }
+for _co, _ids in {  # v4.4: bài cô lập mở rộng
+    "dui_sau": "seated_leg_curl lying_leg_curl db_leg_curl ball_leg_curl nordic_curl",
+    "dui_truoc": "single_leg_ext sissy_squat wall_sit", "khep_dui": "adduction cable_adduction",
+    "mong": "cable_abduction band_lateral_walk monster_walk donkey_kick fire_hydrant sl_glute_bridge",
+    "bap_chan": "standing_calf seated_calf smith_calf leg_press_calf",
+    "vai_giua": "cable_lateral machine_lateral seated_lateral db_upright_row", "vai_truoc": "db_front_raise plate_front_raise",
+    "vai_sau": "db_rear_delt_fly cable_rear_delt y_raise", "cau_vai": "db_shrug",
+    "nguc": "db_fly incline_db_fly low_high_fly high_low_fly",
+    "tay_truoc": "bb_curl ez_curl cable_curl incline_db_curl preacher_curl concentration_curl rope_hammer",
+    "tay_sau": "rope_pushdown db_overhead_ext skull_crusher db_skull_crusher db_kickback bench_dip diamond_push_up",
+    "xo": "straight_arm_pulldown db_pullover",
+}.items():
+    CO_DICH.update(dict.fromkeys(_ids.split(), _co))
 CO_GAN = {"dui_truoc": ["squat", "mot_chan"], "dui_sau": ["hinge"], "mong": ["hinge", "mot_chan"], "vai_giua": ["day_dung"],
-          "vai_sau": ["keo_ngang"], "nguc": ["day_ngang"], "tay_truoc": ["keo_dung", "keo_ngang"], "tay_sau": ["day_ngang", "day_dung"]}
+          "vai_sau": ["keo_ngang"], "nguc": ["day_ngang"], "tay_truoc": ["keo_dung", "keo_ngang"], "tay_sau": ["day_ngang", "day_dung"],
+          "khep_dui": ["squat"], "vai_truoc": ["day_dung"], "cau_vai": ["keo_ngang"], "xo": ["keo_dung"], "bap_chan": []}
 
 
 def do_kho(eid: str) -> int:
-    """Độ khó tương đối của bài: trình độ tối thiểu + mức đa khớp (compound > multi > isolate)."""
-    return MIN_LV.get(eid, 0) + _BAC.get(ex(eid).get("loai"), 1)
+    """Độ khó của bài 1 (dễ nhất) → 5 (khó nhất). v4.4: lấy theo thư viện (ô "kho"); bài chưa ghi → ước theo
+    trình độ tối thiểu + mức đa khớp (compound > multi > isolate)."""
+    e = ex(eid)
+    try:
+        return int(e["kho"])
+    except (KeyError, TypeError, ValueError):
+        return min(5, max(1, MIN_LV.get(eid, 0) + _BAC.get(e.get("loai"), 1)))
 
 
 def ung_vien(eid: str, tranh: set[str] | None = None, level: int = 4, limits: list[str] | None = None,
@@ -619,10 +658,45 @@ def ung_vien(eid: str, tranh: set[str] | None = None, level: int = 4, limits: li
     out: list[str] = []
     for cands in tang:
         for c in sorted(cands, key=lambda c: (ex(c)["loai"] != goc["loai"], abs(do_kho(c) - do_kho(eid)),
-                                              ex(c)["dung_cu"] == goc["dung_cu"], cands.index(c))):
+                                              bool(ex(c).get("mo_rong")), ex(c)["dung_cu"] == goc["dung_cu"], cands.index(c))):
             if c not in out:
                 out.append(c)
     return out[:n]
+
+
+def ung_vien_khach(eid: str, tranh: set[str] | None = None, level: int = 4, limits: list[str] | None = None,
+                   kho_hon: bool = False) -> list[str]:
+    """v4.4: bài đổi khi ghi buổi — CÙNG BIẾN THỂ (cùng nhóm động tác; bài cô lập: cùng cơ đích), độ khó BẰNG bài đang tập
+    trước, rồi xuống dần các bài dễ hơn (khó −1, −2…). Trong cùng độ khó: cùng dạng (compound / multi / isolate) trước,
+    bài gốc của thư viện trước bài mở rộng. Không còn biến thể nào thì lấy nhóm cơ gần (cùng thứ tự).
+    kho_hon=True (HLV): thêm các bài khó hơn ở cuối danh sách."""
+    tranh, limits = set(tranh or ()) | {eid}, list(limits or [])
+    goc = ex(eid)
+    k0 = do_kho(eid)
+    lib = tv.library()["nhom"]
+    co = CO_DICH.get(eid)
+
+    def ok(b):
+        return b["id"] not in tranh and allowed(b["id"], level, limits)
+    if co:
+        cung = [b["id"] for nh in lib.values() for b in nh["bai"] if CO_DICH.get(b["id"]) == co and ok(b)]
+        gan = [b["id"] for nh in CO_GAN.get(co, []) for b in lib.get(nh, {}).get("bai", []) if ok(b)]
+    else:
+        cung = [b["id"] for b in lib.get(goc["nhom"], {}).get("bai", []) if ok(b) and not CO_DICH.get(b["id"])]
+        gan = [b["id"] for nh in LIEN_QUAN.get(goc["nhom"], []) for b in lib.get(nh, {}).get("bai", [])
+               if ok(b) and not CO_DICH.get(b["id"])]
+
+    def xep(ds):
+        de = [c for c in ds if do_kho(c) <= k0]
+        out = sorted(de, key=lambda c: (k0 - do_kho(c), ex(c).get("loai") != goc.get("loai"), bool(ex(c).get("mo_rong")),
+                                        ds.index(c)))
+        if kho_hon:
+            out += sorted([c for c in ds if do_kho(c) > k0], key=lambda c: (do_kho(c), ds.index(c)))
+        return out
+    out = xep(cung)
+    if len([c for c in out if do_kho(c) <= k0]) < 3:          # ít biến thể quá → thêm nhóm cơ gần
+        out += [c for c in xep(gan) if c not in out]
+    return list(dict.fromkeys(out))
 
 
 def thay_the(eid: str, tranh: set[str] | None = None, level: int = 4, limits: list[str] | None = None,
@@ -634,6 +708,9 @@ def thay_the(eid: str, tranh: set[str] | None = None, level: int = 4, limits: li
 
 DANG = {"C": "Compound", "M": "Multi", "I": "Isolate", "Core": "Core / bụng", "A": "Kích hoạt", "P": "Bật nhảy", "T": "Thể lực",
         "S": "Strongman"}
+
+
+DANG_MA = {v: k for k, v in DANG.items()}         # nhãn → mã (cột "Dạng" trong bảng sửa giáo án)
 
 
 def dang(eid_or_loai: str) -> tuple[str, str]:
@@ -770,6 +847,19 @@ def check(plan: list[dict], kieu: str = "auto") -> list[str]:
     return list(dict.fromkeys(warn))
 
 
+def canh_bao_bai(plan: list[dict], level: int, limits: list[str] | None = None) -> list[str]:
+    """v4.4: HLV chọn bài nào cũng được — chỉ nhắc khi bài vượt trình độ hoặc dính vùng cần tránh."""
+    warn = []
+    for b in plan:
+        for x in b["bai"]:
+            vung = [v for v in (limits or []) if x["id"] in HAN_CHE.get(v, set())]
+            if vung:
+                warn.append(f"Buổi {b['ma']}: {x['ten']} không hợp vùng cần tránh ({', '.join(vung)}) — HLV đã chọn thì nhớ theo sát kỹ thuật.")
+            if MIN_LV.get(x["id"], 0) > level:
+                warn.append(f"Buổi {b['ma']}: {x['ten']} thường dành cho trình độ {LEVELS[MIN_LV[x['id']]]} trở lên.")
+    return list(dict.fromkeys(warn))
+
+
 # ------------------------------------------------------------------ lưu / đọc
 KHOA = "atlas|{}"          # khoá giáo án HLV trong bảng GiaoAn (1 giáo án đang dùng / khách)
 
@@ -829,7 +919,7 @@ def bang_buoi(bu: dict, goal: str, week: int, level: int = 1) -> list[dict]:
     out = []
     for j, it in enumerate(bu["bai"]):
         r = rx({**it, **({"circuit": True} if bu.get("circuit") else {})}, goal, week, level)
-        out.append({"STT": j + 1, "Bài": it["ten"], "Dạng": dang(it.get("loai") or it["id"])[0],
+        out.append({"_j": j, "STT": j + 1, "Bài": it["ten"], "Dạng": dang(it.get("loai") or it["id"])[0],
                     "Superset": str(it.get("ss") or ""), "Hiệp × lần": r["lieu"], "RPE": r["rpe"].replace("RPE ", ""),
                     "Nghỉ": r["nghi"]})
     return out
@@ -845,6 +935,7 @@ def tu_bang(bu: dict, rows: list[dict], goal: str, week: int, level: int = 1) ->
     để giáo án vẫn tự đổi liều theo giai đoạn ở các bài HLV không chỉnh."""
     ids = ten_id()
     cu = {it["id"]: it for it in bu["bai"]}
+    goc = bu["bai"]
     tam = []
     for j, r in enumerate(rows):
         eid = ids.get(_sach(r.get("Bài")))
@@ -860,18 +951,44 @@ def tu_bang(bu: dict, rows: list[dict], goal: str, week: int, level: int = 1) ->
         e = ex(eid)
         it = {k: v for k, v in cu.get(eid, {}).items() if k not in ("rx", "nghi", "ss", "rpe")}
         it.update({k: e[k] for k in ("id", "ten", "nhom", "loai", "dung_cu")})
+        # v4.4: cột Dạng sửa được — HLV đổi ô Dạng thì dùng dạng đó (liều tự tính theo dạng mới), không thì theo bài
+        try:
+            j0 = int(float(_sach(r.get("_j"))))
+            truoc = goc[j0] if 0 <= j0 < len(goc) else None
+        except ValueError:
+            truoc = None
+        dg = _sach(r.get("Dạng"))
+        dg_truoc = dang(truoc.get("loai") or truoc["id"])[0] if truoc else ""
+        if dg in DANG_MA and dg != dg_truoc:                   # HLV vừa đổi ô Dạng (hoặc chọn Dạng cho dòng mới)
+            it["loai"] = DANG_MA[dg]
+        elif truoc and truoc["id"] == eid and truoc.get("loai"):
+            it["loai"] = truoc["loai"]                          # giữ dạng HLV đã đổi từ trước
+        if it["loai"] != e["loai"]:
+            it["loai_hlv"] = it["loai"]
+        else:
+            it.pop("loai_hlv", None)
         if bu.get("circuit"):
             it["circuit"] = True
         auto = _rx(it, goal, week, level)
         lieu, nghi, ss = _sach(r.get("Hiệp × lần")), _sach(r.get("Nghỉ")), _sach(r.get("Superset")).upper()[:2]
         lieu = lieu.replace("x", "×").replace("X", "×").replace("*", "×")
+        rpe = _sach(r.get("RPE")).replace("RPE", "").replace("-", "–").strip()
+        if truoc and (truoc["id"] != eid or truoc.get("loai") != it["loai"]):
+            # v4.4: đổi bài / đổi dạng → ô liều HLV chưa gõ tay thì tính lại theo bài, dạng mới
+            # (không mang "3×30 giây" của bài cũ sang bài mới)
+            r0 = rx({**truoc, **({"circuit": True} if bu.get("circuit") else {})}, goal, week, level)
+            if lieu == r0["lieu"] and not truoc.get("rx"):
+                lieu = ""
+            if nghi == r0["nghi"] and not truoc.get("nghi"):
+                nghi = ""
+            if rpe == r0["rpe"].replace("RPE ", "") and not truoc.get("rpe"):
+                rpe = ""
         if lieu and lieu != auto["lieu"]:
             it["rx"] = lieu
         if nghi and nghi != auto["nghi"]:
             it["nghi"] = nghi
         if ss:
             it["ss"] = ss
-        rpe = _sach(r.get("RPE")).replace("RPE", "").replace("-", "–").strip()
         if rpe and f"RPE {rpe}" != rpe_tu_rir(auto.get("rir", "")):
             it["rpe"] = f"RPE {rpe}"
         out.append(it)

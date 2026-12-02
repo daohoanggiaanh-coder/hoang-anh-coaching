@@ -45,6 +45,45 @@ _m("weighted_plank lying_leg_raise cable_crunch dead_bug mcgill_curl_up hang_kne
 _m("side_plank", lien_suon=1)
 _m("pallof_press", lien_suon=1, bung=0.5)
 _m("bird_dog_core", lung_duoi=1)
+# v4.4: bài mở rộng của thư viện
+_m("bb_back_squat bb_front_squat smith_front_squat hack_squat db_goblet_heel kb_goblet db_squat box_squat bw_squat "
+   "leg_press_narrow smith_squat_pause sl_leg_press", dui_truoc=1, mong=0.5, khep_dui=0.5)
+_m("db_sumo_squat", dui_truoc=1, khep_dui=1, mong=0.5)
+_m("bb_sumo_deadlift trap_bar_deadlift", mong=1, lung_duoi=1, dui_sau=0.5, dui_truoc=0.5, lung_giua=0.5)
+_m("db_deadlift db_sumo_deadlift kb_deadlift", mong=1, dui_sau=0.5, lung_duoi=0.5, dui_truoc=0.5)
+_m("smith_rdl sl_rdl good_morning cable_rdl", dui_sau=1, mong=1, lung_duoi=0.5)
+_m("db_hip_thrust smith_hip_thrust bb_glute_bridge db_glute_bridge", mong=1, dui_sau=0.5)
+_m("back_ext_45 reverse_hyper", mong=1, dui_sau=0.5, lung_duoi=0.5)
+_m("bw_reverse_lunge bw_split_squat bw_stepup db_split_squat db_forward_lunge db_lateral_lunge smith_reverse_lunge "
+   "smith_split_squat smith_bulgarian bb_reverse_lunge db_deficit_lunge pistol_squat skater_squat", dui_truoc=1, mong=1, khep_dui=0.5)
+_m("knee_push_up incline_push_up decline_push_up smith_bench decline_bench db_decline_bench db_floor_press db_squeeze_press "
+   "cable_chest_press", nguc=1, tay_sau=0.5, vai_truoc=0.5)
+_m("smith_incline incline_chest_press", nguc=1, vai_truoc=0.5, tay_sau=0.5)
+_m("assisted_dips dips", nguc=1, tay_sau=0.5, vai_truoc=0.5)
+_m("close_grip_bench", tay_sau=1, nguc=0.5, vai_truoc=0.5)
+_m("chest_supported_row db_bent_row smith_row tbar_row pendlay_row meadows_row machine_row cable_row_single cable_wide_row "
+   "trx_row band_row kb_row", lung_giua=1, xo=0.5, vai_sau=0.5, tay_truoc=0.5)
+_m("wide_lat_pulldown close_grip_pulldown reverse_pulldown single_arm_pulldown kneeling_pulldown band_pullup negative_pullup chin_up",
+   xo=1, lung_giua=0.5, tay_truoc=0.5)
+_m("straight_arm_pulldown db_pullover", xo=1)
+_m("bb_ohp standing_db_press arnold_press db_push_press landmine_press half_kneeling_press pike_push_up cable_shoulder_press band_ohp",
+   vai_truoc=1, vai_giua=0.5, tay_sau=0.5)
+_m("seated_leg_curl lying_leg_curl db_leg_curl ball_leg_curl nordic_curl", dui_sau=1)
+_m("single_leg_ext sissy_squat wall_sit", dui_truoc=1)
+_m("adduction cable_adduction", khep_dui=1)
+_m("cable_abduction band_lateral_walk monster_walk donkey_kick fire_hydrant sl_glute_bridge", mong=1)
+_m("standing_calf seated_calf smith_calf leg_press_calf", bap_chan=1)
+_m("cable_lateral machine_lateral seated_lateral db_upright_row", vai_giua=1)
+_m("db_front_raise plate_front_raise", vai_truoc=1)
+_m("db_rear_delt_fly cable_rear_delt y_raise", vai_sau=1, lung_giua=0.5)
+_m("db_shrug", lung_giua=1)
+_m("db_fly incline_db_fly low_high_fly high_low_fly", nguc=1)
+_m("bb_curl ez_curl cable_curl incline_db_curl preacher_curl concentration_curl rope_hammer", tay_truoc=1)
+_m("rope_pushdown db_overhead_ext skull_crusher db_skull_crusher db_kickback bench_dip diamond_push_up", tay_sau=1)
+_m("plank crunch reverse_crunch machine_crunch decline_situp bicycle_crunch flutter_kick plank_shoulder_tap hollow_hold v_up "
+   "captain_chair hanging_leg_raise ab_wheel toes_to_bar", bung=1)
+_m("russian_twist heel_touch db_side_bend cable_woodchop", lien_suon=1, bung=0.5)
+_m("copenhagen_plank", khep_dui=1, lien_suon=0.5)
 
 # cơ: (tên, hệ số mốc, mặt trước / sau)
 CO = {
@@ -90,6 +129,9 @@ def moc(co: str, td: str) -> tuple[float, float, float, float]:
 
 def tinh_bai(eid: str, so_hiep: float, out: dict[str, float]) -> bool:
     m = MAP.get(eid)
+    if not m:                                          # v4.4: bài HLV tự thêm — cơ chính HLV chọn khi thêm bài
+        e = tv.exercise(eid) or {}
+        m = {e["co"]: 1} if e.get("co") in CO and e.get("loai") in ("C", "M", "I", "Core") else None
     if not m:
         return False
     for co, h in m.items():

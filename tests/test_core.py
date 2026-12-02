@@ -683,3 +683,31 @@ def test_lich_thang_va_thong_ke():
     assert sum(t["so"] for t in tk.theo_tuan(k, 4, date(2026, 10, 7))) == 2
     r = tk.tong_hop_khach([k], date(2026, 10, 7))[0]
     assert r["da"] == 2 and r["con"] == 2
+
+
+def test_v44_thu_vien_mo_rong_va_doi_bai():
+    from core import ga_atlas as ga
+    from core import tu_van as tv
+    lib = tv.library()["nhom"]
+    ten = {b["ten"] for n in lib.values() for b in n["bai"]}
+    assert sum(len(n["bai"]) for n in lib.values()) >= 250 and len(ten) == sum(len(n["bai"]) for n in lib.values())
+    assert all(1 <= ga.do_kho(b["id"]) <= 5 for n in lib.values() for b in n["bai"])
+    # khách đổi bài: cùng biến thể, độ khó bằng trước rồi dễ dần, không có bài khó hơn
+    alt = ga.ung_vien_khach("smith_squat", set(), 4, [])
+    kho = [ga.do_kho(x) for x in alt]
+    assert kho == sorted(kho, reverse=True) and kho[0] == ga.do_kho("smith_squat") and max(kho) <= ga.do_kho("smith_squat")
+    assert all(ga.ex(x)["nhom"] == "squat" for x in alt[:5])
+    assert "lying_leg_raise" not in ga.ung_vien_khach("bird_dog_core", set(), 4, ["Lưng dưới"])
+    assert any(ga.do_kho(x) > ga.do_kho("db_goblet") for x in ga.ung_vien_khach("db_goblet", set(), 4, [], kho_hon=True))
+    # HLV sửa bảng: đổi bài + đổi dạng → liều tự tính lại theo bài / dạng mới
+    bu = {"ma": "A", "ten": "x", "bai": [{k: ga.ex(i)[k] for k in ("id", "ten", "nhom", "loai", "dung_cu")}
+                                         for i in ("bird_dog_core", "leg_ext")]}
+    rows = ga.bang_buoi(bu, "giam_mo", 1, 1)
+    rows[0]["Bài"] = ga.ex("lying_leg_raise")["ten"]
+    rows[1]["Dạng"] = "Multi"
+    nb = ga.tu_bang(bu, rows, "giam_mo", 1, 1)
+    assert nb["bai"][0]["id"] == "lying_leg_raise" and "rx" not in nb["bai"][0]
+    assert nb["bai"][1]["loai"] == "M" and nb["bai"][1]["loai_hlv"] == "M"
+    lai = ga.tu_bang(nb, ga.bang_buoi(nb, "giam_mo", 1, 1), "giam_mo", 1, 1)
+    assert lai["bai"][1]["loai"] == "M"                                   # dạng HLV đổi được giữ khi sửa tiếp
+    assert ga.canh_bao_bai([nb], 1, ["Lưng dưới"])                         # chọn được nhưng có nhắc

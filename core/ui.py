@@ -129,6 +129,8 @@ html[data-hac-theme=dark] :is(.hac-tile small,.hac-ex .m,.dd-it .n small,.cd-d s
 html[data-hac-theme=dark] :is(.hac-sec,.hac-d,.dd-bsc .l,.dd-it .g small){color:#E2BE62!important}
 html[data-hac-theme=dark] .hac-note{background:#1D1A15!important;border-color:#3A3429!important;color:#CFC6B4!important}
 html[data-hac-theme=dark] :is(.dd-qd,.dd-bsl>div){background:#1A1814!important;border-color:#332E25!important}
+html[data-hac-theme=dark] .hac-nghi{background:#2A2318!important;border-color:#6B5524!important;color:#E2BE62!important}
+html[data-hac-theme=dark] .gb-tr,html[data-hac-theme=dark] .gx-tr{color:#A8A091!important}
 html[data-hac-theme=dark] .dd-qd .h{background:#221E18!important;color:#E2BE62!important}html[data-hac-theme=dark] .dd-qd .r{border-color:#2A251D!important}
 html[data-hac-theme=dark] :is(.dd-qd .r b,.dd-bsl span){color:#F3ECDC!important}html[data-hac-theme=dark] .dd-qd .r small{color:#A8A091!important}
 html[data-hac-theme=dark] :is(.dd-qd .r .g,.dd-bsl b,.dd-bsc .v){color:#E2BE62!important}

@@ -725,3 +725,16 @@ def test_v45_de_xuat_bo_sung():
     assert "nhau" in dd.loi_song_goi_y("Giám đốc kinh doanh") and dd.loi_song_goi_y("") == []
     assert dd.de_xuat_bo_sung(h, {})["nen"]                                   # chưa thiết lập vẫn có gợi ý theo mục tiêu
     assert all(i in dd.KHI for i in dd.BO_SUNG)
+
+
+def test_v47_khung_gio_dong_ho_the_buoi():
+    from datetime import date
+    from views import khung_gio_ui as kg, dong_ho_nghi as dh
+    from core import wow
+    assert [kg.khung(h) for h in (6, 12, 18, 22, 2)] == ["sang", "trua", "toi", "khuya", "khuya"]
+    assert dh.giay("60–90 giây") == 90 and dh.giay("2–3 phút") == 180 and dh.giay("→ A2") == 0
+    bai = [{"id": "smith_squat", "ten": "Smith Machine Squat", "hiep": [{"kg": 60, "lan": 8}] * 4},
+           {"id": "lat_pulldown", "ten": "Lat Pulldown", "hiep": [{"kg": 40, "lan": 10}] * 3}]
+    png = wow.the_buoi_png("Phạm Quỳnh Giao", "Buổi A · Chuỗi trước", date(2026, 12, 7), bai,
+                           [{"bai": "Smith Machine Squat", "kg": 60, "lan": 8, "e1rm": 76, "cu": 72, "tang": 4}], 12, 20)
+    assert png[:8] == b"\x89PNG\r\n\x1a\n" and len(png) > 20000

@@ -60,6 +60,8 @@ def trang_chu():
     if store.co_ban(k):                                 # v2.7: giao diện cơ bản — chỉ việc hôm nay, chữ to
         _hom_nay_co_ban(k, q, t, hom)
         return
+    from views import khung_gio_ui                      # v4.7: việc cần làm ngay lúc này (đổi theo giờ trong ngày)
+    da_ve = khung_gio_ui.hien(k, q, t, hom)
     DL.the_chinh(k, t)
     if q["giao_an"] and q["ghi_buoi"]:                 # v3.9: buổi tới cần tăng tiến gì (theo các buổi cũ)
         from views import tang_tien_ui
@@ -69,9 +71,10 @@ def trang_chu():
         except Exception:  # noqa: BLE001
             nx = None
         tang_tien_ui.the_khach(k, nx["ngay"] if nx else hom, nx["buoi"] if nx else None)
-    if q["can"] and not any(x["id"] == "can" and x["xong"] for x in t["nv"]):
+    if q["can"] and "can" not in da_ve and not any(x["id"] == "can" and x["xong"] for x in t["nv"]):
         C.nhap_can(k, k["ho_ten"], td.can_ngay(ma), "home")
-    DL.check_in(k, k["ho_ten"], t)
+    if "checkin" not in da_ve:
+        DL.check_in(k, k["ho_ten"], t)
     from views import ho_so_ui
     pt_hs = ho_so_ui.phan_tram(k)
     if pt_hs < 80:

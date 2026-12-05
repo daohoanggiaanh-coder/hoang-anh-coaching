@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import html
+import re
 from datetime import date, timedelta
 
 import pandas as pd
@@ -34,11 +35,15 @@ div[class*="st-key-kb_"] label, div[class*="st-key-kb_"] p{color:#F3ECDC!importa
 .gx-b{color:#fff;font-size:.64rem;font-weight:800;letter-spacing:.09em;padding:4px 10px;border-radius:999px;text-transform:uppercase}
 .gx-eq{color:#8b8577;font-size:.76rem}.gx-sw{color:#A3803C;font-size:.74rem;font-weight:600}
 .gx-chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 6px}
+.gx-nghi{background:#FFF6DF!important;border-color:#E6C46A!important}.gx-nghi small{color:#7A5B14!important}
+.gx-pr{background:linear-gradient(90deg,#17140F,#2A2318);color:#F3ECDC;border-radius:12px;padding:8px 12px;font-size:.84rem;margin:0 0 6px}
+.gx-pr b{color:#F6D77E}.gx-tr{font-size:.74rem;color:#8b8577;text-align:center;line-height:1.1}
+html[data-hac-theme=dark] .gx-nghi{background:#2A2318!important;border-color:#6B5524!important}
 .gx-c{background:#FBF8F1;border:1px solid #EFE6D3;border-radius:12px;padding:7px 6px;text-align:center}
 .gx-c small{display:block;font-size:.58rem;letter-spacing:.12em;color:#A3803C;font-weight:800;text-transform:uppercase}
 .gx-c b{display:block;font-size:.98rem;color:#1C1B19;line-height:1.3}.gx-c i{display:block;font-size:.66rem;color:#8b8577;font-style:normal}
 .gx-tip{font-size:.8rem;color:#5a5448;background:#F6F1E6;border-radius:10px;padding:6px 10px;margin:2px 0 8px;text-align:center}
-.gx-th{display:grid;grid-template-columns:.55fr 1fr 1fr;gap:.4rem;font-size:.62rem;letter-spacing:.12em;color:#8b8577;
+.gx-th{display:grid;grid-template-columns:.5fr 1fr 1fr .8fr;gap:.4rem;font-size:.62rem;letter-spacing:.12em;color:#8b8577;
   font-weight:800;text-transform:uppercase;text-align:center;margin-bottom:2px}
 .gs-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#1C1B19;color:#fff;border-radius:14px;padding:10px 14px;margin:4px 0 8px}
 .gs-ma{background:#E8C76A;color:#1C1B19;font-weight:900;font-size:.72rem;letter-spacing:.1em;border-radius:999px;padding:4px 10px}
@@ -116,8 +121,11 @@ def _flow(bai: list[dict]) -> str:
                       for n_, it in zip(nh, bai))
 
 
-def _chip(nhan: str, gia: str, phu: str = "") -> str:
-    return f'<div class="gx-c"><small>{E(nhan)}</small><b>{E(gia or "—")}</b>' + (f"<i>{E(phu)}</i>" if phu else "") + "</div>"
+def _chip(nhan: str, gia: str, phu: str = "", nghi: int = 0) -> str:
+    """nghi > 0 → ô bấm được: bật đồng hồ nghỉ giữa hiệp (v4.7)."""
+    at = f' data-nghi="{nghi}" title="Bấm để đếm ngược nghỉ {nghi} giây"' if nghi else ""
+    return (f'<div class="gx-c{" gx-nghi" if nghi else ""}"{at}><small>{E(nhan)}{" · ⏱ bấm" if nghi else ""}</small><b>{E(gia or "—")}</b>'
+            + (f"<i>{E(phu)}</i>" if phu else "") + "</div>")
 
 
 def _sig(x: dict | None) -> tuple:
@@ -345,6 +353,8 @@ def ghi_buoi(k: dict, P_: dict, nguoi: str, vai: str = "hlv", chua_luu: bool = F
     """Ghi buổi theo giáo án HLV — dùng chung HLV và khách (khách: không có ghi chú nội bộ / lời nhắn / trừ buổi gói)."""
     S = st.session_state
     st.markdown(CSS, unsafe_allow_html=True)
+    from views import dong_ho_nghi as _dhn
+    _dhn.cai()                                          # v4.7: đồng hồ nghỉ giữa hiệp (bấm ô "Nghỉ")
     ma = k["ma"]
     km = ma if vai == "hlv" else f"{ma}_kh"
     hlv = vai == "hlv"
@@ -356,6 +366,18 @@ def ghi_buoi(k: dict, P_: dict, nguoi: str, vai: str = "hlv", chua_luu: bool = F
     if not hlv and S.get(f"_ga_flash_{km}"):
         st.success(S.pop(f"_ga_flash_{km}"))
         st.balloons()
+    if S.get(f"_share_{km}"):                          # v4.7: thẻ khoe cả buổi (Story) — hiện ngay sau khi lưu
+        sh = S.pop(f"_share_{km}")
+        with st.container(border=True):
+            st.markdown("### 📸 Thẻ khoe buổi tập hôm nay")
+            a_, b_ = st.columns([1, 1.3], vertical_alignment="center")
+            a_.image(sh["png"], use_container_width=True)
+            b_.markdown(f"**{sh['tan']}** · {sh['hiep']} hiệp" + (f" · 🏆 {sh['pr']} kỷ lục mới" if sh["pr"] else "")
+                        + (f" · 🔥 {sh['chuoi']} ngày giữ lửa" if sh["chuoi"] else ""))
+            b_.download_button("⬇️ Lưu ảnh để đăng Story", sh["png"], f"buoi_tap_{sh['ngay']}.png", "image/png", type="primary",
+                               use_container_width=True, key=f"dlsh_{km}")
+            b_.caption("Lưu ảnh rồi đăng Story Facebook / Zalo / Instagram — gắn thẻ HLV Hoàng Anh nhé 💪" if not hlv
+                       else "Gửi ảnh cho khách qua Zalo — khách thích khoe buổi tập và kỷ lục.")
     if S.get(f"_pr_{km}"):                             # v2.4: kỷ lục mới → thẻ ảnh để lưu / chia sẻ
         from core import wow as _wow
         prs, ngay_pr = S.pop(f"_pr_{km}")
@@ -486,7 +508,7 @@ def ghi_buoi(k: dict, P_: dict, nguoi: str, vai: str = "hlv", chua_luu: bool = F
                 rir = f"giảm theo thể trạng (gốc {r['rpe']})"
             st.markdown('<div class="gx-chips">' + _chip("Mục tiêu", r["lieu"], "hiệp × lần")
                         + _chip("Cường độ", rpe_ or ("—" if not rir else "Kỹ thuật"), rir)
-                        + _chip("Nghỉ", nghi, phu_n) + "</div>", unsafe_allow_html=True)
+                        + _chip("Nghỉ", nghi, phu_n, _dhn.giay(nghi)) + "</div>", unsafe_allow_html=True)
             giay = "giây" in r["lieu"]
             try:
                 n_set = int(r["lieu"].split("×")[0].split("–")[-1])
@@ -508,19 +530,48 @@ def ghi_buoi(k: dict, P_: dict, nguoi: str, vai: str = "hlv", chua_luu: bool = F
             for c_ in pt_["chu_y"][:2]:
                 st.markdown(f'<div class="gx-tip" style="border-color:#E6C46A;background:#FFF8E6">⚠️ {E(c_ if hlv else _ttu._cho_khach(c_))}</div>',
                             unsafe_allow_html=True)
-            box = st.container(key=f"sets_{km}_{bm_luu}_{j}")
-            box.markdown(f'<div class="gx-th"><span>Hiệp</span><span>{"" if giay else "kg"}</span>'
-                         f'<span>{"giây" if giay else "mét" if met else "lần"}</span></div>', unsafe_allow_html=True)
             tk = None if giay else tt_.kg_goi_y(pt_["kg"] if pt_["kg"] is not None else bt.target_kg(it, r["lieu"], last), tts,
                                                 it.get("loai", ""), bt._step(it))
+            # v4.7: mục tiêu phá kỷ lục (từ hiệp tốt nhất buổi trước) + điền 1 chạm + số buổi trước cạnh từng hiệp
+            hs_cu = [h_ for h_ in (last or {}).get("hiep", []) if tv.num(h_.get("lan"))]
+            if hs_cu and not giay and not met:
+                tot_ = max(hs_cu, key=lambda h_: (tv.num(h_.get("kg"), 0) or 0, tv.num(h_.get("lan"), 0) or 0))
+                kg0, ln0 = tv.num(tot_.get("kg"), 0) or 0, int(tv.num(tot_.get("lan"), 0) or 0)
+                if kg0 > 0:
+                    st.markdown(f'<div class="gx-pr">🎯 Phá kỷ lục hôm nay: <b>{kg0 + bt._step(it):g} kg × {ln0}</b> hoặc '
+                                f'<b>{kg0:g} kg × {ln0 + 1}</b> <span style="opacity:.7">(lần trước tốt nhất {kg0:g} kg × {ln0})</span></div>'
+                                .replace(".", ","), unsafe_allow_html=True)
+            k_kg = [f"kg_{km}_{bm_luu}_{j}_{eid}_{si}_{tkey}" for si in range(max(n_set, 1))]
+            k_ln = [f"ln_{km}_{bm_luu}_{j}_{eid}_{si}" for si in range(max(n_set, 1))]
+            ln_mt = int(tv.num(hs_cu[0].get("lan"), 0) or 0) if hs_cu else (ga.rep_top(r["lieu"]) or 0)
+            try:
+                ln_mt = ln_mt or int(re.findall(r"\d+", r["lieu"].split("×")[-1])[0])
+            except (IndexError, ValueError):
+                pass
+
+            def _dien(kk=k_kg, kl=k_ln, kg_=tk, ln_=ln_mt, n_=n_goi_y):
+                for i_ in range(min(n_, len(kl))):
+                    if kg_ is not None and not giay:
+                        S[kk[i_]] = float(kg_)
+                    if ln_:
+                        S[kl[i_]] = int(ln_)
+            box = st.container(key=f"sets_{km}_{bm_luu}_{j}")
+            box.button("⚡ Điền sẵn theo mục tiêu", key=f"dien_{km}_{bm_luu}_{j}_{eid}", on_click=_dien,
+                       help="1 chạm điền kg × lần cho các hiệp — tập xong hiệp nào chỉ cần sửa nếu khác")
+            box.markdown(f'<div class="gx-th"><span>Hiệp</span><span>{"" if giay else "kg"}</span>'
+                         f'<span>{"giây" if giay else "mét" if met else "lần"}</span><span>buổi trước</span></div>', unsafe_allow_html=True)
             hs = []
             for si in range(max(n_set, 1)):
-                c1, c2, c3 = box.columns([0.55, 1, 1], vertical_alignment="center")
+                c1, c2, c3, c4 = box.columns([0.5, 1, 1, 0.8], vertical_alignment="center")
+                cu_ = (last or {}).get("hiep", [])
+                cu_ = cu_[si] if si < len(cu_) else None
+                c4.markdown('<div class="gx-tr">' + (f"{tv.num(cu_.get('kg'), 0) or 0:g}×{int(tv.num(cu_.get('lan'), 0) or 0)}"
+                                                     if cu_ and tv.num(cu_.get("lan")) else "—") + "</div>", unsafe_allow_html=True)
                 tuy = si >= n_goi_y
                 c1.markdown(f"<div style='text-align:center;color:{'#C9BFA9' if tuy else '#8b8577'};font-weight:700' "
                             f"title='{'Tuỳ chọn hôm nay — có thể bỏ theo thể trạng' if tuy else ''}'>{si + 1}{'*' if tuy else ''}</div>",
                             unsafe_allow_html=True)
-                kg = None if giay else c2.number_input("kg", 0.0, 400.0, value=None if tk is None else float(tk), step=0.5, format="%.1f",
+                kg = None if giay else c2.number_input("kg", 0.0, 400.0, value=None if (tk is None or k_kg[si] in S) else float(tk), step=0.5, format="%.1f",
                                                        key=f"kg_{km}_{bm_luu}_{j}_{eid}_{si}_{tkey}", placeholder="kg",
                                                        label_visibility="collapsed")
                 lan = c3.number_input("lần", 0, 600, value=None, step=1, key=f"ln_{km}_{bm_luu}_{j}_{eid}_{si}",
@@ -571,6 +622,15 @@ def ghi_buoi(k: dict, P_: dict, nguoi: str, vai: str = "hlv", chua_luu: bool = F
               **({"ghi_chu": gkh.strip()} if gkh.strip() else {})}
         prs = _wow.ky_luc_moi(bai, hist)
         lid = bt.save(ma, s_, nguoi)
+        try:                                                          # v4.7: thẻ khoe buổi tập
+            from core import dong_luc as _dl
+            chuoi_ = _dl.tong_hop(k, ngay, store.quyen(k))["chuoi"] if not hlv else 0
+            tan_ = bt.tonnage(bai)
+            S[f"_share_{km}"] = {"png": _wow.the_buoi_png(k.get("ho_ten", ""), f"Buổi {bm_luu} · {bu['ten']}", ngay, bai, prs, chuoi_, len(hist) + 1),
+                                 "tan": (f"{tan_ / 1000:.1f} tấn" if tan_ >= 1000 else f"{tan_:,.0f} kg").replace(",", "X").replace(".", ",").replace("X", "."),
+                                 "hiep": sum(len(b_["hiep"]) for b_ in bai), "pr": len(prs), "chuoi": chuoi_, "ngay": str(ngay)[:10]}
+        except Exception:  # noqa: BLE001
+            pass
         from core import mail as _mail
         _mail.sau_buoi(k, lid, vai)                                   # v4.2: email báo cáo buổi cho HLV (gửi nền)
         if prs:

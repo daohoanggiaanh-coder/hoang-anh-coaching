@@ -559,17 +559,19 @@ def _the_bai(b: dict, truoc: dict | None = None) -> str:
     if b.get("rpe"):
         x.append(f"RPE {b['rpe']:g}")
     elif b.get("rpe_txt"):
-        x.append(str(b["rpe_txt"]))
-    if b.get("nghi"):
-        x.append(f"nghỉ {int(b['nghi'])} giây")
+        x.append(E(str(b["rpe_txt"])))
+    from views import dong_ho_nghi as _dhn
+    if b.get("nghi"):                                   # v4.7: bấm vào "nghỉ …" → đồng hồ đếm ngược
+        x.append(f'<span class="hac-nghi" data-nghi="{int(b["nghi"])}">⏱ nghỉ {int(b["nghi"])} giây</span>')
     elif b.get("nghi_txt"):
-        x.append(f"nghỉ {b['nghi_txt']}")
+        g_ = _dhn.giay(b["nghi_txt"])
+        x.append(f'<span class="hac-nghi" data-nghi="{g_}">⏱ nghỉ {E(str(b["nghi_txt"]))}</span>' if g_ else f"nghỉ {E(str(b['nghi_txt']))}")
     if b.get("tempo"):
-        x.append(f"tempo {b['tempo']}")
+        x.append(E(f"tempo {b['tempo']}"))
     tr = ""
     if truoc:
         tr = " · lần trước: " + ", ".join(f"{ga._f(s.get('kg')) or 0:g}×{ga._i(s.get('lan')) or 0}" for s in truoc["sets"][:6])
-    return (f'<div class="hac-ex"><div class="n">{ss}{E(b["bai"])}</div><div class="m">{E(" · ".join(x))}{E(tr)}</div>'
+    return (f'<div class="hac-ex"><div class="n">{ss}{E(b["bai"])}</div><div class="m">{" · ".join(x)}{E(tr)}</div>'
             + (f'<div class="m">📝 {E(b["ghi_chu"])}</div>' if b.get("ghi_chu") else "") + "</div>")
 
 
@@ -713,6 +715,46 @@ def ghi_buoi(k: dict, vai: str, nguoi: str, G: list[dict], L: list[dict]):
     if not bai_ga:
         st.caption("Chọn bài để bắt đầu ghi.")
         return
+    from views import dong_ho_nghi as _dhn
+    from core import buoi as _bt
+    _dhn.cai()                                          # v4.7: đồng hồ nghỉ giữa hiệp
+    st.markdown("<style>.hac-nghi{background:#FFF6DF;border:1px solid #E6C46A;border-radius:99px;padding:1px 8px;color:#7A5B14;font-weight:700}"
+                ".gb-pr{background:linear-gradient(90deg,#17140F,#2A2318);color:#F3ECDC;border-radius:12px;padding:7px 12px;font-size:.84rem;margin:2px 0 6px}"
+                ".gb-pr b{color:#F6D77E}.gb-tr{font-size:.74rem;color:#8b8577;text-align:center}"
+                "div[class*='st-key-gbs_'] [data-testid=stHorizontalBlock]{flex-wrap:nowrap!important;gap:.4rem}"
+                "div[class*='st-key-gbs_'] [data-testid=stColumn]{min-width:0!important;width:auto!important}"
+                "div[class*='st-key-gbs_'] :is([data-testid=stNumberInputStepDown],[data-testid=stNumberInputStepUp]){display:none}"
+                "div[class*='st-key-gbs_'] input{text-align:center;font-weight:700}</style>", unsafe_allow_html=True)
+    if S.get(f"gb_share_{ma}"):                         # v4.7: thẻ khoe buổi tập (Story)
+        sh = S.pop(f"gb_share_{ma}")
+        with st.container(border=True):
+            st.markdown("### 📸 Thẻ khoe buổi tập hôm nay")
+            a_, b_ = st.columns([1, 1.3], vertical_alignment="center")
+            a_.image(sh["png"], use_container_width=True)
+            b_.markdown(sh["mo_ta"])
+            b_.download_button("⬇️ Lưu ảnh để đăng Story", sh["png"], f"buoi_tap_{sh['ngay']}.png", "image/png", type="primary",
+                               use_container_width=True, key=f"gb_dlsh_{ma}_{vai}")
+            b_.caption("Lưu ảnh rồi đăng Story Facebook / Zalo / Instagram — gắn thẻ HLV Hoàng Anh nhé 💪" if vai != "hlv"
+                       else "Gửi ảnh cho khách qua Zalo — khách thích khoe buổi tập và kỷ lục.")
+    goi_y_ = []
+    for j, x in enumerate(bai_ga):                      # v4.7: 1 chạm điền sẵn kg × lần cả buổi theo mục tiêu
+        tr = ga.lan_truoc(ma, x["bai"], L)
+        kg_g, _ = ga.goi_y(x, tr)
+        kl = ga.khoang_lan(x.get("lan"))
+        ln_g = kl[0] if kl else None
+        if tr and not kl:
+            ln_g = ga._i(tr["sets"][0].get("lan"))
+        goi_y_.append((kg_g, ln_g, int(x.get("hiep") or 3)))
+
+    def _dien():
+        for j_, (kg_, ln_, n_) in enumerate(goi_y_):
+            for si_ in range(n_):
+                if kg_ is not None:
+                    S[f"gb_kg_{ma}_{vai}_{chon}_{j_}_{si_}"] = float(kg_)
+                if ln_:
+                    S[f"gb_ln_{ma}_{vai}_{chon}_{j_}_{si_}"] = int(ln_)
+    st.button("⚡ Điền sẵn cả buổi theo mục tiêu", on_click=_dien, key=f"gb_dien_{ma}_{vai}_{chon}",
+              help="1 chạm điền kg × lần cho mọi hiệp — tập xong hiệp nào chỉ cần sửa nếu khác. Bấm ô ⏱ nghỉ để đếm giờ nghỉ.")
     with st.form(f"gb_f_{ma}_{vai}_{chon}"):
         ket = []
         for j, x in enumerate(bai_ga):
@@ -723,16 +765,31 @@ def ghi_buoi(k: dict, vai: str, nguoi: str, G: list[dict], L: list[dict]):
                 st.caption(f"💡 {loi}")
             n = int(x.get("hiep") or 3)
             kl = ga.khoang_lan(x.get("lan"))
-            h1, h2, h3 = st.columns([0.5, 1, 1])
+            ts_ = [s_ for s_ in (tr or {}).get("sets", []) if ga._i(s_.get("lan"))]
+            if ts_:                                     # v4.7: mục tiêu phá kỷ lục từ hiệp tốt nhất lần trước
+                tot_ = max(ts_, key=lambda s_: (ga._f(s_.get("kg")) or 0, ga._i(s_.get("lan")) or 0))
+                k0, l0 = ga._f(tot_.get("kg")) or 0, ga._i(tot_.get("lan")) or 0
+                if k0 > 0:
+                    bu_ = _bt._step({"ten": x["bai"]})
+                    st.markdown(f'<div class="gb-pr">🎯 Phá kỷ lục hôm nay: <b>{k0 + bu_:g} kg × {l0}</b> hoặc <b>{k0:g} kg × {l0 + 1}</b></div>'
+                                .replace(".", ","), unsafe_allow_html=True)
+            box_ = st.container(key=f"gbs_{ma}_{vai}_{j}")
+            h1, h2, h3, h4 = box_.columns([0.5, 1, 1, 0.8])
             h1.caption("Hiệp")
             h2.caption("Kg")
-            h3.caption("Lần" + (f" (mục tiêu {kl[0]}–{kl[1]})" if kl else ""))
+            h3.caption("Lần" + (f" ({kl[0]}–{kl[1]})" if kl else ""))
+            h4.caption("Lần trước")
             sets = []
             for si in range(n):
-                c1, c2, c3 = st.columns([0.5, 1, 1], vertical_alignment="center")
+                c1, c2, c3, c4 = box_.columns([0.5, 1, 1, 0.8], vertical_alignment="center")
                 c1.markdown(f"<div style='text-align:center;font-weight:700;color:#8b8577'>{si + 1}</div>", unsafe_allow_html=True)
-                kg_ = c2.number_input("kg", 0.0, 400.0, value=None if kg_g is None else float(kg_g), step=0.5, format="%.1f", placeholder="kg",
-                                      key=f"gb_kg_{ma}_{vai}_{chon}_{j}_{si}", label_visibility="collapsed")
+                cu_ = (tr or {}).get("sets", [])
+                cu_ = cu_[si] if si < len(cu_) else None
+                c4.markdown('<div class="gb-tr">' + (f"{ga._f(cu_.get('kg')) or 0:g}×{ga._i(cu_.get('lan')) or 0}" if cu_ and ga._i(cu_.get("lan"))
+                                                     else "—") + "</div>", unsafe_allow_html=True)
+                k_kg_ = f"gb_kg_{ma}_{vai}_{chon}_{j}_{si}"
+                kg_ = c2.number_input("kg", 0.0, 400.0, value=None if (kg_g is None or k_kg_ in S) else float(kg_g), step=0.5, format="%.1f", placeholder="kg",
+                                      key=k_kg_, label_visibility="collapsed")
                 ln_ = c3.number_input("lần", 0, 600, value=None, step=1, placeholder="lần",
                                       key=f"gb_ln_{ma}_{vai}_{chon}_{j}_{si}", label_visibility="collapsed")
                 if ln_:
@@ -760,6 +817,20 @@ def ghi_buoi(k: dict, vai: str, nguoi: str, G: list[dict], L: list[dict]):
                     if best and (old.empty or best > float(old.iloc[0])):
                         moi_pr.append(x["bai"])
                 S[f"gb_pr_{ma}"] = moi_pr
+                try:                                    # v4.7: thẻ khoe buổi tập
+                    from core import wow as _wow, dong_luc as _dl
+                    bai_ = [{"ten": x["bai"], "hiep": x["sets"]} for x in ket]
+                    prs_ = [{"bai": x["bai"], **max(({"kg": ga._f(s_["kg"]) or 0, "lan": ga._i(s_["lan"]) or 0} for s_ in x["sets"]),
+                                                   key=lambda v: (v["kg"], v["lan"]))} for x in ket if x["bai"] in moi_pr and cu[cu["bai"] == x["bai"]].shape[0]]
+                    chuoi_ = _dl.tong_hop(k, ngay, store.quyen(k))["chuoi"] if vai != "hlv" else 0
+                    tan_ = _bt.tonnage(bai_)
+                    S[f"gb_share_{ma}"] = {"png": _wow.the_buoi_png(k.get("ho_ten", ""), ten_buoi or "Buổi tập", ngay, bai_, prs_, chuoi_, len(L) + 1),
+                                           "ngay": ngay.isoformat(),
+                                           "mo_ta": (f"**{tan_ / 1000:.1f} tấn**" if tan_ >= 1000 else f"**{tan_:,.0f} kg**").replace(",", "X").replace(".", ",").replace("X", ".")
+                                           + f" tạ · {sum(len(x['sets']) for x in ket)} hiệp" + (f" · 🏆 {len(prs_)} kỷ lục mới" if prs_ else "")
+                                           + (f" · 🔥 {chuoi_} ngày giữ lửa" if chuoi_ else "")}
+                except Exception:  # noqa: BLE001
+                    pass
                 st.toast("Đã lưu buổi tập 💪")
                 st.rerun()
     if S.get(f"gb_pr_{ma}"):

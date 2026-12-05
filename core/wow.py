@@ -305,3 +305,75 @@ def pdf_tong_ket(k: dict, loi_hlv: str = "") -> bytes:
     c.save()
     _ = RED
     return buf.getvalue()
+
+
+# ------------------------------------------------------------------ v4.7: thẻ khoe cả buổi tập (Story 1080 × 1920)
+def the_buoi_png(ten_khach: str, buoi: str, ngay: date, bai: list[dict], prs: list[dict], chuoi: int = 0, n_buoi: int = 0) -> bytes:
+    """Ảnh dọc đen–vàng để đăng Story Facebook / Zalo / Instagram: tổng tạ, số hiệp, kỷ lục mới, chuỗi giữ lửa."""
+    from PIL import Image, ImageDraw, ImageFont
+
+    from core import config
+    W, H = 1080, 1920
+    im = Image.new("RGB", (W, H), "#100E0B")
+    d = ImageDraw.Draw(im)
+    for r in range(1300, 0, -8):
+        a = int(46 * (1 - r / 1300))
+        d.ellipse((W / 2 - r, -r * 0.55, W / 2 + r, r * 0.8), fill=(16 + a, 14 + a, 11 + int(a * .55)))
+
+    def f(w, s):
+        return ImageFont.truetype(str(config.FONTS / f"BeVietnamPro-{w}.ttf"), s)
+
+    def giua(y, s, font, col):
+        w = d.textlength(s, font=font)
+        d.text(((W - w) / 2, y), s, font=font, fill=col)
+    try:
+        logo = Image.open(config.ROOT / "assets" / "app" / "icon-512.png").convert("RGBA").resize((150, 150))
+        im.paste(logo, ((W - 150) // 2, 110), logo)
+    except Exception:  # noqa: BLE001
+        pass
+    giua(285, "HOÀNG ANH COACHING", f("Bold", 34), "#C8A24A")
+    giua(370, "BUỔI TẬP HOÀN THÀNH", f("Bold", 70), "#F6D77E")
+    giua(470, buoi[:40], f("SemiBold", 42), "#F3ECDC")
+    giua(530, f"{ngay:%d/%m/%Y}", f("Regular", 34), "#A8A091")
+    tan = bt.tonnage(bai)
+    hiep = sum(len([h for h in b.get("hiep", []) if h.get("lan")]) for b in bai)
+    so = f"{tan / 1000:.1f}".replace(".", ",") if tan >= 1000 else f"{tan:,.0f}".replace(",", ".")
+    giua(640, so, f("Bold", 210), "#FFFFFF")
+    giua(880, "TẤN TẠ ĐÃ NÂNG" if tan >= 1000 else "KG TẠ ĐÃ NÂNG", f("SemiBold", 40), "#E6D3A1")
+    # 3 ô số
+    o = [(str(len([b for b in bai if b.get("hiep")])), "bài"), (str(hiep), "hiệp"), (f"{chuoi}" if chuoi else str(n_buoi or "—"), "ngày giữ lửa" if chuoi else "buổi đã tập")]
+    bw, gap, y0 = 290, 30, 990
+    x0 = (W - 3 * bw - 2 * gap) // 2
+    for i, (v, nh) in enumerate(o):
+        x = x0 + i * (bw + gap)
+        d.rounded_rectangle((x, y0, x + bw, y0 + 190), 28, fill="#1E1B16", outline="#3A3429", width=2)
+        w = d.textlength(v, font=f("Bold", 86))
+        d.text((x + (bw - w) / 2, y0 + 22), v, font=f("Bold", 86), fill="#F6D77E" if i == 2 and chuoi else "#FFFFFF")
+        w = d.textlength(nh, font=f("Regular", 32))
+        d.text((x + (bw - w) / 2, y0 + 128), nh, font=f("Regular", 32), fill="#A8A091")
+    y = 1240
+    if prs:
+        giua(y, f"{len(prs)} KỶ LỤC MỚI" if len(prs) > 1 else "KỶ LỤC MỚI", f("Bold", 46), "#7BD3A0")
+        y += 80
+        for p in prs[:3]:
+            giua(y, f"{p['bai'][:28]}  ·  {p['kg']:g} kg × {p['lan']}".replace(".", ","), f("SemiBold", 38), "#F3ECDC")
+            y += 64
+    else:
+        top = sorted([b for b in bai if b.get("hiep")], key=lambda b: -(best_kg(b) or 0))[:3]
+        for b in top:
+            kg = best_kg(b)
+            if kg:
+                giua(y, f"{(b.get('ten') or '')[:28]}  ·  {kg:g} kg".replace(".", ","), f("SemiBold", 38), "#F3ECDC")
+                y += 64
+    d.line((300, 1600, 780, 1600), fill="#C8A24A", width=3)
+    giua(1640, ten_khach, f("Bold", 58), "#F3ECDC")
+    giua(1730, "Kỷ luật hôm nay — thân hình ngày mai.", f("Regular", 34), "#A8A091")
+    giua(1790, "Tập cùng HLV Hoàng Anh", f("SemiBold", 34), "#C8A24A")
+    buf = io.BytesIO()
+    im.save(buf, "PNG", optimize=True)
+    return buf.getvalue()
+
+
+def best_kg(b: dict) -> float | None:
+    v = [tv.num(h.get("kg"), 0) or 0 for h in b.get("hiep", []) if h.get("lan")]
+    return max(v) if v and max(v) > 0 else None

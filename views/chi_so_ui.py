@@ -90,6 +90,15 @@ def _cac_lan(k: dict) -> list[dict]:
     return out
 
 
+def mo_tab(chu: str) -> None:
+    """Bấm hộ tab có chữ `chu` trên trang (Streamlit không có lệnh chuyển tab)."""
+    import json as _json
+    import streamlit.components.v1 as components
+    components.html("<script>setTimeout(function(){try{var t=[].slice.call(window.parent.document.querySelectorAll('[data-testid=stTab]'))"
+                    f".find(function(x){{return (x.innerText||'').indexOf({_json.dumps(chu)})>=0;}});if(t)t.click();}}catch(e){{}}}},150);</script>",
+                    height=0)
+
+
 def hien(k: dict, vai: str = "hlv"):
     """Bảng chỉ số cơ thể + tuổi cơ thể (lần InBody gần nhất), so với lần đầu."""
     st.markdown(CSS, unsafe_allow_html=True)
@@ -99,6 +108,8 @@ def hien(k: dict, vai: str = "hlv"):
     L = _cac_lan(k)
     if not L:
         st.info("Chưa có lần đo InBody nào (% mỡ, cơ, mỡ nội tạng). Quét phiếu InBody hoặc nhập số đo để xem chỉ số và tuổi cơ thể.")
+        if vai == "khach" and st.button("📏 Nhập số đo / InBody ngay", type="primary", key=f"cs_di_nhap_{k['ma']}"):
+            mo_tab("Số đo hằng tuần")                          # v4.6: đi thẳng tới chỗ nhập (trước phải tự mò sang tab 3)
         return
     dau, moi = L[0], L[-1]
     h, h0 = ho_so_do(k, moi), ho_so_do(k, dau)

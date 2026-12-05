@@ -57,11 +57,26 @@ def gallery(ds: list[dict]):
     if not ds:
         st.caption("Chưa có thành quả nào được đăng.")
         return
+    import json as _json
+    khoa = _json.dumps([{k: v for k, v in t.items() if not str(k).startswith("_")} for t in ds], ensure_ascii=False, sort_keys=True, default=str)
+    with st.spinner("Đang tải ảnh thành quả…"):
+        html = _gallery_html(khoa)
+    st.markdown(html, unsafe_allow_html=True)
+
+
+@st.cache_data(ttl=6 * 3600, max_entries=8, show_spinner=False)
+def _gallery_html(khoa: str) -> str:
+    """v4.6: dựng 1 lần, dùng chung cho mọi khách (trước đây mỗi lần mở trang tải lại từng ảnh → treo > 30 giây).
+    Tải tất cả ảnh trong 1 lượt, nén nhỏ; HLV sửa thành quả → nội dung đổi → tự dựng lại."""
+    import json as _json
+    ds = _json.loads(khoa)
+    ids = [i for t in ds for i in (t.get("anh_ds") or []) + [t.get("anh_truoc", ""), t.get("anh_sau", "")] if i]
+    db.get_images(ids)                                    # tải trước cả lô (20 ảnh / lần gọi) → anh_full lấy từ bộ nhớ
     o = ""
     for t in ds:
         if t.get("anh_ds"):                                   # ảnh ghép sẵn trước / sau (1080×1350) — vuốt xem từng góc
             imgs = [hinh.anh_full(i) for i in t["anh_ds"]]
-            slide = "".join(f'<img src="{u}" alt="">' for u in imgs if u)
+            slide = "".join(f'<img src="{u}" alt="" loading="lazy">' for u in imgs if u)
             kq = "".join(f"<b>{E(x.strip())}</b>" for x in re.split(r"[;\n|]|,\s+", str(t.get("ket_qua") or "")) if x.strip())
             o += (f'<div class="tq-c"><div class="tq-sw">{slide}</div>'
                   + (f'<div class="tq-dots">⇠ vuốt xem {len(imgs)} góc ⇢</div>' if len(imgs) > 1 else "")
@@ -77,7 +92,7 @@ def gallery(ds: list[dict]):
               f'<div class="m">{E(" · ".join(x for x in (t.get("mo_ta"), t.get("thoi_gian")) if x))}</div>'
               + (f'<div class="tq-kq">{kq}</div>' if kq else "")
               + (f'<q>{E(t["loi"])}</q>' if t.get("loi") else "") + "</div></div>")
-    st.markdown(f'<div class="tq-grid">{o}</div>', unsafe_allow_html=True)
+    return f'<div class="tq-grid">{o}</div>'
 
 
 def trang_khach():

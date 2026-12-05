@@ -38,13 +38,13 @@ def data_uri(b: bytes | None) -> str:
 _CACHE: dict[tuple, str] = {}
 
 
-def thu_nho(data: bytes, rong: int = 640) -> bytes:
+def thu_nho(data: bytes, rong: int = 600) -> bytes:
     try:
         from PIL import Image, ImageOps
         im = ImageOps.exif_transpose(Image.open(io.BytesIO(data))).convert("RGB")
         im.thumbnail((rong, rong * 2))
         buf = io.BytesIO()
-        im.save(buf, "JPEG", quality=80, optimize=True)
+        im.save(buf, "JPEG", quality=76, optimize=True, progressive=True)
         return buf.getvalue()
     except Exception:  # noqa: BLE001
         return data

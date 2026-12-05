@@ -15,7 +15,7 @@ S = st.session_state
 LOAI = {"tap": ("Ngày tập tạ", "🏋️", "#C8A24A"), "nghi": ("Ngày nghỉ", "🚶", "#2E7D4F"), "off": ("Nghỉ hẳn", "😴", "#9c958a")}
 CSS = """<style>
 .cd-wk{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:8px 0 14px}
-@media(max-width:760px){.cd-wk{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.cd-wk{grid-template-columns:repeat(2,1fr)}.cd-wk>:last-child:nth-child(odd){grid-column:1/-1}}
 .cd-d{background:#fff;border:1px solid #E6DCC6;border-radius:16px;padding:10px 11px;position:relative}
 .cd-d.h{border:2px solid #C8A24A;box-shadow:0 6px 18px rgba(200,162,74,.18)}
 .cd-d.x{background:#F2FAF4;border-color:#9FD0AE}.cd-d.m{background:#FDF3F1;border-color:#E9B8AE}
@@ -121,7 +121,11 @@ def _bieu_do(w: dict):
         lam.append(b)
     fig.add_scatter(x=x, y=goc, name="Cộng dồn target", yaxis="y2", line=dict(color="#8b8577", dash="dot", width=2), mode="lines+markers")
     fig.add_scatter(x=x, y=lam, name="Cộng dồn đã làm", yaxis="y2", line=dict(color="#B4442F", width=3), mode="lines+markers")
-    fig.update_layout(barmode="overlay", yaxis2=dict(overlaying="y", side="right", showgrid=False, title="phút cộng dồn"),
+    # v4.6: 2 trục bắt đầu từ 0 (trục phải từng chạy xuống số âm) + trục trái cao hơn cột 25 % để số trên cột không đụng đường cộng dồn
+    t1 = max([d["target"] or 0 for d in w["ngay"]] + [d["lam"] or 0 for d in w["ngay"]] + [10])
+    t2 = max(goc + lam + [10])
+    fig.update_layout(barmode="overlay", yaxis=dict(range=[0, t1 * 1.6], rangemode="tozero"),
+                      yaxis2=dict(overlaying="y", side="right", showgrid=False, title="phút cộng dồn", range=[0, t2 * 1.08], rangemode="tozero"),
                       legend=dict(orientation="h", y=-0.2))
     st.plotly_chart(ui.layout(fig, 340, "phút / ngày"), use_container_width=True, config={"displayModeBar": False})
 

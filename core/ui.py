@@ -16,7 +16,7 @@ CSS = """
 <style>
 html,body,.stMarkdown,.stButton button,input,textarea,select{font-family:'BeVietnamPro',system-ui,sans-serif}
 h1,h2,h3,h4{letter-spacing:-.01em}
-.block-container{padding-top:1.4rem;max-width:1100px}
+.block-container{padding-top:1.4rem;max-width:1100px;padding-bottom:6.5rem!important} /* v4.6: chừa chỗ badge Streamlit Cloud góc dưới */
 [data-testid="stSidebar"]{background:#14120F}
 [data-testid="stSidebar"] *{color:#E9E2D0}
 [data-testid="stSidebar"] button{background:#2a261f!important;border:1px solid rgba(200,162,74,.35)!important}
@@ -128,6 +128,12 @@ html[data-hac-theme=dark] :is(.hac-tile small,.hac-ex .m,.dd-it .n small,.cd-d s
   .hac-meal td.u,.hac-b .m,.dd-bsc .e,.dd-wd i,.dd-wd small,.dd-bsc p){color:#A8A091!important}
 html[data-hac-theme=dark] :is(.hac-sec,.hac-d,.dd-bsc .l,.dd-it .g small){color:#E2BE62!important}
 html[data-hac-theme=dark] .hac-note{background:#1D1A15!important;border-color:#3A3429!important;color:#CFC6B4!important}
+html[data-hac-theme=dark] :is(.dd-qd,.dd-bsl>div){background:#1A1814!important;border-color:#332E25!important}
+html[data-hac-theme=dark] .dd-qd .h{background:#221E18!important;color:#E2BE62!important}html[data-hac-theme=dark] .dd-qd .r{border-color:#2A251D!important}
+html[data-hac-theme=dark] :is(.dd-qd .r b,.dd-bsl span){color:#F3ECDC!important}html[data-hac-theme=dark] .dd-qd .r small{color:#A8A091!important}
+html[data-hac-theme=dark] :is(.dd-qd .r .g,.dd-bsl b,.dd-bsc .v){color:#E2BE62!important}
+html[data-hac-theme=dark] .dd-bsc .t{background:#22301F!important;color:#9FD3A6!important}html[data-hac-theme=dark] .dd-bsc .t.chua_can{background:#2A261F!important;color:#A8A091!important}
+html[data-hac-theme=dark] .dd-bsc .t.han_che{background:#3A1F1A!important;color:#F0A08F!important}
 html[data-hac-theme=dark] .dd-bf{background:#15130F!important;border-color:#2A251D!important;color:#A8A091}
 html[data-hac-theme=dark] .dd-bf b{color:#F3ECDC}
 html[data-hac-theme=dark] :is(.dd-ic,.cd-d .bar,.hac-bar,.dl-14 div[style*="EEE8DA"]){background:#2A251D!important}

@@ -49,7 +49,8 @@ def trang_chu():
             + (f" · buổi tới: <b>{store.THU[sap[0]['ngay'].weekday()]} {sap[0]['ngay']:%d/%m} lúc {store.gio_s(sap[0]['gio'])}</b>"
                if sap and q["lich"] else ""))
     from views import wow_ui
-    wow_ui.di_nhanh()
+    if store.co_ban(k):                                 # v4.6: nút to chỉ cho giao diện cơ bản; chi tiết → khỏi trùng menu trái
+        wow_ui.di_nhanh()
     wow_ui.sinh_nhat(k, _ten(k))
     wow_ui.chu_ky(k)
     wow_ui.moc_moi(k)

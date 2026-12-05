@@ -199,12 +199,20 @@ def read_browser() -> None:
         got = comp(key="_hac_dn_reader", default=None)
     except Exception:  # noqa: BLE001
         return
+    if isinstance(got, dict):
+        st.session_state["_dn_da_doc"] = True            # v4.6: trình duyệt đã trả lời (có / không có vé)
     if isinstance(got, dict) and got.get("dn"):
         u = read_token(got["dn"])
         if u:
             st.session_state.user = u
             st.session_state["_cookie_set"] = make_token(u)
             st.rerun()
+
+
+def dang_doc_ve() -> bool:
+    """v4.6: True khi chưa biết trình duyệt có vé ghi nhớ hay không → hiện màn chờ thay vì ô đăng nhập."""
+    import streamlit as st
+    return not st.session_state.get("_dn_da_doc") and not st.session_state.get("_da_dang_xuat")
 
 
 def sync_cookie() -> None:

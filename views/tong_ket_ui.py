@@ -74,6 +74,7 @@ def _o(icon: str, ten: str, gia_tri: str, phu: str = "", ok: bool | None = None)
 
 CSS = """<style>
 .tk-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:8px 0 14px}
+@media(max-width:760px){.tk-g{grid-template-columns:repeat(2,1fr)}.tk-g>:last-child:nth-child(odd){grid-column:1/-1}}
 .tk-o{display:flex;gap:10px;border:1.5px solid #E7DFCF;border-radius:14px;padding:10px 12px;background:#FFFDF8}
 html[data-hac-theme=dark] .tk-o{background:#1A1814;border-color:#3A342A}
 .tk-i{font-size:1.5rem}.tk-t{font-size:.7rem;letter-spacing:.08em;font-weight:800;color:#8b8577;text-transform:uppercase}

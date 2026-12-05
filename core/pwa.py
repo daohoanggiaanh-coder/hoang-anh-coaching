@@ -46,6 +46,14 @@ _JS = """<script>
  try{ var P2=window.parent.document; if(!P2.getElementById('hac-nen-js')){ var s2=P2.createElement('script'); s2.id='hac-nen-js';
    s2.textContent=%s;
    P2.head.appendChild(s2);} }catch(e){}
+ // v4.6: điện thoại / màn hẹp — bấm chọn mục ở menu trái xong thì menu tự thu lại (khỏi đè nội dung)
+ try{ var P3=window.parent.document; if(!P3.getElementById('hac-sb-js')){ var s3=P3.createElement('script'); s3.id='hac-sb-js';
+   s3.textContent="(function(){function dong(){try{if(window.innerWidth>=900)return;var sb=document.querySelector('[data-testid=stSidebar]');"+
+   "if(!sb||sb.getAttribute('aria-expanded')==='false')return;var b=document.querySelector('[data-testid=stSidebarCollapseButton] button')||"+
+   "sb.querySelector('[data-testid=stSidebarHeader] button');if(b)b.click();}catch(e){}}"+
+   "document.addEventListener('click',function(ev){var a=ev.target&&ev.target.closest&&ev.target.closest('[data-testid=stSidebarNavLink],[data-testid=stSidebar] [data-testid=stPageLink] a');"+
+   "if(a)setTimeout(dong,180);},true);})();";
+   P3.head.appendChild(s3);} }catch(e){}
  try{chen(window.top.document);}catch(e){}
 })();
 </script>"""

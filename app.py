@@ -53,8 +53,19 @@ def man_dang_nhap():
     auth.read_browser()
     st.markdown("<style>[data-testid='stSidebar'],[data-testid='stSidebarCollapsedControl']{display:none!important}</style>",
                 unsafe_allow_html=True)
+    if auth.dang_doc_ve():
+        # v4.6: đang đọc vé "ghi nhớ đăng nhập" (2–5 giây) → màn chờ; ô đăng nhập chỉ hiện nếu máy không có vé
+        # (CSS tự hiện ô đăng nhập sau 6 giây phòng khi trình duyệt chặn thành phần đọc vé)
+        st.markdown("<style>@keyframes hacHien{to{visibility:visible;opacity:1}}@keyframes hacAn{to{visibility:hidden;opacity:0;height:0}}"
+                    ".st-key-hop_dn{visibility:hidden;opacity:0;animation:hacHien .3s 6s forwards}"
+                    ".hac-cho{animation:hacAn .2s 6s forwards;text-align:center;padding:16vh 0 0}"
+                    ".hac-cho .v{width:34px;height:34px;border:3px solid #D9B65C40;border-top-color:#D9B65C;border-radius:50%;"
+                    "margin:18px auto;animation:hacQuay .8s linear infinite}@keyframes hacQuay{to{transform:rotate(360deg)}}</style>"
+                    f"<div class='hac-cho'><img src='data:image/png;base64,{pwa.logo_b64()}' style='width:84px;height:84px;"
+                    "border-radius:20px'><div class='v'></div><div style='font-weight:700;opacity:.75'>Đang mở…</div></div>",
+                    unsafe_allow_html=True)
     _, giua, _ = st.columns([1, 1.3, 1])
-    with giua:
+    with giua, st.container(key="hop_dn"):
         st.markdown("<div style='height:4vh'></div>"
                     f"<div style='text-align:center;margin-bottom:10px'><img src='data:image/png;base64,{pwa.logo_b64()}' "
                     "style='width:92px;height:92px;border-radius:22px;box-shadow:0 10px 30px rgba(0,0,0,.25)'></div>",

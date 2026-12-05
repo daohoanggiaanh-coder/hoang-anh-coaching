@@ -143,7 +143,7 @@ def form_dd(k: dict, hs: dict, vai: str, nguoi: str):
         ui.sec("Thói quen ăn")
         kt = st.radio("Kiểu thực đơn", ["viet", "tach"], index=0 if hs.get("kieu_td", "viet") != "tach" else 1, horizontal=True,
                       format_func={"viet": "🇻🇳 Món Việt (phở, bún, cơm phần…)", "tach": "🥡 Món tách (meal-prep: đạm · tinh bột · rau)"}.get)
-        a, b, c = st.columns([1, 1, 2])
+        a, b, c = st.columns([1, 1.45, 1.75])                 # v4.6: ô Giờ tập rộng hơn (khỏi cắt "Tối (sau 18h)")
         sb = a.selectbox("Số bữa / ngày", [3, 4, 5, 6], index=[3, 4, 5, 6].index(int(hs.get("so_bua") or 4)))
         gt_ = b.selectbox("Giờ tập", list(dd.GIO_TAP), format_func=dd.GIO_TAP.get,
                           index=list(dd.GIO_TAP).index(hs.get("gio_tap", "chieu")) if hs.get("gio_tap") in dd.GIO_TAP else 2)
@@ -208,6 +208,10 @@ DD_CSS = """<style>
 .dd-bsc .t.chua_can{background:#F2EEE4;color:#7a7364}.dd-bsc .t.han_che{background:#FBE9E5;color:#B4442F}
 .dd-bsl{display:grid;gap:8px;margin:4px 0 12px}.dd-bsl>div{background:#fff;border:1px solid #E6DCC6;border-radius:12px;padding:10px 14px;display:flex;gap:14px;flex-wrap:wrap;font-size:.85rem}
 .dd-bsl b{min-width:190px;color:#7A5B14}
+.dd-qd{background:#fff;border:1px solid #E6DCC6;border-radius:16px;overflow:hidden}.dd-qd .h{font-weight:800;padding:12px 16px;background:#FBF7EE;color:#7A5B14}
+.dd-qd .r{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:10px 16px;border-top:1px solid #F0E9DA;align-items:center}
+.dd-qd .r b{font-size:.92rem;color:#1B1B1B}.dd-qd .r .g{font-weight:800;color:#7A5B14;font-size:1rem;text-align:right}
+.dd-qd .r small{grid-column:1/-1;color:#6f6a60;font-size:.78rem}
 .dd-week{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:6px 0 12px}
 @media(max-width:760px){.dd-week{grid-template-columns:repeat(4,1fr)}}
 .dd-wd{background:#fff;border:1px solid #E6DCC6;border-radius:14px;padding:10px;text-align:center}
@@ -322,7 +326,7 @@ def dinh_duong(k: dict, vai: str, nguoi: str, q: dict | None = None):
     if so:
         ui.tiles([(f"{kq['tap']['kcal']:,}".replace(",", "."), "kcal ngày tập", f"Đ {kq['tap']['p']} · TB {kq['tap']['c']} · B {kq['tap']['f']} g"),
                   (f"{kq['nghi']['kcal']:,}".replace(",", "."), "kcal ngày nghỉ", f"Đ {kq['nghi']['p']} · TB {kq['nghi']['c']} · B {kq['nghi']['f']} g"),
-                  (f"{kq['dam']} g", "đạm mỗi ngày", f"{kq['dam_g_kg']:g} g / kg cân · mức {dd.MUC_DAM.get(h.muc_dam, dd.MUC_DAM['cao'])['ten'].lower()}"),
+                  (f"{kq['dam']} g", "đạm mỗi ngày", f"{kq['dam_g_kg']:g} g / kg cân · {dd.MUC_DAM.get(h.muc_dam, dd.MUC_DAM['cao'])['ten'].split(' · ')[0].lower()}".replace(".", ",")),
                   (f"{kq['nuoc_nghi']:g}–{kq['nuoc_tap']:g} L", "nước / ngày", "ngày nghỉ – ngày tập")])
         if kq["kg_tuan"]:
             dich = k.get("can_muc_tieu")
@@ -349,7 +353,24 @@ def dinh_duong(k: dict, vai: str, nguoi: str, q: dict | None = None):
         tabs.append(("cho", "🛒 Đi chợ"))
     if so:
         tabs.append(("ct", "🧮 Cách tính"))
-    T = dict(zip([x for x, _ in tabs], st.tabs([y for _, y in tabs])))
+    # v4.6: gom 10 tab → tối đa 5 nhóm (1 hàng); nhóm có nhiều mục → chọn mục con bằng nút ngay trong nhóm
+    ten_tab = dict(tabs)
+    nhom = [("hom", "🍽 Hôm nay", ["hom"]), ("ghi", "📝 Ghi ăn", ["an", "tl", "bc"]),
+            ("ngoai", "🍜 Ăn ngoài", ["ngoai", "qd"]), ("tuan", "📅 Tuần", ["tuan", "cho"]),
+            ("them", "💊 Bổ sung", ["bs", "ct"])]
+    nhom = [(g, l, [x for x in ds if x in ten_tab]) for g, l, ds in nhom]
+    nhom = [(g, l, ds) for g, l, ds in nhom if ds]
+    st.markdown("<style>[class*='st-key-dd_an_']{display:none!important}</style>", unsafe_allow_html=True)
+    T = {}
+    for (g, _, ds), tab in zip(nhom, st.tabs([l for _, l, _ in nhom])):
+        with tab:
+            if len(ds) == 1:
+                T[ds[0]] = tab
+                continue
+            chon = st.segmented_control("Mục", ds, default=ds[0], format_func=lambda x: ten_tab[x], label_visibility="collapsed",
+                                        key=f"dd_sub_{g}_{k['ma']}_{vai}") or ds[0]
+            for x in ds:
+                T[x] = st.container() if x == chon else st.container(key=f"dd_an_{x}_{k['ma']}_{vai}")
     with T["hom"]:
         a, b = st.columns([2, 1])
         thu = a.segmented_control("Ngày", list(range(7)), default=hom.weekday(), format_func=lambda i: store.THU[i].replace("Thứ ", "T"),
@@ -472,18 +493,16 @@ def dinh_duong(k: dict, vai: str, nguoi: str, q: dict | None = None):
     if "qd" in T:
         with T["qd"]:
             st.caption("Ăn ngoài, hết món? Đổi sang món khác cùng nhóm với lượng tương đương dưới đây.")
-            a, b = st.columns(2)
-            with a:
-                st.markdown("**25 g đạm tương đương**")
-                st.dataframe(pd.DataFrame(dd.quy_doi({"dam"}, 25, "p", h.che_do), columns=["Món", "Gram", "Ước lượng"]),
-                             hide_index=True, use_container_width=True)
-            with b:
-                st.markdown("**40 g tinh bột tương đương**")
-                st.dataframe(pd.DataFrame(dd.quy_doi({"tinh_bot", "trai_cay"}, 40, "c", h.che_do), columns=["Món", "Gram", "Ước lượng"]),
-                             hide_index=True, use_container_width=True)
-            st.markdown("**10 g béo tương đương**")
-            st.dataframe(pd.DataFrame(dd.quy_doi({"beo"}, 10, "f", h.che_do), columns=["Món", "Gram", "Ước lượng"]),
-                         hide_index=True, use_container_width=True)
+            # v4.6: thẻ xếp dọc thay bảng 2 cột (bảng bị cắt chữ "Gram", "Ước lượng" trên điện thoại)
+            loai_qd = {"dam": ("🍗 25 g đạm tương đương", {"dam"}, 25, "p"),
+                       "tb": ("🍚 40 g tinh bột tương đương", {"tinh_bot", "trai_cay"}, 40, "c"),
+                       "beo": ("🥑 10 g béo tương đương", {"beo"}, 10, "f")}
+            lq = st.segmented_control("Nhóm", list(loai_qd), default="dam", format_func=lambda x: loai_qd[x][0].split(" tương")[0],
+                                      key=f"dd_qd_{k['ma']}_{vai}", label_visibility="collapsed") or "dam"
+            tq, nh_, gq, mq = loai_qd[lq]
+            st.markdown(f'<div class="dd-qd"><div class="h">{E(tq)}</div>' + "".join(
+                f'<div class="r"><b>{E(ten_)}</b><span class="g">{gr:g} g</span><small>{E(ul)}</small></div>'
+                for ten_, gr, ul in dd.quy_doi(nh_, gq, mq, h.che_do)) + "</div>", unsafe_allow_html=True)
 
     if "cho" in T:
         with T["cho"]:
@@ -822,7 +841,7 @@ def tap_luyen(k: dict, vai: str, nguoi: str, q: dict | None = None):
     if not tab:
         st.info("Mục này HLV chưa mở cho bạn.")
         return
-    ten = {"ga": "📋 Giáo án", "ghi": "✍️ Ghi buổi tập", "vol": "💪 Volume tuần", "ta": "🏋️ Số tạ & kỷ lục", "ls": "🗓 Lịch sử"}
+    ten = {"ga": "📋 Giáo án", "ghi": "✍️ Ghi buổi", "vol": "💪 Volume", "ta": "🏋️ Kỷ lục", "ls": "🗓 Lịch sử"}   # v4.6: ngắn → 1 hàng
     T = dict(zip(tab, st.tabs([ten[x] for x in tab])))
     if "vol" in T:
         with T["vol"]:
@@ -833,7 +852,7 @@ def tap_luyen(k: dict, vai: str, nguoi: str, q: dict | None = None):
         with t1:
             sua = S.get(f"ga_sua_{ma}", False)
             lua = [g["_khoa"] for g in G]
-            a, b, c = st.columns([3, 1, 1], vertical_alignment="bottom")
+            a, b, c = st.columns([2.6, 1, 1.25], vertical_alignment="bottom")
             if G:
                 mac = S.get(f"ga_chon_{ma}") if S.get(f"ga_chon_{ma}") in lua else lua[0]
                 gid = a.selectbox("Giáo án", lua, index=lua.index(mac), key=f"ga_sel_{ma}_{vai}",
@@ -848,7 +867,7 @@ def tap_luyen(k: dict, vai: str, nguoi: str, q: dict | None = None):
             if duoc_sua and b.button("✏️ Sửa" if not sua else "👁 Xem", key=f"ga_bsua_{ma}_{vai}", use_container_width=True):
                 S[f"ga_sua_{ma}"] = not sua
                 st.rerun()
-            if (vai == "hlv" or q["tu_tao_plan"]) and c.button("➕ Tạo mới" if vai == "hlv" else "➕ Tự tạo plan", key=f"ga_moi_{ma}_{vai}",
+            if (vai == "hlv" or q["tu_tao_plan"]) and c.button("➕ Tạo mới" if vai == "hlv" else "➕ Tạo plan", key=f"ga_moi_{ma}_{vai}",
                                                            use_container_width=True):
                 S[f"ga_sua_{ma}"] = "moi"
                 st.rerun()
@@ -888,8 +907,13 @@ def bieu_do_can(k: dict, CAN: pd.DataFrame, h: int = 320):
     buoc = 1 if n <= 16 else max(2, n // 12)               # nhiều điểm → ghi số cách quãng, luôn ghi điểm đầu + cuối
     nhan = [f"{v:g}" if (i % buoc == 0 or i == n - 1) else "" for i, v in enumerate(CAN["kg"].round(1))]
     fig = go.Figure()
+    v_ = list(CAN["kg"])                                    # v4.6: số đặt phía trên đỉnh / dưới đáy → không đè lên đường kẻ
+    vt = []
+    for i, v in enumerate(v_):
+        ke = [v_[j] for j in (i - 1, i + 1) if 0 <= j < n]
+        vt.append("top center" if not ke or v >= sum(ke) / len(ke) else "bottom center")
     fig.add_scatter(x=CAN["ngay"], y=CAN["kg"], mode="lines+markers+text", name="Cân từng ngày", text=nhan,
-                    textposition="bottom center", textfont=dict(size=12, color="#9A9284"),
+                    textposition=vt, textfont=dict(size=12, color="#9A9284"),
                     line=dict(color=ui.XAM, width=1.5), marker=dict(size=7),
                     hovertemplate="%{x|%d/%m}: <b>%{y:.1f} kg</b><extra></extra>")
     fig.add_scatter(x=CAN["ngay"], y=CAN["tb7"], mode="lines+markers+text", name="Trung bình 7 ngày", line=dict(color=ui.VANG, width=3.5),

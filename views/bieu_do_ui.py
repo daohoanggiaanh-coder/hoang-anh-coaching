@@ -20,6 +20,16 @@ def _nhan(vals: list[float], fmt: str, toi_da: int = 14) -> list[str]:
     return [fmt.format(v) if (i % buoc == 0 or i in giu) else "" for i, v in enumerate(vals)]
 
 
+def vi_tri(y) -> list[str]:
+    """v4.6: số trên đỉnh đặt phía trên, dưới đáy đặt phía dưới → không đè lên đường kẻ."""
+    v = [float(a) if a is not None else None for a in list(y)]
+    out = []
+    for i, a in enumerate(v):
+        ke = [v[j] for j in (i - 1, i + 1) if 0 <= j < len(v) and v[j] is not None]
+        out.append("top center" if a is None or not ke or a >= sum(ke) / len(ke) else "bottom center")
+    return out
+
+
 def ve(k: dict, sd=None, cn=None, h: int = 520, key: str = "bd", so_nhan: int = 14):
     D = td.chuoi_tien_do(k, sd, cn)
     can, co, mo, mu = D["can"], D["co"], D["mo"], D["mo_uoc"]
@@ -32,7 +42,7 @@ def ve(k: dict, sd=None, cn=None, h: int = 520, key: str = "bd", so_nhan: int = 
                         subplot_titles=["⚖️ Cân nặng (kg)"] + ([" · ".join(x for x, c in (("💪 Khối cơ (kg)", co), ("🔥 % mỡ", mo or mu)) if c)] if duoi else []))
     if can:
         x, y = [a for a, _ in can], [b for _, b in can]
-        fig.add_scatter(x=x, y=y, mode="lines+markers+text", name="Cân (kg)", text=_nhan(y, "{:.1f}", so_nhan), textposition="top center",
+        fig.add_scatter(x=x, y=y, mode="lines+markers+text", name="Cân (kg)", text=_nhan(y, "{:.1f}", so_nhan), textposition=vi_tri(y),
                         textfont=dict(size=12, color="#B8912F"), line=dict(color=ui.VANG, width=3), marker=dict(size=7, color=ui.VANG),
                         hovertemplate="%{x|%d/%m/%Y}: <b>%{y:.1f} kg</b><extra></extra>", row=1, col=1)
         lo, hi = min(y), max(y)
@@ -52,7 +62,8 @@ def ve(k: dict, sd=None, cn=None, h: int = 520, key: str = "bd", so_nhan: int = 
                             row=2, col=1, secondary_y=False)
             lo, hi = min(y), max(y)
             sp = max(hi - lo, 1.0)                     # cơ nằm nửa TRÊN khung dưới, % mỡ nửa DƯỚI → 2 đường không đè số lên nhau
-            fig.update_yaxes(range=[lo - sp * 1.6, hi + sp * 0.5], row=2, col=1, secondary_y=False, tickformat=".0f")
+            fig.update_yaxes(range=[lo - sp * 1.6, hi + sp * 0.5], row=2, col=1, secondary_y=False,
+                             tickformat=".1f" if hi - lo < 4 else ".0f", nticks=5)    # v4.6: khỏi lặp số trục (22, 22, 21, 21)
         if mo:
             x, y = [a for a, _ in mo], [b for _, b in mo]
             fig.add_scatter(x=x, y=y, mode="lines+markers+text", name="% mỡ (InBody)", text=_nhan(y, "{:.1f}%", so_nhan),

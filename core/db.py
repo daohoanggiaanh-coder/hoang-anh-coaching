@@ -243,6 +243,12 @@ def get_images(ids: list[str]) -> dict[str, bytes]:
         return {}
     url = _url()
     if url:
+        import pathlib
+        dem = pathlib.Path("/tmp/hac_anh")                # v4.6: đệm ảnh trên đĩa máy chủ
+        for i in ids:
+            f = dem / f"{''.join(c for c in i if c.isalnum() or c in '-_')[:80]}.bin"
+            if i not in _IMG and f.exists():
+                _IMG[i] = f.read_bytes()
         need = [i for i in ids if i not in _IMG]
         for j in range(0, len(need), 20):
             try:
@@ -255,6 +261,11 @@ def get_images(ids: list[str]) -> dict[str, bytes]:
                 if len(_IMG) > 300:
                     _IMG.pop(next(iter(_IMG)))
                 _IMG[k] = base64.b64decode(v)
+                try:
+                    dem.mkdir(exist_ok=True)
+                    (dem / f"{''.join(c for c in k if c.isalnum() or c in '-_')[:80]}.bin").write_bytes(_IMG[k])
+                except OSError:
+                    pass
         return {i: _IMG[i] for i in ids if i in _IMG}
     folder = config.LOCAL_DIR / "anh"
     return {i: (folder / f"{i}.jpg").read_bytes() for i in ids if (folder / f"{i}.jpg").exists()}

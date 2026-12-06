@@ -14,8 +14,8 @@ E = html.escape
 S = st.session_state
 LOAI = {"tap": ("Ngày tập tạ", "🏋️", "#C8A24A"), "nghi": ("Ngày nghỉ", "🚶", "#2E7D4F"), "off": ("Nghỉ hẳn", "😴", "#9c958a")}
 CSS = """<style>
-.cd-wk{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:8px 0 14px}
-@media(max-width:760px){.cd-wk{grid-template-columns:repeat(2,1fr)}.cd-wk>:last-child:nth-child(odd){grid-column:1/-1}}
+.cd-wk{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}.cd-wk>.cd-d{flex:1 1 150px;min-width:0}
+@media(max-width:760px){.cd-wk>.cd-d{flex:1 1 calc(50% - 4px)}}
 .cd-d{background:#fff;border:1px solid #E6DCC6;border-radius:16px;padding:10px 11px;position:relative}
 .cd-d.h{border:2px solid #C8A24A;box-shadow:0 6px 18px rgba(200,162,74,.18)}
 .cd-d.x{background:#F2FAF4;border-color:#9FD0AE}.cd-d.m{background:#FDF3F1;border-color:#E9B8AE}

@@ -254,8 +254,8 @@ def _bang_bua(b: dict, F: dict) -> str:
         dong += (f'<div class="dd-it"><div class="dd-ic">{ICON_NHOM.get(f["nhom"], "🍽")}</div>'
                  f'<div class="n">{E(f["ten"])}<small>{TEN_NHOM.get(f["nhom"], "")} · {f["p"] * g / 100:.0f} g đạm</small></div>'
                  f'<div class="g">{g:g} g' + (f"<small>{E(uoc)}</small>" if uoc else "") + "</div></div>")
-    ten_mon = f'<span style="display:block;font-size:.78rem;color:#E8C76A;font-weight:700;margin-top:2px">🍲 {E(b["mon_viet"])}</span>' \
-        if b.get("mon_viet") else ""
+    tm_ = dd.ten_mon_bua(b, F)
+    ten_mon = f'<span style="display:block;font-size:.78rem;color:#E8C76A;font-weight:700;margin-top:2px">🍲 {E(tm_)}</span>' if tm_ else ""
     return (f'<div class="dd-bua"><div class="dd-bh"><b><span class="dd-gio">🕒 {E(b["gio"])}</span>{E(b["ten"])}{tag}{ten_mon}</b>'
             f'<span class="kc">{t["kcal"]:.0f} kcal</span></div>{dong}'
             f'<div class="dd-bf"><span>Đạm <b>{t["p"]:.0f} g</b></span><span>Tinh bột <b>{t["c"]:.0f} g</b></span>'
@@ -1000,10 +1000,13 @@ def bieu_do_can(k: dict, CAN: pd.DataFrame, h: int = 320):
                     textposition=vt, textfont=dict(size=12, color="#9A9284"),
                     line=dict(color=ui.XAM, width=1.5), marker=dict(size=7),
                     hovertemplate="%{x|%d/%m}: <b>%{y:.1f} kg</b><extra></extra>")
-    fig.add_scatter(x=CAN["ngay"], y=CAN["tb7"], mode="lines+markers+text", name="Trung bình 7 ngày", line=dict(color=ui.VANG, width=3.5),
-                    marker=dict(size=[0] * (n - 1) + [9]), text=[""] * (n - 1) + [f"TB {CAN['tb7'].iloc[-1]:.1f}"],
-                    textposition="top center", textfont=dict(size=13, color="#B8912F"),
+    fig.add_scatter(x=CAN["ngay"], y=CAN["tb7"], name="Trung bình 7 ngày", line=dict(color=ui.VANG, width=3.5),
+                    marker=dict(size=[0] * (n - 1) + [9]), mode="lines+markers",
                     hovertemplate="%{x|%d/%m} · TB 7 ngày: <b>%{y:.1f} kg</b><extra></extra>")
+    # v4.9.1: nhãn TB 7 ngày có nền + viền, đẩy lệch lên trên-trái → không đè lên đường kẻ / số cân ngày cuối
+    fig.add_annotation(x=CAN["ngay"].iloc[-1], y=float(CAN["tb7"].iloc[-1]), text=f"<b>TB {CAN['tb7'].iloc[-1]:.1f}</b>".replace(".", ","),
+                       showarrow=True, arrowhead=0, arrowcolor="#C8A24A", ax=-34, ay=-30, bgcolor="rgba(255,253,248,.92)",
+                       bordercolor="#C8A24A", borderwidth=1, borderpad=3, font=dict(size=12, color="#8A6A1E"))
     lo, hi = float(min(CAN["kg"].min(), CAN["tb7"].min())), float(max(CAN["kg"].max(), CAN["tb7"].max()))
     dich = td._so(k.get("can_muc_tieu"))
     if dich and lo - 6 <= dich <= hi + 6:                   # mục tiêu gần → vẽ luôn đường mục tiêu

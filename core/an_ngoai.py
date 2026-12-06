@@ -11,7 +11,7 @@ from pathlib import Path
 
 from core import db
 
-HOP = {"tot": ("✅ Hợp mục tiêu", "#2E7D4F"), "sua": ("🟡 Được nếu gọi đúng", "#C8A24A"), "han_che": ("🔴 Hạn chế", "#B4442F")}
+HOP = {"tot": ("🟢 Rất hợp", "#2E7D4F"), "sua": ("🟡 Ăn được nếu gọi đúng", "#C8A24A"), "han_che": ("🔴 Hạn chế", "#B4442F")}
 LOAI = {"dung": "✅ Đúng thực đơn", "ghi": "📷 Ảnh / mô tả (AI)", "ngoai": "🍜 Ăn ngoài", "tu_nhap": "✍️ Tự nhập số",
         "chua": "⏳ Chưa ăn"}
 PHAN = {0.5: "½ phần", 0.75: "¾ phần", 1.0: "1 phần", 1.5: "1,5 phần", 2.0: "2 phần"}

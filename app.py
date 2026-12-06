@@ -5,8 +5,8 @@ from pathlib import Path
 import streamlit as st
 
 ROOT = Path(__file__).parent
-st.set_page_config(page_title="Hoàng Anh Coaching", page_icon=str(ROOT / "assets" / "app" / "icon-192.png")
-                   if (ROOT / "assets" / "app" / "icon-192.png").exists() else "💪", layout="wide")
+st.set_page_config(page_title="Hoàng Anh Coaching", page_icon=str(ROOT / "assets" / "app" / "icon-512.png")
+                   if (ROOT / "assets" / "app" / "icon-512.png").exists() else "💪", layout="wide")
 
 def _fresh_core():
     """Streamlit Cloud sau mỗi lần đẩy bản mới đôi khi nạp lại trang (views) nhưng giữ module core.* cũ → AttributeError.
@@ -68,7 +68,7 @@ def man_dang_nhap():
     with giua, st.container(key="hop_dn"):
         st.markdown("<div style='height:4vh'></div>"
                     f"<div style='text-align:center;margin-bottom:10px'><img src='data:image/png;base64,{pwa.logo_b64()}' "
-                    "style='width:92px;height:92px;border-radius:22px;box-shadow:0 10px 30px rgba(0,0,0,.25)'></div>",
+                    "style='width:92px;height:92px;border-radius:22px'></div>",
                     unsafe_allow_html=True)
         ui.hero(config.BRAND, "Chào mừng bạn quay lại 💪", "Giáo án · thực đơn · số tạ · tiến độ — riêng cho bạn.")
         with st.form("login"):

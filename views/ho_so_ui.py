@@ -114,7 +114,7 @@ def form(k: dict, nguoi: str, vai: str):
         a, b = st.columns([2, 1])
         mt = a.text_input("Mục tiêu chính", k.get("muc_tieu") or "", placeholder="VD giảm mỡ bụng, khoẻ lưng, tăng cơ tay vai")
         f_can = "can_muc_tieu" if vai == "hlv" else "can_mong_muon"
-        cmt = b.number_input("Cân mục tiêu (kg)" if vai == "hlv" else "Cân mong muốn (kg)", 0.0, 250.0,
+        cmt = b.number_input("Cân mục tiêu (kg)" if vai == "hlv" else "Cân đích (kg)", 0.0, 250.0,
                              float(k.get(f_can) or (k.get("can_muc_tieu") if vai != "hlv" else 0) or 0), step=0.5)
         ly = st.text_input("Vì sao bạn muốn đạt mục tiêu này?", k.get("ly_do") or "",
                            placeholder="VD mặc vừa váy cưới tháng 3, chơi với con không bị mệt — động lực thật giúp bạn giữ cam kết")

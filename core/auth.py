@@ -223,8 +223,8 @@ def sync_cookie() -> None:
     val = f"{COOKIE}={tok}; Max-Age={REMEMBER_DAYS * 86400}" if tok else f"{COOKIE}=; Max-Age=0"
     ls = f"localStorage.setItem('{COOKIE}','{tok}')" if tok else f"localStorage.removeItem('{COOKIE}')"
     run_js(f"(function(){{var c='{val}; Path=/; SameSite=Lax; Secure';"
-           "try{window.parent.document.cookie=c;}catch(e){} try{document.cookie=c;}catch(e){}"
-           f"try{{window.parent.{ls};}}catch(e){{}} try{{window.{ls};}}catch(e){{}}}})();")
+           "try{window.parent.document.cookie=c;}catch(e){} try{document.cookie=c;}catch(e){} try{window.top.document.cookie=c;}catch(e){}"
+           f"try{{window.parent.{ls};}}catch(e){{}} try{{window.{ls};}}catch(e){{}} try{{window.top.{ls};}}catch(e){{}}}})();")
 
 
 def set_user(u: dict, nho: bool = True) -> None:

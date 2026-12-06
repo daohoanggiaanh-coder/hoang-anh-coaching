@@ -68,14 +68,7 @@ def _o(icon: str, ten: str, sub: str, link: str | None = None, chinh: bool = Fal
 
 
 def _mon(b: dict) -> str:
-    ten = b.get("mon_viet")
-    if not ten:                                          # v4.8: bữa phụ → ghi tên món cụ thể, không lặp tên bữa
-        try:
-            F = dd.foods()
-            mo_ = b.get("mon") or {}
-            ten = " + ".join(F[m]["ten"] for m in sorted(mo_, key=lambda m: -float(mo_[m] or 0))[:3] if m in F)
-        except Exception:  # noqa: BLE001
-            ten = ""
+    ten = dd.ten_mon_bua(b)
     ten = ten or b.get("ten") or "Bữa ăn"
     kc = (b.get("thuc") or {}).get("kcal") or b.get("kcal") or 0
     return f"{E(ten)} · {kc:.0f} kcal"

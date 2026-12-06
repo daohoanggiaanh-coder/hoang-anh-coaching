@@ -89,5 +89,5 @@ def chen_icon():
 
 
 def logo_b64() -> str:
-    p = APP / "icon-192.png"
+    p = APP / "icon-512.png"
     return base64.b64encode(p.read_bytes()).decode() if p.exists() else ""

@@ -111,6 +111,8 @@ def hien(k: dict, vai: str = "hlv"):
         if vai == "khach" and st.button("📏 Nhập số đo / InBody ngay", type="primary", key=f"cs_di_nhap_{k['ma']}"):
             mo_tab("Số đo hằng tuần")                          # v4.6: đi thẳng tới chỗ nhập (trước phải tự mò sang tab 3)
         return
+    if vai == "khach" and st.button("📏 Nhập InBody / số đo mới", key=f"cs_di_nhap2_{k['ma']}"):
+        mo_tab("Số đo hằng tuần")                              # v4.9.1: luôn có lối tắt sang tab nhập (kể cả đã có InBody)
     dau, moi = L[0], L[-1]
     h, h0 = ho_so_do(k, moi), ho_so_do(k, dau)
     ev, ev0 = tv.evaluate(h), tv.evaluate(h0)

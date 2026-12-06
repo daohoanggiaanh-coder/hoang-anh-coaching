@@ -20,7 +20,11 @@
   }
   function payload() {
     var c = cookies(), dn = c.hac_dn || "";
-    if (!dn) { try { dn = window.localStorage.getItem("hac_dn") || ""; } catch (e) {} }
+    // v4.9.1: đọc thêm khung ngoài (top / parent) — mở từ Màn hình chính điện thoại, vé có thể nằm ở khung ngoài
+    if (!dn) { try { var t = window.top.document.cookie.match(/(?:^|;\s*)hac_dn=([^;]+)/); if (t) dn = t[1]; } catch (e) {} }
+    [window, window.parent, window.top].forEach(function (w) {
+      if (!dn) { try { dn = w.localStorage.getItem("hac_dn") || ""; } catch (e) {} }
+    });
     return { dn: dn };
   }
   var sent = false;

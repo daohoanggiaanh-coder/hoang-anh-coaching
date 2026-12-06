@@ -1070,3 +1070,12 @@ def de_xuat_bo_sung(h: HoSo, hs: dict | None = None) -> dict:
         lich.setdefault(x["khi"], []).append(x)
     lich = {k: lich[k] for k in KHI_TEN if k in lich}
     return {"nen": nen, "co_the": co_the, "dang_co": dang_co, "lich": lich, "canh_bao": canh_bao}
+
+
+def ten_mon_bua(b: dict, F: dict | None = None) -> str:
+    """v4.9.1: tên món hiển thị cho 1 bữa — món Việt nếu có, không thì ghép 2–3 thực phẩm chính (bữa phụ không lặp tên bữa)."""
+    if b.get("mon_viet"):
+        return str(b["mon_viet"])
+    F = F or foods()
+    mo = b.get("mon") or {}
+    return " + ".join(F[m]["ten"] for m in sorted(mo, key=lambda m: -float(mo[m] or 0))[:3] if m in F)

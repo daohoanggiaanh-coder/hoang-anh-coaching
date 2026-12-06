@@ -223,7 +223,7 @@ def an_ngoai(k: dict, vai: str, nguoi: str, h, kq: dict, bo: set[str], tap_set: 
             st.error("Chưa lưu được — thử lại sau ít phút.")
     if th["rieng"]:
         st.caption("Món riêng: " + " · ".join(f"{r['ten']} (≈ {r['kcal']:.0f} kcal, Đ {r['p']:.0f} g)" for r in th["rieng"]))
-    st.caption(an.data()["_ghi_chu"])
+    st.caption("🟢 Rất hợp · 🟡 Ăn được nếu gọi đúng cách · 🔴 Hạn chế — " + an.data()["_ghi_chu"])
 
 
 

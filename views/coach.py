@@ -557,7 +557,34 @@ def an():
     ui.hero("DINH DƯỠNG", "Năng lượng · macro · thực đơn 7 ngày", "Khách xem được thực đơn này ở cổng khách (không thấy phần thông số).")
     k = _chon_khach(store.clients())
     if k:
+        _anh_ke_hoach(k)
         C.dinh_duong(k, "hlv", u["name"])
+
+
+def _anh_ke_hoach(k: dict):
+    """v4.8: ảnh kế hoạch cá nhân khổ điện thoại — gửi Zalo cho khách chưa dùng web."""
+    import unicodedata
+    from core import the_ke_hoach as tkh
+    S = st.session_state
+    key = f"tkh_{k['ma']}"
+    with st.expander("📤 Ảnh kế hoạch gửi khách (Zalo) — mục tiêu, calo, cardio ngày tập / nghỉ, lịch tuần, TPBS"):
+        st.caption("Dành cho khách chưa dùng web: 1 ảnh dọc khổ điện thoại, số liệu lấy đúng từ thực đơn, cardio và lịch của khách. "
+                   "Sửa thông số ở bên dưới / trang Cardio rồi bấm tạo lại.")
+        if st.button("🖼 Tạo ảnh kế hoạch", key=f"{key}_b", type="primary"):
+            with st.spinner("Đang vẽ ảnh…"):
+                S[key] = tkh.anh(k)
+            if S[key] is None:
+                st.warning("Khách chưa có chiều cao / cân nặng — nhập ở ⚙️ Thông số tính thực đơn trước.")
+        png = S.get(key)
+        if png:
+            a_, b_ = st.columns([1, 1.2], vertical_alignment="center")
+            a_.image(png, use_container_width=True)
+            ten = unicodedata.normalize("NFKD", (k.get("ho_ten") or k["ma"]).replace("đ", "d").replace("Đ", "D")).encode("ascii", "ignore").decode().strip().replace(" ", "-")
+            ten = ten.replace("--", "-") or k["ma"]
+            hom = db.now_vn().date()
+            b_.download_button("⬇️ Tải ảnh để gửi Zalo", png, f"{config.VERSION}_{hom:%Y-%m-%d}_Ke-hoach_{ten}.png", "image/png",
+                               type="primary", use_container_width=True, key=f"{key}_dl")
+            b_.caption("Mở Zalo → gửi ảnh cho khách. Khi thay đổi thực đơn / cardio / lịch thì tạo ảnh mới — ảnh có ghi số phiên bản và ngày lập.")
 
 
 def ho_so():

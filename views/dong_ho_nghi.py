@@ -36,7 +36,7 @@ function tick(){var con=dur-(Date.now()-t0)/1000;box.querySelector('.t').textCon
  box.querySelector('.fg').style.strokeDasharray=(97.4*Math.max(con,0)/dur)+' 97.4';
  if(con<=0){clearInterval(iv);if(!box.classList.contains('xong')){box.classList.add('xong');box.querySelector('.m b').textContent='Vào hiệp tiếp! 💪';
   box.querySelector('.m small').textContent='Hết giờ nghỉ';try{navigator.vibrate&&navigator.vibrate([300,150,300]);}catch(e){}beep();
-  setTimeout(function(){if(box.classList.contains('xong'))dung();},12000);}}}
+  setTimeout(function(){if(box.classList.contains('xong'))dung();},5000);}}}
 function bat(sec){ve();dur=sec;t0=Date.now();box.style.display='flex';box.classList.remove('xong');
  box.querySelector('.m b').textContent='Nghỉ giữa hiệp '+fmt(sec);box.querySelector('.m small').textContent='Hít thở sâu · uống nước';
  clearInterval(iv);iv=setInterval(tick,250);tick();}
@@ -63,3 +63,12 @@ def giay(nghi: str) -> int:
         return 0
     v = max(so)
     return int(v * 60) if "phút" in s else int(v)
+
+
+def chu(sec: int) -> str:
+    """v4.8: 120 → "2 phút", 90 → "1 phút 30", 45 → "45 giây" (gọn, không rớt dòng)."""
+    sec = int(sec or 0)
+    if sec < 60:
+        return f"{sec} giây"
+    p_, g_ = divmod(sec, 60)
+    return f"{p_} phút" + (f" {g_}" if g_ else "")

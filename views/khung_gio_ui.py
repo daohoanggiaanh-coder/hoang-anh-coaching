@@ -133,10 +133,13 @@ def hien(k: dict, q: dict, t: dict, hom: date) -> set[str]:
         if t["lua_hom"]:
             sub = f"Chuỗi {t['chuoi']} ngày an toàn 🔥" + (" — làm nốt để lấy 100 %" if con else "")
         else:
-            sub = f"Làm thêm {max(0, -(-len(chinh) * 2 // 3) - (len(chinh) - len(con)))} việc trước 0h để giữ chuỗi {t['chuoi']} ngày"
+            n_ = max(0, -(-len(chinh) * 2 // 3) - (len(chinh) - len(con)))
+            sub = (f"Làm thêm {n_} việc trước 0h để giữ chuỗi {t['chuoi']} ngày" if t.get("chuoi")
+                   else f"Làm thêm {n_} việc trước 0h để bắt đầu chuỗi giữ lửa")
         o.append(_o("🔥", "Chốt chuỗi giữ lửa", sub, None, False, t["lua_hom"] and not con,
                     1 - len(con) / len(chinh) if chinh else 1))
-        o.append(_o("😴", "Ngủ trước 23h", "Ngủ đủ 7 giờ giúp đỡ thèm ăn và cơ phục hồi tốt hơn"))
+        o.append(_o("😴", "Ngủ trước 23h" if now.hour < 23 and now.hour >= 17 else "Tắt màn hình, đi ngủ",
+                    "Ngủ đủ 7 giờ giúp đỡ thèm ăn và cơ phục hồi tốt hơn"))
     nhan = {"sang": "VIỆC BUỔI SÁNG", "trua": "VIỆC BUỔI TRƯA – CHIỀU", "toi": "VIỆC BUỔI TỐI", "khuya": "CHỐT NGÀY"}[kh]
     st.markdown(f'<div class="kg-card {kh}"><div class="kg-k">{now:%H:%M} · {nhan}</div><div class="kg-h">{tieu}</div>'
                 f'<div class="kg-g">{"".join(o)}</div></div>', unsafe_allow_html=True)

@@ -738,3 +738,22 @@ def test_v47_khung_gio_dong_ho_the_buoi():
     png = wow.the_buoi_png("Phạm Quỳnh Giao", "Buổi A · Chuỗi trước", date(2026, 12, 7), bai,
                            [{"bai": "Smith Machine Squat", "kg": 60, "lan": 8, "e1rm": 76, "cu": 72, "tang": 4}], 12, 20)
     assert png[:8] == b"\x89PNG\r\n\x1a\n" and len(png) > 20000
+
+
+def test_v48_anh_ke_hoach_va_muc_tieu():
+    from datetime import date
+    from core import the_ke_hoach as T
+    from views import dong_ho_nghi as D
+    from views.common import _muc_tieu_hn
+    assert D.chu(120) == "2 phút" and D.chu(90) == "1 phút 30" and D.chu(45) == "45 giây"
+    tr = {"sets": [{"kg": 35, "lan": 8}, {"kg": 35, "lan": 8}]}
+    assert _muc_tieu_hn(35.0, (8, 10), tr) == (35.0, 9)          # giữ tạ → +1 lần
+    assert _muc_tieu_hn(37.5, (8, 10), tr) == (37.5, 8)          # tăng tạ → về đáy khoảng
+    assert _muc_tieu_hn(None, (8, 10), None) == (None, 8)
+    lich = [{"thu": t, "loai": "tap" if i % 2 == 0 else "nghi", "nhan": "Buổi A", "phu": "18:30", "cardio": 25} for i, t in enumerate(T.THU)]
+    ngay = {"kcal": 1500, "p": 120, "c": 140, "f": 50, "nuoc": 2.5, "cardio": ("25 phút", "Máy chạy bộ"), "buoc": 9000}
+    d = {"ten": "Nguyễn Văn A", "ngay": date(2026, 12, 6), "phien_ban": "v4.8", "muc_tieu": "Giảm mỡ", "muc_tieu_text": "",
+         "can": 70.0, "can_dich": 65.0, "tuan": 10, "tap": ngay, "nghi": ngay, "lich": lich,
+         "bo_sung": [{"ten": "Whey protein", "lieu": "1 muỗng"}], "nguyen_tac": T.NGUYEN_TAC["giam_mo"]}
+    png = T.ve(d)
+    assert png[:4] == b"\x89PNG" and len(png) > 20000

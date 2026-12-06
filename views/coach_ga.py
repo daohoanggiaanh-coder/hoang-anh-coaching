@@ -537,10 +537,6 @@ def ghi_buoi(k: dict, P_: dict, nguoi: str, vai: str = "hlv", chua_luu: bool = F
             if hs_cu and not giay and not met:
                 tot_ = max(hs_cu, key=lambda h_: (tv.num(h_.get("kg"), 0) or 0, tv.num(h_.get("lan"), 0) or 0))
                 kg0, ln0 = tv.num(tot_.get("kg"), 0) or 0, int(tv.num(tot_.get("lan"), 0) or 0)
-                if kg0 > 0:
-                    st.markdown(f'<div class="gx-pr">🎯 Phá kỷ lục hôm nay: <b>{kg0 + bt._step(it):g} kg × {ln0}</b> hoặc '
-                                f'<b>{kg0:g} kg × {ln0 + 1}</b> <span style="opacity:.7">(lần trước tốt nhất {kg0:g} kg × {ln0})</span></div>'
-                                .replace(".", ","), unsafe_allow_html=True)
             k_kg = [f"kg_{km}_{bm_luu}_{j}_{eid}_{si}_{tkey}" for si in range(max(n_set, 1))]
             k_ln = [f"ln_{km}_{bm_luu}_{j}_{eid}_{si}" for si in range(max(n_set, 1))]
             ln_mt = int(tv.num(hs_cu[0].get("lan"), 0) or 0) if hs_cu else (ga.rep_top(r["lieu"]) or 0)
@@ -548,6 +544,22 @@ def ghi_buoi(k: dict, P_: dict, nguoi: str, vai: str = "hlv", chua_luu: bool = F
                 ln_mt = ln_mt or int(re.findall(r"\d+", r["lieu"].split("×")[-1])[0])
             except (IndexError, ValueError):
                 pass
+            # v4.8: mục tiêu hôm nay khớp nút ⚡ — giữ tạ thì +1 lần so với hiệp tốt nhất, tăng tạ thì về đáy khoảng lần
+            if hs_cu and not giay and not met:
+                top_ = ga.rep_top(r["lieu"])
+                try:
+                    day_ = int(re.findall(r"\d+", r["lieu"].split("×")[-1])[0])
+                except (IndexError, ValueError):
+                    day_ = ln0
+                if tk is not None and kg0 and tk > kg0 + 1e-6:
+                    ln_mt = day_ or ln0
+                elif ln0:
+                    ln_mt = min(ln0 + 1, top_) if top_ else ln0 + 1
+                kg_mt = tk if tk is not None else kg0
+                if kg0 > 0 and kg_mt and ln_mt:
+                    st.markdown(f'<div class="gx-pr">🎯 Mục tiêu hôm nay: <b>{kg_mt:g} kg × {ln_mt}</b> '
+                                f'<span style="opacity:.7">· buổi trước tốt nhất {kg0:g} × {ln0}</span></div>'
+                                .replace(".", ","), unsafe_allow_html=True)
 
             def _dien(kk=k_kg, kl=k_ln, kg_=tk, ln_=ln_mt, n_=n_goi_y):
                 for i_ in range(min(n_, len(kl))):

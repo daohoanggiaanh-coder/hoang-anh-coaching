@@ -562,7 +562,7 @@ def _the_bai(b: dict, truoc: dict | None = None) -> str:
         x.append(E(str(b["rpe_txt"])))
     from views import dong_ho_nghi as _dhn
     if b.get("nghi"):                                   # v4.7: bấm vào "nghỉ …" → đồng hồ đếm ngược
-        x.append(f'<span class="hac-nghi" data-nghi="{int(b["nghi"])}">⏱ nghỉ {int(b["nghi"])} giây</span>')
+        x.append(f'<span class="hac-nghi" data-nghi="{int(b["nghi"])}">⏱ nghỉ {_dhn.chu(int(b["nghi"]))}</span>')
     elif b.get("nghi_txt"):
         g_ = _dhn.giay(b["nghi_txt"])
         x.append(f'<span class="hac-nghi" data-nghi="{g_}">⏱ nghỉ {E(str(b["nghi_txt"]))}</span>' if g_ else f"nghỉ {E(str(b['nghi_txt']))}")
@@ -695,6 +695,21 @@ def config_mau() -> dict:
     return out
 
 
+
+def _muc_tieu_hn(kg_g, kl, tr) -> tuple:
+    """v4.8: mục tiêu hôm nay cho 1 bài (dùng chung cho nút ⚡ và dòng 🎯) — tăng tiến kép:
+    giữ tạ → +1 lần so với hiệp tốt nhất buổi trước (tối đa đỉnh khoảng lần); tăng tạ → về đáy khoảng lần."""
+    ts = [s_ for s_ in (tr or {}).get("sets", []) if ga._i(s_.get("lan"))]
+    if not ts:
+        return kg_g, (kl[0] if kl else None)
+    tot = max(ts, key=lambda s_: (ga._f(s_.get("kg")) or 0, ga._i(s_.get("lan")) or 0))
+    k0, l0 = ga._f(tot.get("kg")) or 0, ga._i(tot.get("lan")) or 0
+    if kg_g is None:
+        kg_g = k0 or None
+    if kg_g is not None and k0 and kg_g > k0 + 1e-6:
+        return kg_g, (kl[0] if kl else l0)
+    return kg_g, (min(l0 + 1, kl[1]) if kl else l0 + 1)
+
 def ghi_buoi(k: dict, vai: str, nguoi: str, G: list[dict], L: list[dict]):
     """Ghi kg × lần từng hiệp. Điền sẵn theo giáo án + gợi ý tăng tạ từ lần trước."""
     ma = k["ma"]
@@ -718,7 +733,7 @@ def ghi_buoi(k: dict, vai: str, nguoi: str, G: list[dict], L: list[dict]):
     from views import dong_ho_nghi as _dhn
     from core import buoi as _bt
     _dhn.cai()                                          # v4.7: đồng hồ nghỉ giữa hiệp
-    st.markdown("<style>.hac-nghi{background:#FFF6DF;border:1px solid #E6C46A;border-radius:99px;padding:1px 8px;color:#7A5B14;font-weight:700}"
+    st.markdown("<style>.hac-nghi{white-space:nowrap;background:#FFF6DF;border:1px solid #E6C46A;border-radius:99px;padding:1px 8px;color:#7A5B14;font-weight:700}"
                 ".gb-pr{background:linear-gradient(90deg,#17140F,#2A2318);color:#F3ECDC;border-radius:12px;padding:7px 12px;font-size:.84rem;margin:2px 0 6px}"
                 ".gb-pr b{color:#F6D77E}.gb-tr{font-size:.74rem;color:#8b8577;text-align:center}"
                 "div[class*='st-key-gbs_'] [data-testid=stHorizontalBlock]{flex-wrap:nowrap!important;gap:.4rem}"
@@ -740,10 +755,7 @@ def ghi_buoi(k: dict, vai: str, nguoi: str, G: list[dict], L: list[dict]):
     for j, x in enumerate(bai_ga):                      # v4.7: 1 chạm điền sẵn kg × lần cả buổi theo mục tiêu
         tr = ga.lan_truoc(ma, x["bai"], L)
         kg_g, _ = ga.goi_y(x, tr)
-        kl = ga.khoang_lan(x.get("lan"))
-        ln_g = kl[0] if kl else None
-        if tr and not kl:
-            ln_g = ga._i(tr["sets"][0].get("lan"))
+        kg_g, ln_g = _muc_tieu_hn(kg_g, ga.khoang_lan(x.get("lan")), tr)
         goi_y_.append((kg_g, ln_g, int(x.get("hiep") or 3)))
 
     def _dien():
@@ -766,12 +778,13 @@ def ghi_buoi(k: dict, vai: str, nguoi: str, G: list[dict], L: list[dict]):
             n = int(x.get("hiep") or 3)
             kl = ga.khoang_lan(x.get("lan"))
             ts_ = [s_ for s_ in (tr or {}).get("sets", []) if ga._i(s_.get("lan"))]
-            if ts_:                                     # v4.7: mục tiêu phá kỷ lục từ hiệp tốt nhất lần trước
+            if ts_:                                     # v4.8: mục tiêu hôm nay = đúng số nút ⚡ điền (khớp lời khuyên 💡)
                 tot_ = max(ts_, key=lambda s_: (ga._f(s_.get("kg")) or 0, ga._i(s_.get("lan")) or 0))
                 k0, l0 = ga._f(tot_.get("kg")) or 0, ga._i(tot_.get("lan")) or 0
-                if k0 > 0:
-                    bu_ = _bt._step({"ten": x["bai"]})
-                    st.markdown(f'<div class="gb-pr">🎯 Phá kỷ lục hôm nay: <b>{k0 + bu_:g} kg × {l0}</b> hoặc <b>{k0:g} kg × {l0 + 1}</b></div>'
+                km_, lm_ = _muc_tieu_hn(kg_g, kl, tr)
+                if k0 > 0 and km_ and lm_:
+                    st.markdown(f'<div class="gb-pr">🎯 Mục tiêu hôm nay: <b>{km_:g} kg × {lm_}</b> '
+                                f'<span style="opacity:.7">· buổi trước tốt nhất {k0:g} × {l0}</span></div>'
                                 .replace(".", ","), unsafe_allow_html=True)
             box_ = st.container(key=f"gbs_{ma}_{vai}_{j}")
             h1, h2, h3, h4 = box_.columns([0.5, 1, 1, 0.8])

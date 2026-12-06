@@ -10,9 +10,10 @@ from pathlib import Path
 
 import streamlit as st
 import streamlit.components.v1 as components
+from core import config
 
 RAW = "/app/static/"                       # v4.9.3: phục vụ nội bộ (đúng kiểu MIME), thay raw.githubusercontent.com
-VER = "?v=494"                             # đổi khi thay logo → điện thoại / trình duyệt tải icon mới
+VER = "?v=" + "".join(ch for ch in config.VERSION if ch.isdigit())   # v5.0: tự theo APP_VERSION (v5.0 → ?v=50)                             # đổi khi thay logo → điện thoại / trình duyệt tải icon mới
 APP = Path(__file__).resolve().parent.parent / "assets" / "app"
 
 _JS = """<script>

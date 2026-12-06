@@ -1,4 +1,4 @@
-# Hoàng Anh Coaching · v4.9.5 · 2026-12-06
+# Hoàng Anh Coaching · v5.0 · 2026-12-06
 
 **Mới ở v1.1:** 🏋️ **Giáo án khách phong cách Atlas** (chuyển nguyên từ Atlas Academy v3.64): giáo án tuần tự xếp theo mục tiêu ·
 trình độ · số buổi · 9 dạng lịch (toàn thân, chuỗi trước/sau, PPL, trên/dưới, tăng mông nữ, circuit, chiều cao, sai lệch tư thế) ·
@@ -59,6 +59,7 @@ Streamlit Community Cloud + Google Sheets / Drive đứng tên Gmail cá nhân.
 - 🆕 **v2.6**: lịch cố định dạng **tick ngày (T2 → CN) + giờ** — là nguồn duy nhất của số buổi / tuần, ngày tập (thực đơn, giáo án, nhắc lịch);
   **lịch tập sắp tới theo giáo án** (buổi nối tiếp theo thứ tự: Push → Pull → Leg → Push 2…); nhập **BMR trên phiếu InBody** để khớp InBody,
   giải thích vì sao khác số InBody ở tab Cách tính; lưu khách xong vẫn ở lại khách đó.
+- 🆕 **v5.0**: **Hạn gói + KHOÁ MỀM** — 3 trường mới trong hồ sơ khách `ngay_het_han` · `so_buoi_con_lai` · `trang_thai_goi` (auto/active/paused/locked); `goi.get_package_status()` → active · expiring_soon (≤ 10 ngày / ≤ 2 buổi) · grace (quá hạn 1–3 ngày) · expired · paused. Khách cũ chưa có dữ liệu = active. Không khoá đăng nhập nữa: banner vàng/cam + nút Zalo khi sắp hết / ân hạn; hết hạn → 5 trang tính năng gắn 🔒 + thẻ đen–vàng "Tạm khoá tính năng" (thành tích, cam kết giữ dữ liệu, CTA Zalo 0566068768, gói Online App / Coaching 1-1); Cân & số đo / Thành quả / Hồ sơ chỉ xem (máy chủ chặn ghi). HLV: mục 🔐 Hạn gói (badge, +30 / +90 ngày, +12 buổi, mở / khoá tay, bảo lưu), cột trong bảng khách, lý do trong Đèn giao thông. Phá cache icon `?v=` tự theo APP_VERSION.
 - 🆕 **v4.9.5**: SỬA KHẨN — bỏ quy tắc ẩn huy hiệu Streamlit dùng `div:has(…)` (ẩn nhầm cả khung chứa app → trang trắng).
 - 🆕 **v4.9.4**: thay toàn bộ logo sang mẫu **01 Monolith HA** (file gốc trong `assets/brand/`): favicon, logo Sidebar / Header, đăng nhập, màn chờ, icon iPhone (180 vuông đặc) + Android (192 / 512 vuông đặc), ảnh / PDF gửi khách; phá cache icon điện thoại `?v=494`; logo Sidebar to rõ hơn.
 - 🆕 **v4.9.3**: bộ logo chuẩn (logo_icon 256, logo_sidebar cao 256, favicon 64, apple-touch 180 + icon 192/512 vuông đặc #111111) sinh bằng `python tools/doi_logo.py`; icon điện thoại + manifest phục vụ nội bộ ở `/app/static/…?v=493` (đúng kiểu MIME, phá cache), manifest `any maskable`, màu #111111. Mobile: thanh ngày Thực đơn / thẻ Cardio dùng T2…CN; bảng Volume 4 cột gọn (Nhóm cơ | Hiệp | Mức | Đích); chọn tuần Cardio −1/−2/−3 tuần; gợi ý bước chân theo giờ.

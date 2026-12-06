@@ -17,7 +17,9 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
 A, OUT, STATIC = ROOT / "assets", ROOT / "assets" / "app", ROOT / "static"
-V = "494"                                                       # đổi số này mỗi lần thay logo → ép điện thoại tải icon mới
+sys.path.insert(0, str(ROOT))
+from core import config  # noqa: E402
+V = "".join(ch for ch in config.VERSION if ch.isdigit())         # v5.0: phá cache theo APP_VERSION (v5.0 → 50)
 NEN, VIEN, NGA, VANG = "#111111", "#3D331E", "#F5F2EB", "#C8A458"
 
 LOGO_PHANG = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">

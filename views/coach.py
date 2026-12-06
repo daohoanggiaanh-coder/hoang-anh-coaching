@@ -485,6 +485,7 @@ def khach():
                                     "Kết thúc": f"{goi.ngay_ket_thuc(k):%d/%m/%Y}" if goi.ngay_ket_thuc(k) else "",
                                     "Còn nợ": goi.vnd(goi.cong_no(k)["con_no"]) if goi.cong_no(k)["con_no"] else "—",
                                     "Tình trạng gói": goi.trang_thai(k, hom, H)["ten"],
+                                    "Hạn gói (khoá mềm)": goi.nhan_goi(goi.get_package_status(k, hom))[0],
                                     "Tài khoản": ("🔒 " if TK[k["ma"]].get("khoa") else "✅ ") + TK[k["ma"]]["_khoa"] if k["ma"] in TK else "—",
                                     "Trạng thái": k.get("trang_thai") or "Đang tập"} for k in DSL]), hide_index=True, use_container_width=True)
     _bang_goi(u)

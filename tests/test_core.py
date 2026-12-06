@@ -380,11 +380,11 @@ def test_goi_khoa_bao_luu():
     assert goi.ngay_ket_thuc(k) == date(2026, 10, 28)
     assert goi.cong_no(k)["con_no"] == 1_500_000
     assert goi.trang_thai(k, date(2026, 10, 20), {})["vao"]
-    assert not goi.trang_thai(k, date(2026, 10, 29), {})["vao"]
+    assert goi.trang_thai(k, date(2026, 10, 29), {})["ma"] == "het_han"      # v5.0: hết hạn → khoá mềm, vẫn đăng nhập được
     k["bao_luu"] = [{"tu": "2026-10-10", "den": "2026-10-16", "ly_do": "ốm"}]
     assert goi.ngay_ket_thuc(k) == date(2026, 11, 4)
     t = goi.trang_thai(k, date(2026, 10, 12), {})
-    assert t["ma"] == "bao_luu" and not t["vao"]
+    assert t["ma"] == "bao_luu" and t["vao"]
     assert goi.trang_thai(k, date(2026, 10, 30), {})["vao"]
     k["cho_vao"] = True
     assert goi.trang_thai(k, date(2026, 12, 1), {})["vao"]
@@ -773,3 +773,22 @@ def test_v49_den_tin_hanh_trinh():
          "suc_manh": [{"bai": "Squat", "pct": 30}], "chuoi": 12, "tuan_thu": 81, "tiep": HT.TIEP_THEO["giam_mo"],
          "loi_hlv": "Đi tiếp 12 tuần nhé", "giam": True}
     assert HT.ve(d)[:4] == b"\x89PNG"
+
+
+def test_v50_khoa_mem():
+    from datetime import date
+    from core import goi as g
+    h = date(2026, 12, 6)
+    S = lambda k: g.get_package_status(k, h)["status"]
+    assert S({}) == "active"                                   # khách cũ không có dữ liệu → không khoá nhầm
+    assert S({"ngay_het_han": "2026-12-30"}) == "active"
+    assert S({"ngay_het_han": "14/12/2026"}) == "expiring_soon"
+    assert S({"so_buoi_con_lai": 2}) == "expiring_soon"
+    assert S({"ngay_het_han": "2026-12-04"}) == "grace"
+    assert S({"ngay_het_han": "2026-12-02"}) == "expired"
+    assert S({"so_buoi_con_lai": "0"}) == "expired"
+    assert S({"trang_thai_goi": "locked"}) == "expired"
+    assert S({"trang_thai_goi": "paused"}) == "paused"
+    assert S({"ngay_het_han": "2026-11-01", "trang_thai_goi": "active"}) == "active"
+    assert g.bi_khoa_mem({"trang_thai_goi": "locked"}, h) and not g.bi_khoa_mem({}, h)
+    assert g.trang_thai({"ma": "X", "ngay_ket_thuc": "2026-11-01"}, h, {})["vao"]   # không còn khoá đăng nhập

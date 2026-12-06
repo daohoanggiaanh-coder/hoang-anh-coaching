@@ -26,6 +26,7 @@ def tab(k: dict, nguoi: str):
     con = store.con_lai(k, H)
     st.markdown(f"**{E(store.mo_ta_goi(k, H, hom))}** &nbsp; {chip(t)}"
                 + ("" if t["vao"] else " &nbsp; 🔒 <b>khách đang không vào được web</b>"), unsafe_allow_html=True)
+    khoa_mem(k, nguoi)
     ui.tiles([(f"{bd:%d/%m/%Y}" if bd else "—", "bắt đầu", ""),
               (f"{kt:%d/%m/%Y}" if kt else "—", "kết thúc", "tự đặt" if k.get("ngay_ket_thuc") else
                ("theo gói" + (" + bảo lưu" if goi.bao_luu(k) else "") if kt else "gói buổi: hết khi hết buổi")),
@@ -54,7 +55,7 @@ def tab(k: dict, nguoi: str):
             st.error("Chưa lưu được — thử lại.")
 
     ui.sec("⏸ Bảo lưu")
-    st.caption("Trong thời gian bảo lưu: không xếp lịch, khách không vào web, mỗi ngày bảo lưu cộng thêm 1 ngày vào hạn gói "
+    st.caption("Trong thời gian bảo lưu: không xếp lịch, khách vẫn đăng nhập nhưng ở chế độ khoá mềm (thẻ bảo lưu), mỗi ngày bảo lưu cộng thêm 1 ngày vào hạn gói "
                "(gói tuần / tháng, khi ngày kết thúc để tự tính).")
     bl0 = goi.bao_luu(k)
     dang = goi.dang_bao_luu(k, hom)
@@ -125,7 +126,7 @@ def canh_bao(DS: list[dict]) -> None:
         if c["con_no"] > 0:
             no.append(f"{k['ho_ten']} {goi.vnd(c['con_no'])}")
     if het:
-        st.error("🔒 Hết gói (khách không vào được web): " + " · ".join(het))
+        st.error("⌛ Hết gói theo lịch cũ (chỉ để HLV theo dõi — khoá mềm dựa vào mục 🔐 Hạn gói của từng khách): " + " · ".join(het))
     if sap:
         st.warning("⏳ Sắp hết gói: " + " · ".join(sap))
     if no:
@@ -138,3 +139,53 @@ def man_khoa(k: dict, t: dict) -> None:
     ui.hero("HOÀNG ANH COACHING", f"Chào {goi_k} 👋", t["ly_do"] or "Tài khoản đang tạm khoá.")
     st.markdown(f"<div class='hac-card'><b>{E(t['ly_do'])}</b><br>Nhắn HLV Hoàng Anh để gia hạn hoặc mở lại tài khoản. "
                 "Toàn bộ dữ liệu của bạn (giáo án, số đo, ảnh, thực đơn) vẫn được giữ nguyên.</div>", unsafe_allow_html=True)
+
+
+# ------------------------------------------------------------------ v5.0: hạn gói + khoá mềm (ghi thẳng về hồ sơ khách trên Google Sheets)
+TEN_TT = {"auto": "Tự động theo hạn / số buổi", "active": "Mở tay (luôn dùng được)", "paused": "Bảo lưu", "locked": "Khoá tay"}
+
+
+def badge_goi(k: dict) -> str:
+    ten, mau = goi.nhan_goi(goi.get_package_status(k))
+    return (f'<span style="display:inline-block;background:{mau};color:#fff;border-radius:999px;padding:2px 10px;'
+            f'font-size:.78rem;font-weight:700">{E(ten)}</span>')
+
+
+def khoa_mem(k: dict, nguoi: str) -> None:
+    ps = goi.get_package_status(k)
+    ui.sec("🔐 Hạn gói & khoá mềm")
+    st.markdown(f"{badge_goi(k)} &nbsp; <span style='font-size:.85rem;color:#8b8577'>"
+                + ("Khách vẫn đăng nhập được — trang tính năng gắn 🔒, Cân & số đo / Thành quả / Hồ sơ chỉ xem."
+                   if ps["status"] in ("expired", "paused") else
+                   "Hết hạn > 3 ngày hoặc hết buổi → tự khoá mềm. Để trống cả 2 ô = không giới hạn.") + "</span>",
+                unsafe_allow_html=True)
+    ma = k["ma"]
+    c = st.columns(6)
+    for col, (nhan, kieu) in zip(c, (("+30 ngày", "+30"), ("+90 ngày", "+90"), ("+12 buổi", "+12b"),
+                                     ("🔓 Mở khoá", "mo"), ("🔒 Khoá tay", "khoa"), ("⏸ Bảo lưu", "bao_luu"))):
+        if col.button(nhan, key=f"km_{kieu}_{ma}", use_container_width=True):
+            if goi.gia_han_nhanh(k, kieu, nguoi):
+                st.toast(f"Đã cập nhật gói: {nhan}")
+                st.rerun()
+            st.error("Chưa lưu được — thử lại.")
+    with st.form(f"km_f_{ma}"):
+        a, b, d = st.columns([1.2, 1, 1.4])
+        het0 = goi._ngay(k.get("ngay_het_han"))
+        het = a.date_input("Ngày hết hạn (ngay_het_han)", value=het0, format="DD/MM/YYYY")
+        so = b.text_input("Số buổi còn lại (so_buoi_con_lai)", value="" if goi._so(k.get("so_buoi_con_lai")) is None
+                          else str(goi._so(k.get("so_buoi_con_lai"))), placeholder="trống = không giới hạn")
+        tt0 = str(k.get("trang_thai_goi") or "auto").lower()
+        tt = d.selectbox("Trạng thái gói (trang_thai_goi)", list(TEN_TT), index=list(TEN_TT).index(tt0) if tt0 in TEN_TT else 0,
+                         format_func=lambda x: TEN_TT[x])
+        x1, x2 = st.columns([1, 3])
+        bo_han = x2.checkbox("Bỏ ngày hết hạn (gói không giới hạn ngày)", value=False)
+        if x1.form_submit_button("💾 Lưu hạn gói", type="primary"):
+            so_ = so.strip()
+            if so_ and goi._so(so_) is None:
+                st.error("Số buổi phải là số nguyên.")
+            elif goi.luu(k, {"ngay_het_han": "" if bo_han or not het else het.isoformat(),
+                             "so_buoi_con_lai": goi._so(so_) if so_ else "", "trang_thai_goi": tt}, nguoi):
+                st.toast("Đã lưu hạn gói")
+                st.rerun()
+            else:
+                st.error("Chưa lưu được — thử lại.")

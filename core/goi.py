@@ -108,6 +108,8 @@ def trang_thai(k: dict, hom: date | None = None, H: dict | None = None) -> dict:
     ma, ten, mau, vao, ly_do = out
     if not vao and k.get("cho_vao") and ma != "ngung":
         vao, ten = True, ten + " · HLV mở tạm"
+    if ma in ("bao_luu", "het_han", "het_buoi"):          # v5.0: KHÔNG khoá đăng nhập nữa — khoá mềm theo get_package_status
+        vao = True
     return {"ma": ma, "ten": ten, "mau": mau, "vao": vao, "ly_do": ly_do}
 
 
@@ -188,3 +190,106 @@ def ap_dung_nhap(k: dict, r: dict, H: dict | None = None) -> dict:
     if r.get("goi_ls") is not None:
         moi["goi_ls"] = json.dumps(r["goi_ls"], ensure_ascii=False)
     return dat_da_tap(moi, _i(r.get("da_goi_nay")), H)
+
+
+# ------------------------------------------------------------------ v5.0: hạn gói + KHOÁ MỀM (không khoá đăng nhập)
+ZALO_HLV = "https://zalo.me/0566068768"
+TRANG_THAI_GOI = ("auto", "active", "paused", "locked")
+SAP_HET_NGAY, SAP_HET_BUOI, AN_HAN = 10, 2, 3          # ≤ 10 ngày / ≤ 2 buổi = sắp hết · quá hạn 1–3 ngày = ân hạn
+
+
+def _ngay(v) -> date | None:
+    """'2026-12-31' | '31/12/2026' | '31-12-2026' → date; trống / sai → None."""
+    s = str(v or "").strip()
+    for f in ("%Y-%m-%d", "%d/%m/%Y", "%d-%m-%Y", "%d/%m/%y"):
+        try:
+            from datetime import datetime
+            return datetime.strptime(s[:10], f).date()
+        except ValueError:
+            continue
+    return None
+
+
+def _so(v) -> int | None:
+    s = str(v if v is not None else "").strip()
+    if not s:
+        return None
+    try:
+        return int(float(s))
+    except ValueError:
+        return None
+
+
+def get_package_status(client: dict, hom: date | None = None) -> dict:
+    """Trạng thái gói cho KHOÁ MỀM, đọc 3 trường: ngay_het_han · so_buoi_con_lai · trang_thai_goi (auto|active|paused|locked).
+    Khách cũ chưa có dữ liệu → active (không khoá nhầm). Trả {status, ngay_con, buoi_con, het, ly_do}:
+      active · expiring_soon (≤ 10 ngày hoặc ≤ 2 buổi) · grace (quá hạn 1–3 ngày) · expired (quá hạn > 3 ngày / hết buổi / locked) · paused."""
+    hom = hom or db.now_vn().date()
+    k = client or {}
+    tt = str(k.get("trang_thai_goi") or "auto").strip().lower()
+    het, buoi = _ngay(k.get("ngay_het_han")), _so(k.get("so_buoi_con_lai"))
+    ngay_con = (het - hom).days if het else None
+    out = {"ngay_con": ngay_con, "buoi_con": buoi, "het": het, "ly_do": ""}
+    if tt == "locked":
+        return {**out, "status": "expired", "ly_do": "HLV đã tạm khoá gói."}
+    if tt == "paused" or dang_bao_luu(k, hom):
+        bl = dang_bao_luu(k, hom)
+        den = f" đến {bl['den']:%d/%m/%Y}" if bl else ""
+        return {**out, "status": "paused", "ly_do": f"Gói đang bảo lưu{den}."}
+    if tt == "active" or (het is None and buoi is None):
+        return {**out, "status": "active"}
+    if buoi is not None and buoi <= 0:
+        return {**out, "status": "expired", "ly_do": "Gói đã dùng hết số buổi."}
+    if het and ngay_con < -AN_HAN:
+        return {**out, "status": "expired", "ly_do": f"Gói đã hết hạn ngày {het:%d/%m/%Y}."}
+    if het and ngay_con < 0:
+        return {**out, "status": "grace", "ly_do": f"Gói hết hạn ngày {het:%d/%m/%Y} — còn {AN_HAN + ngay_con + 1} ngày ân hạn."}
+    if (het and ngay_con <= SAP_HET_NGAY) or (buoi is not None and buoi <= SAP_HET_BUOI):
+        return {**out, "status": "expiring_soon"}
+    return {**out, "status": "active"}
+
+
+def bi_khoa_mem(k: dict, hom: date | None = None) -> bool:
+    return get_package_status(k, hom)["status"] in ("expired", "paused")
+
+
+def nhan_goi(ps: dict) -> tuple[str, str]:
+    """Badge cho HLV: (chữ, màu)."""
+    s = ps["status"]
+    if s == "expired":
+        if ps.get("buoi_con") is not None and ps["buoi_con"] <= 0:
+            return "Hết buổi", "#B4442F"
+        return ("Đã hết hạn" if "hết hạn" in ps.get("ly_do", "") else "Đã khoá"), "#B4442F"
+    if s == "paused":
+        return "Bảo lưu", "#6B4BA3"
+    if s == "grace":
+        return f"Quá hạn {-ps['ngay_con']} ngày", "#C0562F"
+    if s == "expiring_soon":
+        bits = ([f"còn {ps['ngay_con'] + 1} ngày"] if ps.get("ngay_con") is not None else []) + \
+               ([f"{ps['buoi_con']} buổi"] if ps.get("buoi_con") is not None else [])
+        return "Sắp hết · " + " · ".join(bits), "#E08A3C"
+    if ps.get("ngay_con") is not None and ps["ngay_con"] >= 0:
+        return f"Còn {ps['ngay_con'] + 1} ngày", "#2E7D4F"
+    if ps.get("buoi_con") is not None:
+        return f"Còn {ps['buoi_con']} buổi", "#2E7D4F"
+    return "Đang hoạt động", "#2E7D4F"
+
+
+def gia_han_nhanh(k: dict, kieu: str, nguoi: str, hom: date | None = None) -> bool:
+    """HLV bấm 1 nút: +30 / +90 ngày · +12 buổi · mo (về tự động) · khoa · bao_luu."""
+    hom = hom or db.now_vn().date()
+    thay: dict = {}
+    if kieu in ("+30", "+90"):
+        goc = max(_ngay(k.get("ngay_het_han")) or hom, hom)
+        thay = {"ngay_het_han": (goc + timedelta(days=int(kieu[1:]))).isoformat(), "trang_thai_goi": "auto"}
+    elif kieu == "+12b":
+        thay = {"so_buoi_con_lai": max(_so(k.get("so_buoi_con_lai")) or 0, 0) + 12, "trang_thai_goi": "auto"}
+    elif kieu == "mo":
+        thay = {"trang_thai_goi": "auto"}
+    elif kieu == "khoa":
+        thay = {"trang_thai_goi": "locked"}
+    elif kieu == "bao_luu":
+        thay = {"trang_thai_goi": "paused"}
+    elif kieu == "mo_han":
+        thay = {"trang_thai_goi": "active"}
+    return bool(thay) and luu(k, thay, nguoi)

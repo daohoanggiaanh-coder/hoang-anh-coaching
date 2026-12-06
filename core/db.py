@@ -139,6 +139,13 @@ def clear(bang: str | None = None):
 
 def append(bang: str, khoa: str, du_lieu: dict, nguoi: str = "", ma_kh: str = "") -> bool:
     assert bang in BANG, bang
+    if bang != "TaiKhoan":                               # v5.0: khoá mềm — phiên khách hết gói chỉ xem, máy chủ chặn ghi mới
+        try:
+            import streamlit as _st
+            if _st.session_state.get("_khoa_mem"):
+                return False
+        except Exception:  # noqa: BLE001
+            pass
     row = {"thoi_gian": now_str(), "khoa": str(khoa), "ma_kh": str(ma_kh or du_lieu.get("ma_kh") or ""),
            "nguoi": str(nguoi or ""), "du_lieu": json.dumps(du_lieu, ensure_ascii=False, default=str)}
     if len(row["du_lieu"]) > CELL_LIMIT:

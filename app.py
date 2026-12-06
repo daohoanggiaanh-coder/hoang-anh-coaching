@@ -88,6 +88,7 @@ def man_dang_nhap():
 
 
 user = auth.current_user()
+st.session_state["_khoa_mem"] = False                 # v5.0: chỉ phiên khách hết gói mới bật (đặt lại ở nhánh khách)
 if not user:
     man_dang_nhap()
     st.stop()
@@ -137,21 +138,36 @@ else:
         st.stop()
     _tr = _st.trang_khach(_st.quyen(_st.client(user.get("ma_kh", ""))))
     _cb = _st.co_ban(_k)
-    pages = [st.Page(V.trang_chu, title="Hôm nay" if _cb else "Tổng quan", icon="🏠", url_path="tong_quan", default=True)]
+    # v5.0: KHOÁ MỀM theo hạn gói — vẫn đăng nhập; trang tính năng gắn 🔒 + thẻ gia hạn, trang tiến bộ chỉ xem
+    _ps = _goi.get_package_status(_k)
+    _km = _ps["status"] in ("expired", "paused")
+    st.session_state["_khoa_mem"] = _km
+    from views import khoa_mem_ui as _kmu
+    _KHOA, _XEM = {"tong_ket", "tap_luyen", "cardio", "thuc_don", "lo_trinh"}, {"can_so_do", "thanh_qua", "tai_khoan"}
+
+    def _P(fn, title, icon, path, default=False):
+        if path == "tong_quan":
+            fn = _kmu.bao_trang(fn, _k, _ps, "chu")
+        elif _km and path in _KHOA:
+            fn, title = _kmu.bao_trang(fn, _k, _ps, "khoa"), f"{title} 🔒"
+        elif _km and path in _XEM:
+            fn = _kmu.bao_trang(fn, _k, _ps, "xem")
+        return st.Page(fn, title=title, icon=icon, url_path=path, default=default)
+    pages = [_P(V.trang_chu, "Hôm nay" if _cb else "Tổng quan", "🏠", "tong_quan", default=True)]
     if not _cb:
-        pages.append(st.Page(V.tong_ket, title="Tổng kết ngày", icon="📅", url_path="tong_ket"))
+        pages.append(_P(V.tong_ket, "Tổng kết ngày", "📅", "tong_ket"))
     if _cb:                                              # v2.7: giao diện cơ bản — chữ to, nút to
         st.markdown("<style>html{font-size:19px}.stButton button,[data-testid='stPageLink'] a{min-height:3.1rem;font-size:1.05rem}"
                     "[data-testid='stSidebarNavLink'] span{font-size:1.08rem}[data-testid='stHeaderActionElements']{display:none}"
                     "[data-testid='stPageLink'] a{border:1.5px solid #C8A24A;border-radius:12px;background:#FFF8E6;justify-content:center}"
                     "[data-testid='stPageLink'] p{font-weight:800}</style>", unsafe_allow_html=True)
-    pages += [p for p, on in ((st.Page(V.tap, title="Tập luyện", icon="🏋️", url_path="tap_luyen"), _tr["tap"]),
-                              (st.Page(V.cardio, title="Cardio", icon="🏃", url_path="cardio"), _tr["cardio"]),
-                              (st.Page(V.an, title="Thực đơn", icon="🍽", url_path="thuc_don"), _tr["an"]),
-                              (st.Page(V.lo_trinh, title="Lộ trình", icon="🗺", url_path="lo_trinh"), _tr["lo_trinh"]),
-                              (st.Page(V.tien_do, title="Cân & số đo", icon="📈", url_path="can_so_do"), _tr["tien_do"]),
-                              (st.Page(V.thanh_qua, title="Thành quả", icon="🏆", url_path="thanh_qua"), _tr["thanh_qua"])) if on]
-    pages.append(st.Page(V.tai_khoan, title="Hồ sơ", icon="👤", url_path="tai_khoan"))
+    pages += [_P(*a_) for a_, on in (((V.tap, "Tập luyện", "🏋️", "tap_luyen"), _tr["tap"]),
+                                     ((V.cardio, "Cardio", "🏃", "cardio"), _tr["cardio"]),
+                                     ((V.an, "Thực đơn", "🍽", "thuc_don"), _tr["an"]),
+                                     ((V.lo_trinh, "Lộ trình", "🗺", "lo_trinh"), _tr["lo_trinh"]),
+                                     ((V.tien_do, "Cân & số đo", "📈", "can_so_do"), _tr["tien_do"]),
+                                     ((V.thanh_qua, "Thành quả", "🏆", "thanh_qua"), _tr["thanh_qua"])) if on]
+    pages.append(_P(V.tai_khoan, "Hồ sơ", "👤", "tai_khoan"))
     st.session_state["_trang_khach"] = pages[1:]          # v2.3: nút đi tới các trang ở Tổng quan
 
 st.logo(str(ROOT / "assets" / "app" / "logo_sidebar.png"), size="large", icon_image=str(ROOT / "assets" / "app" / "logo_icon.png"))

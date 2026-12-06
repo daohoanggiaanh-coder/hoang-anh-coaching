@@ -130,7 +130,14 @@ def phan_loai(k: dict, hom: date | None = None, H: dict | None = None) -> dict:
                             f"cardio tuần này còn thiếu {tw['con']} phút — mình chia đều mấy ngày còn lại nhé"))
     except Exception:  # noqa: BLE001
         pass
-    # ---- gói
+    # ---- gói (v5.0: trạng thái khoá mềm theo 3 trường hạn gói)
+    from core import goi as _g
+    ps = _g.get_package_status(k, hom)
+    if ps["status"] in ("expired", "grace", "paused", "expiring_soon"):
+        ten_ = _g.nhan_goi(ps)[0]
+        (vang if ps["status"] in ("expiring_soon", "paused") else do).append(
+            _ld("khoa_mem", f"Hạn gói: {ten_}" + (" — khách đang bị khoá mềm" if ps["status"] == "expired" else ""),
+                f"gói đồng hành sắp hết — nhắn {toi_} để gia hạn, giữ nhịp tiến bộ nhé" if ps["status"] == "expiring_soon" else ""))
     rd = radar(k, hom, H)
     if rd:
         (do if rd["muc"] == "do" else vang).append(_ld("gia_han", f"Sắp hết gói: {rd['mo_ta']} — gửi báo cáo hành trình + đề xuất giai đoạn tiếp"))

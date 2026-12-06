@@ -23,7 +23,8 @@ FIELDS = ["ma", "ho_ten", "sdt", "ten_zalo", "goi_khach", "xung_toi", "dia_diem"
           "khung_gio", "cong_viec", "giac_ngu", "ly_do", "benh_nen", "thuoc", "lh_ten", "lh_quan_he", "lh_sdt", "can_mong_muon",
           "ngay_ket_thuc", "thanh_toan", "bao_luu", "cho_vao", "trinh_do", "giao_dien",
           "phong_tap", "ma_atlas", "inbody_ky",
-          "goi_ls"]                                                                             # v3.5: các gói đã mua trước gói hiện tại                                  # v2.2: gói · công nợ · bảo lưu · khoá                                                                              # v1.3: mục khách được thấy / dùng
+          "goi_ls",
+          "ngay_het_han", "so_buoi_con_lai", "trang_thai_goi"]                                # v5.0: hạn gói + khoá mềm                                                                             # v3.5: các gói đã mua trước gói hiện tại                                  # v2.2: gói · công nợ · bảo lưu · khoá                                                                              # v1.3: mục khách được thấy / dùng
 PHONG_TAP = ["Atlas", "Gold Gym", "Online"]            # v2.9: 3 nơi anh Hoàng Anh đang dạy (thêm phòng khác ở ô ➕)
 MAU_PHONG = {"Atlas": "#A3803C", "Gold Gym": "#B8860B", "Online": "#3E6E9E"}
 LOAI_GOI = {"buoi": "buổi", "tuan": "tuần", "thang": "tháng"}

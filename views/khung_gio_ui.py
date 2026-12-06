@@ -114,7 +114,8 @@ def hien(k: dict, q: dict, t: dict, hom: date) -> set[str]:
             c = cd.cai_dat(k["ma"])
             tg = cd.buoc_khach(k, c)
             bc = cd.buoc_logs(k["ma"]).get(hom) or 0
-            o.append(_o("👣", f"Bước chân: {bc:,}/{tg:,}".replace(",", "."), "Đi bộ 10 phút sau bữa trưa ≈ 1.000 bước — bấm để nhập",
+            o.append(_o("👣", f"Bước chân: {bc:,}/{tg:,}".replace(",", "."), ("Đi bộ 10 phút sau bữa trưa ≈ 1.000 bước — bấm để nhập" if now.hour < 15
+                         else "Đi bộ 15 phút sau giờ làm / buổi tối ≈ 1.500 bước — bấm để nhập"),
                         "cardio", bar=bc / tg if tg else 0))
     elif kh == "toi":
         tieu = f"🌆 Buổi tối của {E(ten)}"

@@ -111,7 +111,7 @@ def ve(d: dict) -> bytes:
         return (f"{x:g}" if abs(x - round(x)) > 1e-9 else f"{x:.0f}").replace(".", ",") + dv
 
     try:
-        logo = Image.open(config.ROOT / "assets" / "app" / "icon-512.png").convert("RGBA").resize((96, 96))
+        logo = Image.open(config.ROOT / "assets" / "app" / "logo-512-bo.png").convert("RGBA").resize((96, 96))
         im.paste(logo, (M, 58), logo)
     except Exception:  # noqa: BLE001
         pass

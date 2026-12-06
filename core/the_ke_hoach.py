@@ -133,7 +133,7 @@ def ve(d: dict) -> bytes:
 
     # ---- đầu trang
     try:
-        logo = Image.open(config.ROOT / "assets" / "app" / "icon-512.png").convert("RGBA").resize((96, 96))
+        logo = Image.open(config.ROOT / "assets" / "app" / "logo-512-bo.png").convert("RGBA").resize((96, 96))
         im.paste(logo, (M, 58), logo)
     except Exception:  # noqa: BLE001
         pass

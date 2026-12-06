@@ -11,12 +11,13 @@ from pathlib import Path
 import streamlit as st
 import streamlit.components.v1 as components
 
-RAW = "https://raw.githubusercontent.com/daohoanggiaanh-coder/hoang-anh-coaching/main/assets/app/"
+RAW = "/app/static/"                       # v4.9.3: phục vụ nội bộ (đúng kiểu MIME), thay raw.githubusercontent.com
+VER = "?v=493"                             # đổi khi thay logo → điện thoại / trình duyệt tải icon mới
 APP = Path(__file__).resolve().parent.parent / "assets" / "app"
 
 _JS = """<script>
 (function(){
- var R=%r;
+ var R=%r, V=%r;
  function chen(d){ try{
    if(!d||!d.head||d.getElementById('hac-pwa'))return;
    d.querySelectorAll('link[rel="apple-touch-icon"],link[rel="manifest"],meta[name="apple-mobile-web-app-title"]').forEach(function(e){e.remove();});
@@ -25,10 +26,11 @@ _JS = """<script>
    add('meta',{name:'mobile-web-app-capable',content:'yes'});
    add('meta',{name:'apple-mobile-web-app-title',content:'HA Coaching'});
    add('meta',{name:'apple-mobile-web-app-status-bar-style',content:'black-translucent'});
-   add('meta',{name:'theme-color',content:'#14120F'});
-   add('link',{rel:'apple-touch-icon',sizes:'180x180',href:R+'apple-touch-icon.png'});
-   add('link',{rel:'manifest',href:R+'manifest.json',crossorigin:'anonymous'});
-   d.querySelectorAll('link[rel*="icon"]:not([rel="apple-touch-icon"])').forEach(function(l){l.href=R+'icon-192.png';});
+   add('meta',{name:'theme-color',content:'#111111'});
+   add('link',{rel:'apple-touch-icon',sizes:'180x180',href:R+'apple-touch-icon.png'+V});
+   add('link',{rel:'manifest',href:R+'manifest.json'+V});
+   d.querySelectorAll('link[rel*="icon"]:not([rel="apple-touch-icon"])').forEach(function(l){l.href=R+'favicon.png'+V;});
+   if(!d.querySelector('link[rel="icon"]'))add('link',{rel:'icon',type:'image/png',href:R+'favicon.png'+V});
    d.title='Hoàng Anh Coaching';
  }catch(e){} }
  try{chen(window.parent.document);}catch(e){}
@@ -85,10 +87,10 @@ setTimeout(ap,3500);setInterval(ap,2000);})();"""
 def chen_icon():
     if st.session_state.get("_pwa"):
         return
-    components.html(_JS % (RAW, json.dumps(NEN_JS)), height=0)
+    components.html(_JS % (RAW, VER, json.dumps(NEN_JS)), height=0)
     st.session_state["_pwa"] = True
 
 
 def logo_b64() -> str:
-    p = APP / "icon-512.png"
+    p = APP / "logo_icon.png"
     return base64.b64encode(p.read_bytes()).decode() if p.exists() else ""

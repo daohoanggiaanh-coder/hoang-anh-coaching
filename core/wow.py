@@ -327,7 +327,7 @@ def the_buoi_png(ten_khach: str, buoi: str, ngay: date, bai: list[dict], prs: li
         w = d.textlength(s, font=font)
         d.text(((W - w) / 2, y), s, font=font, fill=col)
     try:
-        logo = Image.open(config.ROOT / "assets" / "app" / "icon-512.png").convert("RGBA").resize((150, 150))
+        logo = Image.open(config.ROOT / "assets" / "app" / "logo-512-bo.png").convert("RGBA").resize((150, 150))
         im.paste(logo, ((W - 150) // 2, 110), logo)
     except Exception:  # noqa: BLE001
         pass

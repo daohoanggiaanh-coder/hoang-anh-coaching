@@ -16,7 +16,8 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
-A, OUT = ROOT / "assets", ROOT / "assets" / "app"
+A, OUT, STATIC = ROOT / "assets", ROOT / "assets" / "app", ROOT / "static"
+V = "493"                                                       # đổi số này mỗi lần thay logo → ép điện thoại tải icon mới
 NEN, VIEN, NGA, VANG = "#111111", "#3D331E", "#F5F2EB", "#C8A458"
 
 LOGO_PHANG = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
@@ -37,18 +38,24 @@ def _tim(mau: str) -> Path | None:
     return ds[0] if ds else None
 
 
-def _svg_png(svg: bytes, w: int, h: int | None = None) -> Image.Image:
+def _svg_png(svg: bytes, w: int | None, h: int | None = None) -> Image.Image:
     import cairosvg
-    kw = {"output_width": w} | ({"output_height": h} if h else {})
+    kw = ({"output_width": w} if w else {}) | ({"output_height": h} if h else {})
     return Image.open(io.BytesIO(cairosvg.svg2png(bytestring=svg, **kw))).convert("RGBA")
 
 
 def _nen(im: Image.Image, size: int) -> Image.Image:
-    """Ảnh vuông không trong suốt (iOS tô đen chỗ trong suốt) — đặt lên nền #111111."""
+    """Ảnh vuông ĐẶC #111111, không bo góc (iPhone / Android tự bo) — logo giữ nguyên, chỗ trong suốt thành nền đặc."""
     bg = Image.new("RGB", (size, size), NEN)
     x = im.resize((size, size), Image.LANCZOS)
     bg.paste(x, (0, 0), x)
     return bg
+
+
+def _vuong(svg_bo: str) -> str:
+    """Bản logo vuông đặc (bỏ bo góc + viền) cho icon điện thoại."""
+    return (svg_bo.replace('rx="112"', 'rx="0"')
+            .replace(f'<rect x="8" y="8" width="496" height="496" rx="105" fill="none" stroke="{VIEN}" stroke-width="6"/>', ""))
 
 
 def _wordmark(icon: Image.Image, chu: str, phu: str) -> Image.Image:
@@ -68,26 +75,51 @@ def _wordmark(icon: Image.Image, chu: str, phu: str) -> Image.Image:
 
 
 def main() -> None:
+    import json
+    import shutil
     p512, lockup, icon_svg = _tim("*_512.png"), _tim("*_lockup.svg"), _tim("*_icon.svg")
     if p512:
         icon = Image.open(p512).convert("RGBA").resize((512, 512), Image.LANCZOS)
+        vuong = _nen(icon, 512)
     elif icon_svg:
         icon = _svg_png(icon_svg.read_bytes(), 512)
+        vuong = _nen(icon, 512)
     else:
         icon = _svg_png(LOGO_PHANG.encode(), 512)
+        vuong = _svg_png(_vuong(LOGO_PHANG).encode(), 512).convert("RGB")
         (OUT / "logo.svg").write_text(LOGO_PHANG, encoding="utf-8")
-    icon.save(OUT / "icon-512.png", optimize=True)
-    _nen(icon, 512).save(OUT / "icon-512-sq.png", optimize=True)
-    icon.resize((192, 192), Image.LANCZOS).save(OUT / "icon-192.png", optimize=True)
-    _nen(icon, 180).save(OUT / "apple-touch-icon.png", optimize=True)
-    icon.resize((64, 64), Image.LANCZOS).save(OUT / "favicon.png", optimize=True)
-    if lockup:                                                # lockup có sẵn chữ → dùng nguyên cho nền tối
-        wm = _svg_png(lockup.read_bytes(), 1290)
-        wm.save(OUT / "wordmark-dark.png", optimize=True)
+    # ---- trong web (nền trong suốt, giữ bo góc của logo)
+    icon.save(OUT / "logo-512-bo.png", optimize=True)                       # ảnh / PDF xuất cho khách
+    icon.resize((256, 256), Image.LANCZOS).save(OUT / "logo_icon.png", optimize=True)   # st.logo icon_image + đăng nhập + loading
+    icon.resize((64, 64), Image.LANCZOS).save(OUT / "favicon.png", optimize=True)       # page_icon + favicon tab
+    if lockup:
+        wm = _svg_png(lockup.read_bytes(), None, 256)
         (OUT / "lockup.svg").write_bytes(lockup.read_bytes())
     else:
-        _wordmark(icon, NGA, VANG).save(OUT / "wordmark-dark.png", optimize=True)
+        wm = _wordmark(icon, NGA, VANG)
+    if wm.height != 256:
+        wm = wm.resize((round(wm.width * 256 / wm.height), 256), Image.LANCZOS)
+    wm.save(OUT / "logo_sidebar.png", optimize=True)                        # st.logo (Sidebar) — cao 256 = 128 @2x
+    wm.save(OUT / "wordmark-dark.png", optimize=True)
     _wordmark(icon, NEN, "#8A6E2F").save(OUT / "wordmark-light.png", optimize=True)
+    # ---- icon điện thoại: vuông ĐẶC #111111, không bo góc
+    vuong.save(OUT / "icon-512.png", optimize=True)
+    vuong.save(OUT / "icon-512-sq.png", optimize=True)
+    vuong.resize((192, 192), Image.LANCZOS).save(OUT / "icon-192.png", optimize=True)
+    vuong.resize((180, 180), Image.LANCZOS).save(OUT / "apple-touch-icon.png", optimize=True)
+    # ---- static/ (Streamlit phục vụ ở /app/static/… đúng kiểu MIME) + manifest phá cache
+    STATIC.mkdir(exist_ok=True)
+    for f in ("apple-touch-icon.png", "icon-192.png", "icon-512.png", "favicon.png", "logo_icon.png"):
+        shutil.copyfile(OUT / f, STATIC / f)
+    base = "https://hoang-anh-coaching.streamlit.app/app/static/"
+    man = {"name": "Hoàng Anh Coaching", "short_name": "HA Coaching",
+           "description": "Giáo án, thực đơn, cardio và tiến độ — riêng cho khách của HLV Hoàng Anh",
+           "id": "/", "start_url": "https://hoang-anh-coaching.streamlit.app/", "scope": "https://hoang-anh-coaching.streamlit.app/",
+           "display": "standalone", "background_color": NEN, "theme_color": NEN,
+           "icons": [{"src": f"{base}icon-192.png?v={V}", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+                     {"src": f"{base}icon-512.png?v={V}", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}]}
+    for d in (OUT, STATIC):
+        (d / "manifest.json").write_text(json.dumps(man, ensure_ascii=False, indent=2), encoding="utf-8")
     print("Nguồn:", p512 or icon_svg or "logo HA phẳng dựng sẵn", "|", lockup or "wordmark dựng từ icon + chữ")
 
 

@@ -1,0 +1,25 @@
+{
+  "name": "Hoàng Anh Coaching",
+  "short_name": "HA Coaching",
+  "description": "Giáo án, thực đơn, cardio và tiến độ — riêng cho khách của HLV Hoàng Anh",
+  "id": "/",
+  "start_url": "https://hoang-anh-coaching.streamlit.app/",
+  "scope": "https://hoang-anh-coaching.streamlit.app/",
+  "display": "standalone",
+  "background_color": "#111111",
+  "theme_color": "#111111",
+  "icons": [
+    {
+      "src": "https://hoang-anh-coaching.streamlit.app/app/static/icon-192.png?v=493",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://hoang-anh-coaching.streamlit.app/app/static/icon-512.png?v=493",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -5,8 +5,8 @@ from pathlib import Path
 import streamlit as st
 
 ROOT = Path(__file__).parent
-st.set_page_config(page_title="Hoàng Anh Coaching", page_icon=str(ROOT / "assets" / "app" / "icon-512.png")
-                   if (ROOT / "assets" / "app" / "icon-512.png").exists() else "💪", layout="wide")
+st.set_page_config(page_title="Hoàng Anh Coaching", page_icon=str(ROOT / "assets" / "app" / "favicon.png")
+                   if (ROOT / "assets" / "app" / "favicon.png").exists() else "💪", layout="wide")
 
 def _fresh_core():
     """Streamlit Cloud sau mỗi lần đẩy bản mới đôi khi nạp lại trang (views) nhưng giữ module core.* cũ → AttributeError.
@@ -154,7 +154,7 @@ else:
     pages.append(st.Page(V.tai_khoan, title="Hồ sơ", icon="👤", url_path="tai_khoan"))
     st.session_state["_trang_khach"] = pages[1:]          # v2.3: nút đi tới các trang ở Tổng quan
 
-st.logo(str(ROOT / "assets" / "app" / "wordmark-dark.png"), size="large", icon_image=str(ROOT / "assets" / "app" / "icon-192.png"))
+st.logo(str(ROOT / "assets" / "app" / "logo_sidebar.png"), size="large", icon_image=str(ROOT / "assets" / "app" / "logo_icon.png"))
 def _the_nguoi(uri: str, nhan: str, ten: str, phu: str = "") -> str:
     from core import hinh as _h
     return (f"<div style='display:flex;gap:10px;align-items:center;margin:2px 0 12px'>{_h.the_avatar(uri, ten, 44)}"

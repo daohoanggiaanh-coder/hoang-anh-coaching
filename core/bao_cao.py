@@ -64,7 +64,7 @@ class Doc:
         c = self.c
         c.setFillColor(PAPER)
         c.rect(0, 0, W, H, stroke=0, fill=1)
-        logo = _img("icon-512.png")
+        logo = _img("logo-512-bo.png")
         if logo:
             c.drawImage(logo, M, H - 62, width=34, height=34, mask="auto", preserveAspectRatio=True)
         c.setFillColor(INK)

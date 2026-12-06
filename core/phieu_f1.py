@@ -32,7 +32,7 @@ class _Phieu:
         if self.page:
             c.showPage()
         self.page += 1
-        logo = _img("icon-512.png")
+        logo = _img("logo-512-bo.png")
         if first:
             if logo:
                 c.drawImage(logo, M, H - 112, width=66, height=73, mask="auto", preserveAspectRatio=True)

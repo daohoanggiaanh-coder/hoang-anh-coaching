@@ -9,6 +9,7 @@ from datetime import date, datetime, timedelta
 from core import db
 
 THU = ["Thứ 2", "Thứ 3", "Thứ 4", "Thứ 5", "Thứ 6", "Thứ 7", "Chủ nhật"]
+THU_NGAN = ["T2", "T3", "T4", "T5", "T6", "T7", "CN"]          # v4.9.3: nút / thẻ hẹp trên điện thoại
 TRANG_THAI = ["Đang tập", "Tạm dừng", "Ngưng tập"]
 HINH_THUC = ["Trực tiếp", "Online", "Kết hợp"]
 FIELDS = ["ma", "ho_ten", "sdt", "ten_zalo", "goi_khach", "xung_toi", "dia_diem", "goi_buoi", "da_tap_truoc", "gia",

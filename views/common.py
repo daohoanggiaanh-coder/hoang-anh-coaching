@@ -373,7 +373,7 @@ def dinh_duong(k: dict, vai: str, nguoi: str, q: dict | None = None):
                 T[x] = st.container() if x == chon else st.container(key=f"dd_an_{x}_{k['ma']}_{vai}")
     with T["hom"]:
         a, b = st.columns([2, 1])
-        thu = a.segmented_control("Ngày", list(range(7)), default=hom.weekday(), format_func=lambda i: store.THU[i].replace("Thứ ", "T"),
+        thu = a.segmented_control("Ngày", list(range(7)), default=hom.weekday(), format_func=lambda i: store.THU_NGAN[i],
                                   key=f"dd_thu_{k['ma']}_{vai}")
         thu = hom.weekday() if thu is None else thu
         la_tap = b.toggle("Ngày có tập", value=thu in tap_set, key=f"dd_tap_{k['ma']}_{vai}_{thu}")
@@ -450,7 +450,7 @@ def dinh_duong(k: dict, vai: str, nguoi: str, q: dict | None = None):
     with T["tuan"]:
         tuan = dd.thuc_don_tuan(h, kq, k["ma"], bo)
         st.markdown('<div class="dd-week">' + "".join(
-            f'<div class="dd-wd{" t" if d["tap"] else ""}"><small>{store.THU[d["thu"]].replace("Thứ ", "T").upper()}</small>'
+            f'<div class="dd-wd{" t" if d["tap"] else ""}"><small>{store.THU_NGAN[d["thu"]]}</small>'
             f'<b>{sum(b_["thuc"]["kcal"] for b_ in d["bua"]):,.0f}</b><i>kcal · {"tập" if d["tap"] else "nghỉ"}</i>'
             f'<i><br>Đ {sum(b_["thuc"]["p"] for b_ in d["bua"]):.0f} g</i></div>'.replace(",", ".") for d in tuan) + "</div>",
             unsafe_allow_html=True)

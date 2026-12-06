@@ -97,7 +97,7 @@ def _the_tuan(w: dict) -> str:
         bu = f'<div class="b">+{d["bu"]} phút bù</div>' if d["bu"] > 0 else (f'<div class="b" style="color:#2E7D4F">{d["bu"]} phút (đã làm dư)</div>'
                                                                             if d["bu"] < 0 else "")
         trang = "✅" if tg and d["lam"] >= tg else ("⚠️" if d["qua"] and tg else "")
-        out += (f'<div class="cd-d {cls}"><small>{store.THU[d["thu"]].replace("Thứ ", "T").upper()} · {d["ngay"]:%d/%m}'
+        out += (f'<div class="cd-d {cls}"><small>{store.THU_NGAN[d["thu"]]} · {d["ngay"]:%d/%m}'
                 f'{" · HÔM NAY" if d["hom_nay"] else ""}</small>'
                 f'<div class="p">{ic} {ten}</div>'
                 + (f'<div class="t">{d["lam"]}<i> / {tg} phút</i> {trang}</div>{bu}<div class="p">{E(_thong_so(d))}</div>'
@@ -245,7 +245,7 @@ def trang(k: dict, vai: str, nguoi: str, q: dict | None = None):
     elif not c["_co"]:
         st.info("HLV chưa đặt target cardio riêng — tạm theo mức chung bên dưới.")
     lui = st.segmented_control("Tuần", [0, 1, 2, 3], default=0, key=f"cd_tuan_{ma}_{vai}",
-                               format_func=lambda i: "Tuần này" if i == 0 else f"{i} tuần trước") or 0
+                               format_func=lambda i: "Tuần này" if i == 0 else f"−{i} tuần") or 0
     w = cd.tuan(c, tap, L, hom, kg, cd.dau_tuan(hom) - timedelta(weeks=lui))     # tuần đã qua: đủ 7 ngày, không bù
     st.markdown(
         f'<div class="cd-hero"><div class="k">CARDIO · {w["tu"]:%d/%m} – {w["den"]:%d/%m}</div>'

@@ -136,11 +136,24 @@ def trang(k: dict, vai: str, nguoi: str):
         if V["khong_ro"]:
             st.caption("Bài chưa nhận ra nhóm cơ (không tính): " + ", ".join(f"{t} ({n})" for t, n in V["khong_ro"].items()))
     bang = [r for r in rows if r["tt"] != "na"]
-    st.dataframe(pd.DataFrame([{
+    # v4.9.3: bảng gọn 4 cột (Nhóm cơ | Hiệp | Mức | Đích) — vừa 390px, không cắt chữ; bảng đủ cột để trong mục mở rộng
+    hang = "".join(
+        f'<tr><td>{"⭐ " if r["uu_tien"] else ""}{E(r["ten"])}</td><td class="n">{r["hiep"]:g}</td>'
+        f'<td><span class="vg-m" style="background:{vo.TRANG_THAI[r["tt"]][1]}">{E(vo.TRANG_THAI[r["tt"]][0])}</span></td>'
+        f'<td class="n">≥ {r["can"]:g}</td></tr>' for r in bang)
+    st.markdown('<style>.vg-t{width:100%;border-collapse:collapse;font-size:.86rem}.vg-t th{text-align:left;font-size:.72rem;'
+                'letter-spacing:.06em;color:#8b8577;padding:6px 6px;border-bottom:1px solid #E6DCC6}.vg-t td{padding:7px 6px;'
+                'border-bottom:1px solid #F0E9DA}.vg-t .n{text-align:right;font-weight:800;white-space:nowrap}.vg-t th.n{text-align:right}'
+                '.vg-m{color:#fff;border-radius:99px;padding:1px 8px;font-size:.74rem;font-weight:700;white-space:nowrap}'
+                'html[data-hac-theme=dark] .vg-t td,html[data-hac-theme=dark] .vg-t th{border-color:#332E25}</style>'
+                f'<table class="vg-t"><tr><th>NHÓM CƠ</th><th class="n">HIỆP</th><th>MỨC</th><th class="n">ĐÍCH</th></tr>{hang}</table>',
+                unsafe_allow_html=True)
+    with st.expander("Bảng đầy đủ các mốc (duy trì · tối thiểu hiệu quả · vùng tốt · trần)"):
+        st.dataframe(pd.DataFrame([{
         "Nhóm cơ": ("⭐ " if r["uu_tien"] else "") + r["ten"], "Hiệp / tuần": r["hiep"], "Trạng thái": vo.TRANG_THAI[r["tt"]][0],
         "Cần đạt": f"≥ {r['can']:g}", "Duy trì": f"{r['moc'][0]:g}", "Tối thiểu hiệu quả": f"{r['moc'][1]:g}",
         "Vùng tốt": f"{r['moc'][1]:g}–{r['moc'][2]:g}", "Trần": f"{r['moc'][3]:g}"} for r in bang]),
-        hide_index=True, use_container_width=True, height=35 * (len(bang) + 1) + 3)
+            hide_index=True, use_container_width=True, height=35 * (len(bang) + 1) + 3)
     if hlv:
         with st.expander("📚 Kiến thức volume cho HLV — mốc theo trình độ, nhóm cơ, mục tiêu"):
             kien_thuc()

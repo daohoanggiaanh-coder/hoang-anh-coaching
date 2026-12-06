@@ -59,12 +59,12 @@ _JS = """<script>
    "if(a)setTimeout(dong,180);},true);})();";
    P3.head.appendChild(s3);} }catch(e){}
  try{chen(window.top.document);}catch(e){}
- // v4.8: ẩn thanh Fork / GitHub (trong app) và 2 huy hiệu Streamlit góc dưới (khung ngoài, cùng tên miền) — khách thấy giao diện sạch
+ // v4.8: ẩn thanh Fork / GitHub (trong app) và huy hiệu Streamlit góc dưới.
+ // v4.9.5: CHỈ ẩn đúng phần tử huy hiệu — bản cũ dùng div:has(> a…) đã ẩn nhầm cả khung chứa app → trang trắng trên điện thoại
  function an(d,id,css){try{if(d&&!d.getElementById(id)){var st=d.createElement('style');st.id=id;st.textContent=css;d.head.appendChild(st);}}catch(e){}}
  an(window.parent.document,'hac-an-tb','[data-testid=stToolbarActions],.stAppDeployButton,#MainMenu,[data-testid=stMainMenu],[data-testid=stStatusWidget]{display:none!important}'+
    '[data-testid=stExpandSidebarButton],[data-testid=stSidebarCollapsedControl],[data-testid=stSidebarCollapsedControl] button{display:flex!important;visibility:visible!important;opacity:1!important}');
- try{an(window.top.document,'hac-an-bd','[class*=viewerBadge],[class*=profileContainer],[class*=profilePreview],a[href*="streamlit.io/cloud"],'+
-   'div:has(> a[href*="streamlit.io/cloud"]){display:none!important}');}catch(e){}
+ try{an(window.top.document,'hac-an-bd','[class*=viewerBadge_]{display:none!important}');}catch(e){}
 })();
 </script>"""
 

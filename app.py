@@ -99,7 +99,7 @@ if user["role"] == "coach":
         "📅 Hôm nay": [st.Page(V.lich, title="Lịch & nhắc tập", icon="📅", url_path="lich", default=True),
                       st.Page(V.tong_ket, title="Tổng kết ngày", icon="📝", url_path="tong_ket"),
                       st.Page(V.cham_soc, title="Chăm sóc khách", icon="✨", url_path="cham_soc"),
-                      st.Page(V.cam_ket, title="Cam kết khách", icon="🔥", url_path="cam_ket")],
+                      st.Page(V.cam_ket, title="Đèn giao thông khách", icon="🚦", url_path="cam_ket")],
         "👥 Khách hàng": [st.Page(V.khach, title="Khách & tài khoản", icon="👤", url_path="khach"),
                          st.Page(V.goi_buoi, title="Gói & buổi tập", icon="📦", url_path="goi_buoi"),
                          st.Page(V.thong_ke_buoi, title="Thống kê buổi tập", icon="📊", url_path="thong_ke_buoi"),

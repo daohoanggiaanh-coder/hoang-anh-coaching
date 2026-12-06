@@ -136,6 +136,9 @@ def lich():
     ui.hero(config.BRAND, f"{len(dang)} khách đang tập",
             f"{len([b for b in homnay if b['trang_thai'] != 'huy'])} buổi hôm nay · "
             f"{len([b for b in B if tuan0 <= b['ngay'] <= tuan0 + timedelta(days=6) and b['trang_thai'] != 'huy'])} buổi tuần này")
+    if dang:                                             # v4.9: đèn giao thông đầu ngày — bấm ô để mở bảng đầy đủ
+        from views import den_ui
+        den_ui.tom_tat(dang)
     _hang_cho(u)
     from core import inbody
     T = {k["ma"]: inbody.trang_thai(k, hom) for k in dang}
@@ -593,13 +596,17 @@ def ho_so():
 
 
 def cam_ket():
-    ui.hero("CAM KẾT KHÁCH", "Ai đang chăm, ai đang chững?", "Chuỗi lửa, điểm chăm chỉ tuần, việc hôm nay còn thiếu — xếp khách cần nhắc lên đầu.")
+    ui.hero("CAM KẾT KHÁCH", "Đèn giao thông đầu ngày", "3 phút nắm hết khách: ai cần nhắn ngay, ai cần chỉnh nhẹ, ai đang tốt để khen — "
+            "kèm tin Zalo soạn sẵn theo tính cách và báo cáo hành trình khi sắp hết gói.")
     from views import dong_luc_ui as DL
+    from views import den_ui
     DS = store.clients(ca_ngung=False)
     if not DS:
         st.info("Chưa có khách đang tập.")
         return
-    DL.bang_hlv(DS)
+    den_ui.bang(DS)
+    with st.expander("🔥 Bảng điểm giữ lửa chi tiết (chuỗi, điểm tuần, việc hôm nay còn thiếu)"):
+        DL.bang_hlv(DS)
     st.caption("Điểm tuần = trung bình % nhiệm vụ đã làm mỗi ngày. Có sẵn tin nhắc cho khách dưới 80 điểm — bấm biểu tượng sao chép để dán Zalo.")
 
 

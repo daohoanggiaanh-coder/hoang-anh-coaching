@@ -757,3 +757,19 @@ def test_v48_anh_ke_hoach_va_muc_tieu():
          "bo_sung": [{"ten": "Whey protein", "lieu": "1 muỗng"}], "nguyen_tac": T.NGUYEN_TAC["giam_mo"]}
     png = T.ve(d)
     assert png[:4] == b"\x89PNG" and len(png) > 20000
+
+
+def test_v49_den_tin_hanh_trinh():
+    from datetime import date
+    from core import den, hanh_trinh as HT
+    k = {"ma": "X1", "ho_ten": "Nguyễn Thị Lan", "goi_khach": "chị Lan", "xung_toi": "em"}
+    r = {"khen": [{"id": "pr", "hlv": "", "khach": "chị vừa phá kỷ lục Squat 40 kg × 8"}],
+         "ly_do": [{"id": "vang_mat", "hlv": "", "khach": "mấy hôm nay chị chưa báo cáo"}]}
+    for pc in ("ket_qua", "nhiet_tinh", "on_dinh", "phan_tich", None):
+        s = den.tin_zalo(k, r, pc)
+        assert s.startswith("Chị Lan ơi") and "phá kỷ lục" in s and "chưa báo cáo" in s and s.count("chị Lan") == 0
+    d = {"ten": "A", "ngay": date(2026, 12, 6), "phien_ban": "v4.9", "bat_dau": date(2026, 9, 1), "so_tuan": 14,
+         "can": (70.0, 66.5), "pbf": None, "eo": (85.0, 80.0), "smm": None, "buoi": 36, "tan": 52000, "so_pr": 9,
+         "suc_manh": [{"bai": "Squat", "pct": 30}], "chuoi": 12, "tuan_thu": 81, "tiep": HT.TIEP_THEO["giam_mo"],
+         "loi_hlv": "Đi tiếp 12 tuần nhé", "giam": True}
+    assert HT.ve(d)[:4] == b"\x89PNG"

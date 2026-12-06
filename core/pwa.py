@@ -18,6 +18,8 @@ APP = Path(__file__).resolve().parent.parent / "assets" / "app"
 _JS = """<script>
 (function(){
  var R=%r, V=%r;
+ // v4.9.3: Streamlit Cloud phục vụ static ở /~/+/app/static/ (đường /app/static/ ở khung ngoài trả về trang chờ, không phải file)
+ try{ if((window.parent.location.pathname||'').indexOf('/~/+')===0) R='/~/+'+R; }catch(e){}
  function chen(d){ try{
    if(!d||!d.head||d.getElementById('hac-pwa'))return;
    d.querySelectorAll('link[rel="apple-touch-icon"],link[rel="manifest"],meta[name="apple-mobile-web-app-title"]').forEach(function(e){e.remove();});

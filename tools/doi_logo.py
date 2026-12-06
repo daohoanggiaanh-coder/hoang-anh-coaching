@@ -111,7 +111,7 @@ def main() -> None:
     STATIC.mkdir(exist_ok=True)
     for f in ("apple-touch-icon.png", "icon-192.png", "icon-512.png", "favicon.png", "logo_icon.png"):
         shutil.copyfile(OUT / f, STATIC / f)
-    base = "https://hoang-anh-coaching.streamlit.app/app/static/"
+    base = "https://hoang-anh-coaching.streamlit.app/~/+/app/static/"   # Streamlit Cloud: static nằm dưới /~/+/
     man = {"name": "Hoàng Anh Coaching", "short_name": "HA Coaching",
            "description": "Giáo án, thực đơn, cardio và tiến độ — riêng cho khách của HLV Hoàng Anh",
            "id": "/", "start_url": "https://hoang-anh-coaching.streamlit.app/", "scope": "https://hoang-anh-coaching.streamlit.app/",

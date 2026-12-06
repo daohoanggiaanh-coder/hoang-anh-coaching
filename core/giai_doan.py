@@ -110,7 +110,7 @@ def cua_khach(k: dict, hom: date | None = None, hs: dict | None = None) -> dict:
     lich = store.lich_co_dinh(k)
     buoi = len(lich) or int(hs.get("buoi_tuan") or 3)
     c = cd.cai_dat(k["ma"])
-    buoc = cd.buoc_muc_tieu(c, mt_)
+    buoc = cd.buoc_khach(k, c)
     dam = float(hs.get("dam_g_kg") or dd.MUC_DAM.get(hs.get("muc_dam") or "cao", dd.MUC_DAM["cao"])["g"])
     nu = str(hs.get("gioi_tinh") or k.get("gioi_tinh") or "") == "Nữ"
     n = tong_tuan(k)

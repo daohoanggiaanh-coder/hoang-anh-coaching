@@ -84,7 +84,7 @@ def lay_du_lieu(k: dict, hom: date | None = None) -> dict | None:
         bs = [{"ten": x["ten"], "lieu": _gon_lieu(x.get("lieu", ""))} for x in dd.bo_sung(h, hs.get("bo_sung"), hs)][:4]
     except Exception:  # noqa: BLE001
         pass
-    buoc = cd.buoc_muc_tieu(c, h.muc_tieu)
+    buoc = cd.buoc_khach(k, c)
     return {
         "ten": k.get("ho_ten") or "", "ngay": hom, "phien_ban": config.VERSION,
         "muc_tieu": dd.MUC_TIEU.get(h.muc_tieu, ""), "muc_tieu_loai": h.muc_tieu,

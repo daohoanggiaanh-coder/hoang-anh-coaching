@@ -39,8 +39,13 @@ def buoc_khach(k: dict, c: dict | None = None, hs: dict | None = None) -> int:
     from core import muc_tieu as _mt
     from core import thong_tin as _tt
     c = c if c is not None else cai_dat(k["ma"])
-    hs = hs if hs is not None else db.latest("DinhDuong").get(f"hs|{k['ma']}", {})
-    return buoc_muc_tieu(c, hs.get("muc_tieu") or _tt.SANG_DD.get(_mt.loai(k), "giu"))
+    # v4.9.2: cùng thứ tự ưu tiên với thông số thực đơn (views.common.ho_so_dd) — hồ sơ khách ghi đè bản lưu riêng.
+    # Tham số hs bỏ qua có chủ đích: mỗi trang truyền 1 kiểu hs khác nhau từng làm lệch 8.000 / 9.000.
+    if k.get("muc_tieu_loai") or k.get("muc_tieu"):
+        mt_ = _tt.SANG_DD.get(_tt.muc_tieu(k), "giam_mo")
+    else:
+        mt_ = db.latest("DinhDuong").get(f"hs|{k['ma']}", {}).get("muc_tieu") or _tt.SANG_DD.get(_mt.loai(k), "giu")
+    return buoc_muc_tieu(c, mt_)
 
 
 def van_dong_tu_buoc(buoc: int) -> str:

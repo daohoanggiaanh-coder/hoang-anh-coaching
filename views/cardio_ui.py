@@ -66,7 +66,7 @@ def _form_target(k: dict, c: dict, tap: list[int], nguoi: str, hs: dict):
         off = b.multiselect("Thứ nghỉ hẳn (không cardio)", list(range(7)), default=[int(x) for x in c.get("ngay_off") or []],
                             format_func=lambda i: store.THU[i], key=f"cdo_{k['ma']}")
         a, b = st.columns(2)
-        buoc = a.number_input("👣 Bước chân / ngày", 2000, 25000, cd.buoc_muc_tieu(c, (hs or {}).get("muc_tieu")), step=500,
+        buoc = a.number_input("👣 Bước chân / ngày", 2000, 25000, cd.buoc_khach(k, c), step=500,
                               key=f"cdb_{k['ma']}", help="Mặc định theo mục tiêu: giảm mỡ 9.000 · recomp 8.000 · giữ 8.000 · tăng cơ 7.000")
         b.caption("Khách đang đi ít? Bắt đầu thấp hơn rồi tăng 1.000 bước mỗi 1–2 tuần — tăng đột ngột dễ bỏ cuộc.")
         ranh = st.toggle("Khách rảnh — cho phép dồn bù vượt mức tối đa", value=bool(c.get("ranh")), key=f"cdr_{k['ma']}")

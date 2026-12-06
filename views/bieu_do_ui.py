@@ -17,7 +17,10 @@ def _nhan(vals: list[float], fmt: str, toi_da: int = 14) -> list[str]:
         return [fmt.format(v) for v in vals]
     buoc = -(-n // toi_da)
     giu = {0, n - 1, vals.index(min(vals)), vals.index(max(vals))}
-    return [fmt.format(v) if (i % buoc == 0 or i in giu) else "" for i, v in enumerate(vals)]
+    chon = sorted({i for i in range(n) if i % buoc == 0} | giu)
+    # v4.9.2: bỏ nhãn cách quãng nằm quá sát điểm luôn giữ (đầu / cuối / thấp / cao) → không chồng chữ trên điện thoại
+    kq = [i for i in chon if i in giu or all(abs(i - g) >= max(2, buoc // 2 + 1) for g in giu)]
+    return [fmt.format(v) if i in kq else "" for i, v in enumerate(vals)]
 
 
 def vi_tri(y) -> list[str]:
@@ -30,7 +33,7 @@ def vi_tri(y) -> list[str]:
     return out
 
 
-def ve(k: dict, sd=None, cn=None, h: int = 520, key: str = "bd", so_nhan: int = 14):
+def ve(k: dict, sd=None, cn=None, h: int = 520, key: str = "bd", so_nhan: int = 7):
     D = td.chuoi_tien_do(k, sd, cn)
     can, co, mo, mu = D["can"], D["co"], D["mo"], D["mo_uoc"]
     if not can and not co and not mo and not mu:

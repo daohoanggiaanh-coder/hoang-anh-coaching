@@ -82,6 +82,7 @@ div[data-testid="stMetricValue"]{font-weight:800;letter-spacing:-.01em}
 .stTabs [data-testid="stTab"]:hover{border-color:#C8A24A!important;background:#FBF6EA!important}
 .stTabs [data-testid="stTab"][aria-selected="true"]{background:#1C1B19!important;border-color:#1C1B19!important;box-shadow:0 3px 10px rgba(0,0,0,.18)!important}
 .stTabs [data-testid="stTab"][aria-selected="true"] p{color:#E8C76A!important}
+@media(max-width:640px){.stTabs [role="tablist"]{gap:3px!important}.stTabs [data-testid="stTab"]{padding:7px 6px!important}.stTabs [data-testid="stTab"] p{font-size:.75rem!important;letter-spacing:-.01em}} /* v4.9.2: 4 tab 1 hàng trên điện thoại */
 /* v2.3: menu trang (trên cùng + thanh bên) thành nút */
 [data-testid="stTopNavLink"]{border:1.5px solid #E2D7BF!important;background:#F6F1E6!important;border-radius:12px!important;
   padding:6px 12px!important;margin:0 3px!important;box-shadow:0 2px 0 rgba(122,91,20,.10)}

@@ -100,9 +100,13 @@ def hien(k: dict, q: dict, t: dict, hom: date) -> set[str]:
     elif kh == "trua":
         tieu = f"🌤 Buổi chiều của {E(ten)}"
         nx = [b for b in bua if 10 <= _gio(b) < 17.5]
-        for b in nx[:2]:
+        # v4.9.2: tô vàng bữa ĐANG tới / vừa tới (trong 45 phút qua) theo giờ hiện tại, không cố định bữa đầu tiên
+        gio_ = now.hour + now.minute / 60
+        i0 = next((i for i, b in enumerate(nx) if _gio(b) >= gio_ - 0.75), max(len(nx) - 1, 0))
+        ds_ = nx[i0:i0 + 2] if i0 < len(nx) else nx[-2:]
+        for b in ds_:
             vt = " · trước tập" if b.get("vai") == "truoc" else ""
-            o.append(_o("🍱", f"{b.get('ten', 'Bữa')}{vt} · {b.get('gio', '')}", _mon(b), "thuc_don", b is nx[0]))
+            o.append(_o("🍱", f"{b.get('ten', 'Bữa')}{vt} · {b.get('gio', '')}", _mon(b), "thuc_don", b is ds_[0]))
         nuoc = round(2.2 * max(0, min(now.hour - 6, 15)) / 15, 1)
         o.append(_o("💧", f"Nước: tới giờ này ~{nuoc:g} L".replace(".", ","), "Đặt chai nước trên bàn — mỗi giờ vài ngụm", None,
                     bar=nuoc / 2.2))

@@ -59,12 +59,45 @@ def gallery(ds: list[dict]):
         return
     import json as _json
     khoa = _json.dumps([{k: v for k, v in t.items() if not str(k).startswith("_")} for t in ds], ensure_ascii=False, sort_keys=True, default=str)
-    with st.spinner("Đang tải ảnh thành quả…"):
-        html = _gallery_html(khoa)
+    # v4.9.2: dựng ở luồng nền, chờ tối đa 7 giây — quá thì báo gọn + nút xem lại (luồng nền vẫn tải tiếp vào bộ nhớ đệm)
+    html = _GAL.get(khoa)
+    if html is None:
+        fut = _DANG.get(khoa)
+        if fut is None or (fut.done() and fut.exception() is not None):
+            fut = _DANG[khoa] = _POOL.submit(_dung_gallery, khoa)
+        try:
+            with st.spinner("Đang tải ảnh thành quả…"):
+                html = fut.result(timeout=7)
+        except _cf.TimeoutError:
+            st.info("📸 Ảnh thành quả đang tải nền (lần đầu sau khi web nghỉ thường mất 15–30 giây). Bấm **Xem lại** sau ít giây.")
+            if st.button("🔄 Xem lại", key="tq_lai"):
+                st.rerun()
+            return
+        except Exception:  # noqa: BLE001
+            _DANG.pop(khoa, None)
+            st.warning("Chưa tải được ảnh thành quả lúc này — thử lại sau ít phút.")
+            return
+    if not html or html == '<div class="tq-grid"></div>':
+        st.caption("Chưa có ảnh thành quả nào hiển thị được.")
+        return
     st.markdown(html, unsafe_allow_html=True)
 
 
-@st.cache_data(ttl=6 * 3600, max_entries=8, show_spinner=False)
+import concurrent.futures as _cf  # noqa: E402
+
+_POOL = _cf.ThreadPoolExecutor(max_workers=2)
+_DANG: dict = {}
+_GAL: dict = {}
+
+
+def _dung_gallery(khoa: str) -> str:
+    html = _gallery_html(khoa)
+    _GAL[khoa] = html
+    if len(_GAL) > 8:
+        _GAL.pop(next(iter(_GAL)))
+    return html
+
+
 def _gallery_html(khoa: str) -> str:
     """v4.6: dựng 1 lần, dùng chung cho mọi khách (trước đây mỗi lần mở trang tải lại từng ảnh → treo > 30 giây).
     Tải tất cả ảnh trong 1 lượt, nén nhỏ; HLV sửa thành quả → nội dung đổi → tự dựng lại."""

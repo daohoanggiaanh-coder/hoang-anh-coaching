@@ -232,24 +232,24 @@ def tien_do():
     ui.hero("TIẾN ĐỘ", "Cân · số đo · ảnh", "Cân mỗi sáng · đo vòng mỗi thứ Hai · chụp ảnh mỗi 4 tuần — đủ 3 thứ này HLV mới thấy rõ bạn đang tiến bộ.")
     from views import tien_do_ui
     CAN, SD = td.can_ngay(ma), td.so_do(ma)
-    tabs = [x for x, on in (("🧬 Chỉ số cơ thể", q["so_do"]), ("⚖️ Cân hằng ngày", q["can"]), ("📏 Số đo hằng tuần", q["so_do"]),
+    tabs = [x for x, on in (("🧬 Chỉ số", q["so_do"]), ("⚖️ Cân ngày", q["can"]), ("📏 Số đo tuần", q["so_do"]),
                             ("📸 Ảnh 4 tuần", q["so_do"])) if on]
     if not tabs:
         return
     T = dict(zip(tabs, st.tabs(tabs)))
-    if "⚖️ Cân hằng ngày" in T:
-        with T["⚖️ Cân hằng ngày"]:
+    if "⚖️ Cân ngày" in T:
+        with T["⚖️ Cân ngày"]:
             C.nhap_can(k, k["ho_ten"], CAN, "kh")
             C.bieu_do_can(k, CAN)
     if not q["so_do"]:
         return
-    with T["🧬 Chỉ số cơ thể"]:
+    with T["🧬 Chỉ số"]:
         from views import chi_so_ui
         chi_so_ui.hien(k, "khach")
     with T["📸 Ảnh 4 tuần"]:
         tien_do_ui.nhap_anh(k, k["ho_ten"])
         _anh_khach(ma)
-    with T["📏 Số đo hằng tuần"]:
+    with T["📏 Số đo tuần"]:
         tien_do_ui.nhap_so_do(k, k["ho_ten"])
         DAU, MOI = td.dau_khoa(SD, CAN), td.moi_nhat(SD, CAN)
         if DAU and MOI:

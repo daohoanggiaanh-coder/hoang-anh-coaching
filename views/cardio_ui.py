@@ -196,7 +196,7 @@ def _form_ket_qua(k: dict, vai: str, nguoi: str, w: dict, kg: float | None):
 def _buoc_chan(k: dict, vai: str, nguoi: str, c: dict, hs: dict, ghi: bool):
     ma = k["ma"]
     hom = db.now_vn().date()
-    tg = cd.buoc_muc_tieu(c, (hs or {}).get("muc_tieu"))
+    tg = cd.buoc_khach(k, c, hs) if hs is not None else cd.buoc_khach(k, c)
     B = cd.buoc_logs(ma)
     ui.sec("👣 Bước chân mỗi ngày")
     d14 = [hom - timedelta(days=i) for i in range(13, -1, -1)]

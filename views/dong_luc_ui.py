@@ -77,7 +77,7 @@ def the_chinh(k: dict, t: dict):
                     + (f' (có {t["khien"]} khiên đỡ nếu lỡ)' if t["khien"] else "") + "</div>", unsafe_allow_html=True)
     o = ""
     for x in t["nv"]:
-        sub = "✓ Xong · +" + str(DIEM_X(x)) if x["xong"] else (f'{x["lam"]}/{x["tg"]} phút' if x["id"] == "cardio" else
+        sub = "✓ Xong · +" + str(DIEM_X(x)) if x["xong"] else (f'{x["lam"]}/{x["tg"]} phút' + (f' (gồm {x["bu"]}p bù)' if x.get("bu", 0) > 0 else "") if x["id"] == "cardio" else
                                                                f'{"🎁 Thưởng " if x.get("phu") else ""}+{dl.DIEM[x["id"]]} điểm')
         the = f'<div class="dl-m{" x" if x["xong"] else ""}"><div class="i">{x["icon"]}</div><div class="t">{E(x["ten"])}</div><div class="s">{sub}</div></div>'
         o += f'<a href="/{LINK[x["id"]]}" target="_self">{the}</a>' if LINK.get(x["id"]) and not x["xong"] else the

@@ -109,12 +109,11 @@ def trang(k: dict, vai: str, nguoi: str):
                     if vo.luu_cai_dat(ma, {"uu_tien": uu_m, "trinh_do": lv_m}, nguoi) and ttin.dong_bo(k, nguoi, trinh_do=lv_m):
                         st.toast("Đã lưu")
                         st.rerun()
-    a, b = st.columns([2, 1])
     hom = db.now_vn().date()
     t2_nay = hom - timedelta(days=hom.weekday())
-    lui = a.segmented_control("Tuần", [0, 1, 2, 3], default=0, key=f"vol_lui_{ma}_{vai}",
-                              format_func=lambda i: "Tuần này" if i == 0 else "Tuần trước" if i == 1 else f"{i} tuần trước") or 0
-    nguon = b.segmented_control("Xem", ["da_tap", "giao_an"], default="da_tap", key=f"vol_ng_{ma}_{vai}",
+    lui = st.segmented_control("Tuần", [0, 1, 2, 3], default=0, key=f"vol_lui_{ma}_{vai}",   # v4.8: nhãn ngắn, mỗi thanh 1 hàng
+                               format_func=lambda i: "Tuần này" if i == 0 else f"−{i} tuần") or 0
+    nguon = st.segmented_control("Xem", ["da_tap", "giao_an"], default="da_tap", key=f"vol_ng_{ma}_{vai}",
                                 format_func=lambda x: "Đã tập" if x == "da_tap" else "Theo giáo án") or "da_tap"
     t2 = t2_nay - timedelta(weeks=lui)
     V = vo.tuan(ma, t2) if nguon == "da_tap" else vo.ke_hoach(g)
@@ -130,7 +129,7 @@ def trang(k: dict, vai: str, nguoi: str):
         ui.sec("Đánh giá tuần")
         if nguon == "da_tap" and V["so_buoi"] == 0:
             st.markdown("- Tuần này chưa có buổi nào được ghi. Bấm **Theo giáo án** để xem volume dự kiến"
-                        + ("." if g else " (khách chưa có giáo án HLV)."))
+                        + ("." if g else (" (khách chưa có giáo án HLV)." if vai == "hlv" else " (HLV chưa gửi giáo án cho bạn).")))
         for x in [] if nguon == "da_tap" and V["so_buoi"] == 0 else vo.nhan_xet(rows, uu, (g or {}).get("han_che"), int(lv or 0), V["so_buoi"] if nguon == "da_tap" else 0,
                              int((g or {}).get("buoi_tuan") or 0) if nguon == "da_tap" and lui == 0 else 0):
             st.markdown(f"- {E(x)}")

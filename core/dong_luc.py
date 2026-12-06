@@ -80,9 +80,15 @@ def du_lieu(k: dict, q: dict | None = None) -> dict:
             cardio[d] = cardio.get(d, 0) + float(r.get("phut") or 0)
     SD = td.so_do(ma)
     B = cd.buoc_logs(ma)
-    tg_buoc = cd.buoc_muc_tieu(c, hs.get("muc_tieu"))
+    tg_buoc = cd.buoc_khach(k, c, hs)
+    hom = db.now_vn().date()                              # v4.8: target cardio hôm nay = đúng số đã bù bên trang Cardio
+    try:
+        tw = cd.tuan(c, tap, cd.logs(ma), hom)
+        tg_bu = {x["ngay"]: (x["target"], x["bu"]) for x in tw["ngay"] if not x["qua"]}
+    except Exception:  # noqa: BLE001
+        tg_bu = {}
     ANH = td.anh(ma)
-    return {"buoc": B, "tg_buoc": tg_buoc, "so_do": {x for x in SD["ngay"]} if len(SD) else set(), "anh": sorted({_d(v.get("ngay")) for v in ANH if _d(v.get("ngay"))}),
+    return {"buoc": B, "tg_buoc": tg_buoc, "tg_bu": tg_bu, "so_do": {x for x in SD["ngay"]} if len(SD) else set(), "anh": sorted({_d(v.get("ngay")) for v in ANH if _d(v.get("ngay"))}),
             "can": {_d(x) for x in CAN["ngay"]} if len(CAN) else set(), "tap_log": {_d(x.get("ngay")) for x in L if not x.get("xoa")},
             "cardio": cardio, "checkin": checkins(ma), "ngay_tap": set(tap), "goc": goc, "q": q, "L": L, "CAN": CAN,
             "bat_dau": _d(k.get("ngay_bat_dau")) or None}
@@ -96,9 +102,12 @@ def nhiem_vu(D: dict, d: date) -> list[dict]:
     if d.weekday() in D["ngay_tap"] and (q.get("ghi_buoi") or q.get("giao_an")):
         out.append({"id": "tap", "xong": d in D["tap_log"]})
     tg = D["goc"][d.weekday()]["phut"]
+    bu = 0
+    if d in D.get("tg_bu", {}) and tg:
+        tg, bu = D["tg_bu"][d]
     if tg and (q.get("cardio") or q.get("ghi_cardio")):
         lam = D["cardio"].get(d, 0)
-        out.append({"id": "cardio", "xong": lam >= tg * 0.9, "phan": min(lam / tg, 1), "lam": round(lam), "tg": tg})
+        out.append({"id": "cardio", "xong": lam >= tg * 0.9, "phan": min(lam / tg, 1), "lam": round(lam), "tg": tg, "bu": bu})
     out.append({"id": "checkin", "xong": d in D["checkin"]})
     if q.get("cardio") or q.get("ghi_cardio"):           # nhiệm vụ THƯỞNG: không tính vào giữ lửa
         out.append({"id": "buoc", "xong": D.get("buoc", {}).get(d, 0) >= D.get("tg_buoc", 8000), "phu": True})

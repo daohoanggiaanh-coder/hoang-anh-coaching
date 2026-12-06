@@ -17,7 +17,7 @@ CSS = """<style>
 .kg-card.khuya{background:radial-gradient(circle at 90% 0%,rgba(120,140,220,.25),transparent 55%),linear-gradient(135deg,#151826,#0D0E14)}
 .kg-k{font-size:.66rem;letter-spacing:.16em;font-weight:800;color:#E2BE62;text-transform:uppercase}
 .kg-h{font-size:1.25rem;font-weight:800;margin:2px 0 10px;line-height:1.25}
-.kg-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kg-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.kg-g>:last-child:nth-child(odd){grid-column:1/-1}
 @media(max-width:640px){.kg-o{padding:9px 11px}.kg-o .s{font-size:.74rem}.kg-h{font-size:1.1rem}}
 .kg-g a{text-decoration:none!important;color:inherit!important}
 .kg-o{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);border-radius:16px;padding:11px 13px;height:100%}
@@ -68,7 +68,15 @@ def _o(icon: str, ten: str, sub: str, link: str | None = None, chinh: bool = Fal
 
 
 def _mon(b: dict) -> str:
-    ten = b.get("mon_viet") or b.get("ten") or "Bữa ăn"
+    ten = b.get("mon_viet")
+    if not ten:                                          # v4.8: bữa phụ → ghi tên món cụ thể, không lặp tên bữa
+        try:
+            F = dd.foods()
+            mo_ = b.get("mon") or {}
+            ten = " + ".join(F[m]["ten"] for m in sorted(mo_, key=lambda m: -float(mo_[m] or 0))[:3] if m in F)
+        except Exception:  # noqa: BLE001
+            ten = ""
+    ten = ten or b.get("ten") or "Bữa ăn"
     kc = (b.get("thuc") or {}).get("kcal") or b.get("kcal") or 0
     return f"{E(ten)} · {kc:.0f} kcal"
 
@@ -107,7 +115,7 @@ def hien(k: dict, q: dict, t: dict, hom: date) -> set[str]:
                     bar=nuoc / 2.2))
         if q.get("cardio") or q.get("ghi_cardio"):
             c = cd.cai_dat(k["ma"])
-            tg = cd.buoc_muc_tieu(c, None)
+            tg = cd.buoc_khach(k, c)
             bc = cd.buoc_logs(k["ma"]).get(hom) or 0
             o.append(_o("👣", f"Bước chân: {bc:,}/{tg:,}".replace(",", "."), "Đi bộ 10 phút sau bữa trưa ≈ 1.000 bước — bấm để nhập",
                         "cardio", bar=bc / tg if tg else 0))
@@ -123,7 +131,8 @@ def hien(k: dict, q: dict, t: dict, hom: date) -> set[str]:
             o.append(_o("🍲", f"{b.get('ten', 'Bữa tối')}{vt} · {b.get('gio', '')}", _mon(b), "thuc_don", not tap))
         if "cardio" in nv:
             x = nv["cardio"]
-            o.append(_o("🏃", f"Cardio {x.get('lam', 0)}/{x.get('tg', 0)} phút", "✓ Đạt target" if x["xong"] else "Còn kịp tối nay — bấm để ghi",
+            bu_ = f" · gồm {x['bu']} phút bù hôm trước" if x.get("bu", 0) > 0 else ""
+            o.append(_o("🏃", f"Cardio {x.get('lam', 0)}/{x.get('tg', 0)} phút", "✓ Đạt target" if x["xong"] else f"Còn kịp tối nay{bu_} — bấm để ghi",
                         "cardio" if not x["xong"] else None, xong=x["xong"], bar=x.get("phan")))
     else:
         tieu = f"🌙 Trước khi ngủ, {E(ten)}"

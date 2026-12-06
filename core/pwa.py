@@ -55,6 +55,11 @@ _JS = """<script>
    "if(a)setTimeout(dong,180);},true);})();";
    P3.head.appendChild(s3);} }catch(e){}
  try{chen(window.top.document);}catch(e){}
+ // v4.8: ẩn thanh Fork / GitHub (trong app) và 2 huy hiệu Streamlit góc dưới (khung ngoài, cùng tên miền) — khách thấy giao diện sạch
+ function an(d,id,css){try{if(d&&!d.getElementById(id)){var st=d.createElement('style');st.id=id;st.textContent=css;d.head.appendChild(st);}}catch(e){}}
+ an(window.parent.document,'hac-an-tb','[data-testid=stToolbar],[data-testid=stToolbarActions],.stAppDeployButton{display:none!important}');
+ try{an(window.top.document,'hac-an-bd','[class*=viewerBadge],[class*=profileContainer],[class*=profilePreview],a[href*="streamlit.io/cloud"],'+
+   'div:has(> a[href*="streamlit.io/cloud"]){display:none!important}');}catch(e){}
 })();
 </script>"""
 

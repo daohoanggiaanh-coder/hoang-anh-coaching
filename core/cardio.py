@@ -33,6 +33,16 @@ def buoc_muc_tieu(c: dict, muc_tieu: str | None) -> int:
     return int(c.get("buoc") or BUOC.get(muc_tieu or "", 8000))
 
 
+def buoc_khach(k: dict, c: dict | None = None, hs: dict | None = None) -> int:
+    """v4.8: MỘT nguồn số bước chân cho mọi trang (Tổng quan, Cardio, Lộ trình, Tổng kết): HLV đặt tay → theo mục tiêu
+    dinh dưỡng đã lưu → theo mục tiêu chính của khách."""
+    from core import muc_tieu as _mt
+    from core import thong_tin as _tt
+    c = c if c is not None else cai_dat(k["ma"])
+    hs = hs if hs is not None else db.latest("DinhDuong").get(f"hs|{k['ma']}", {})
+    return buoc_muc_tieu(c, hs.get("muc_tieu") or _tt.SANG_DD.get(_mt.loai(k), "giu"))
+
+
 def van_dong_tu_buoc(buoc: int) -> str:
     """Quy đổi bước / ngày → mức vận động ngoài giờ tập của thực đơn."""
     return "ngoi" if buoc < 5000 else "nhe" if buoc < 7500 else "vua" if buoc < 10000 else "nhieu"

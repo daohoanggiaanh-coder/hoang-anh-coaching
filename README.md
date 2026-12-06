@@ -1,4 +1,4 @@
-# Hoàng Anh Coaching · v4.9.3 · 2026-12-06
+# Hoàng Anh Coaching · v4.9.4 · 2026-12-06
 
 **Mới ở v1.1:** 🏋️ **Giáo án khách phong cách Atlas** (chuyển nguyên từ Atlas Academy v3.64): giáo án tuần tự xếp theo mục tiêu ·
 trình độ · số buổi · 9 dạng lịch (toàn thân, chuỗi trước/sau, PPL, trên/dưới, tăng mông nữ, circuit, chiều cao, sai lệch tư thế) ·
@@ -59,6 +59,7 @@ Streamlit Community Cloud + Google Sheets / Drive đứng tên Gmail cá nhân.
 - 🆕 **v2.6**: lịch cố định dạng **tick ngày (T2 → CN) + giờ** — là nguồn duy nhất của số buổi / tuần, ngày tập (thực đơn, giáo án, nhắc lịch);
   **lịch tập sắp tới theo giáo án** (buổi nối tiếp theo thứ tự: Push → Pull → Leg → Push 2…); nhập **BMR trên phiếu InBody** để khớp InBody,
   giải thích vì sao khác số InBody ở tab Cách tính; lưu khách xong vẫn ở lại khách đó.
+- 🆕 **v4.9.4**: thay toàn bộ logo sang mẫu **01 Monolith HA** (file gốc trong `assets/brand/`): favicon, logo Sidebar / Header, đăng nhập, màn chờ, icon iPhone (180 vuông đặc) + Android (192 / 512 vuông đặc), ảnh / PDF gửi khách; phá cache icon điện thoại `?v=494`; logo Sidebar to rõ hơn.
 - 🆕 **v4.9.3**: bộ logo chuẩn (logo_icon 256, logo_sidebar cao 256, favicon 64, apple-touch 180 + icon 192/512 vuông đặc #111111) sinh bằng `python tools/doi_logo.py`; icon điện thoại + manifest phục vụ nội bộ ở `/app/static/…?v=493` (đúng kiểu MIME, phá cache), manifest `any maskable`, màu #111111. Mobile: thanh ngày Thực đơn / thẻ Cardio dùng T2…CN; bảng Volume 4 cột gọn (Nhóm cơ | Hiệp | Mức | Đích); chọn tuần Cardio −1/−2/−3 tuần; gợi ý bước chân theo giờ.
 - 🆕 **v4.9.2**: khôi phục nút mở menu trái trên điện thoại (chỉ ẩn nút thừa bên phải thanh công cụ); bước chân 1 nguồn duy nhất mọi trang (theo mục tiêu trên hồ sơ khách, HLV đặt tay thì ưu tiên); Tổng quan tô vàng bữa đang tới theo giờ; Thành quả chờ tối đa 7 giây rồi báo gọn + nút Xem lại (ảnh tải tiếp ở nền); Cân & số đo: 4 tab ngắn gọn 1 hàng trên điện thoại, biểu đồ Chỉ số bớt nhãn chồng nhau.
 - 🆕 **v4.9.1**: logo phẳng theo bảng màu thương hiệu (#111111 / #3D331E / #F5F2EB / #C8A458, bỏ gradient – bóng) + lệnh `python tools/doi_logo.py` thay toàn bộ logo từ `assets/*_512.png`, `*_lockup.svg`, `*_icon.svg`; page_icon & logo đăng nhập dùng bản 512. Ăn ngoài: chú thích 🟢/🟡/🔴 thay tên biến; bữa phụ ghi tên món; Cardio: 7 thẻ ngày tự xuống hàng (4 + 3, 2 cột trên điện thoại); Cân & số đo: nút sang tab nhập InBody, nhãn TB 7 ngày có nền không đè đường; Hồ sơ: "Cân đích (kg)"; ghi nhớ đăng nhập đọc / ghi thêm khung ngoài (mở từ Màn hình chính).

@@ -12,7 +12,7 @@ import streamlit as st
 import streamlit.components.v1 as components
 
 RAW = "/app/static/"                       # v4.9.3: phục vụ nội bộ (đúng kiểu MIME), thay raw.githubusercontent.com
-VER = "?v=493"                             # đổi khi thay logo → điện thoại / trình duyệt tải icon mới
+VER = "?v=494"                             # đổi khi thay logo → điện thoại / trình duyệt tải icon mới
 APP = Path(__file__).resolve().parent.parent / "assets" / "app"
 
 _JS = """<script>

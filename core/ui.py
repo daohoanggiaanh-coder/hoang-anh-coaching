@@ -16,7 +16,8 @@ CSS = """
 <style>
 html,body,.stMarkdown,.stButton button,input,textarea,select{font-family:'BeVietnamPro',system-ui,sans-serif}
 h1,h2,h3,h4{letter-spacing:-.01em}
-.block-container{padding-top:1.4rem;max-width:1100px;padding-bottom:6.5rem!important} /* v4.6: chừa chỗ badge Streamlit Cloud góc dưới */
+.block-container{padding-top:1.4rem;max-width:1100px;padding-bottom:6.5rem!important}
+[data-testid=stSidebarLogo]{height:3.1rem!important;max-height:3.1rem!important;width:auto!important;max-width:15.5rem!important;border:none!important;box-shadow:none!important;background:none!important} [data-testid=stSidebarHeader] a,[data-testid=stLogoLink]{border:none!important;background:none!important;box-shadow:none!important;padding:0!important} /* v4.9.4: logo ngang to, rõ, không khung */ /* v4.6: chừa chỗ badge Streamlit Cloud góc dưới */
 [data-testid="stSidebar"]{background:#14120F}
 [data-testid="stSidebar"] *{color:#E9E2D0}
 [data-testid="stSidebar"] button{background:#2a261f!important;border:1px solid rgba(200,162,74,.35)!important}

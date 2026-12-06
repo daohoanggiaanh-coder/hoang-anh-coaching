@@ -17,7 +17,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
 A, OUT, STATIC = ROOT / "assets", ROOT / "assets" / "app", ROOT / "static"
-V = "493"                                                       # đổi số này mỗi lần thay logo → ép điện thoại tải icon mới
+V = "494"                                                       # đổi số này mỗi lần thay logo → ép điện thoại tải icon mới
 NEN, VIEN, NGA, VANG = "#111111", "#3D331E", "#F5F2EB", "#C8A458"
 
 LOGO_PHANG = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
@@ -77,10 +77,12 @@ def _wordmark(icon: Image.Image, chu: str, phu: str) -> Image.Image:
 def main() -> None:
     import json
     import shutil
-    p512, lockup, icon_svg = _tim("*_512.png"), _tim("*_lockup.svg"), _tim("*_icon.svg")
+    p512 = next((p for p in sorted(A.rglob("*_512.png")) if OUT not in p.parents and "pwa_solid" not in p.name), None)
+    lockup, icon_svg = _tim("*_lockup.svg"), _tim("*_icon.svg")
+    solid, iphone = _tim("*_pwa_solid_512.png"), _tim("*_iphone_180.png")
     if p512:
         icon = Image.open(p512).convert("RGBA").resize((512, 512), Image.LANCZOS)
-        vuong = _nen(icon, 512)
+        vuong = Image.open(solid).convert("RGB").resize((512, 512), Image.LANCZOS) if solid else _nen(icon, 512)
     elif icon_svg:
         icon = _svg_png(icon_svg.read_bytes(), 512)
         vuong = _nen(icon, 512)
@@ -97,6 +99,9 @@ def main() -> None:
         (OUT / "lockup.svg").write_bytes(lockup.read_bytes())
     else:
         wm = _wordmark(icon, NGA, VANG)
+    bb = wm.getbbox()                                                       # cắt khoảng trống thừa bên phải của lockup
+    if bb:
+        wm = wm.crop((0, 0, min(wm.width, bb[2] + 8), wm.height))
     if wm.height != 256:
         wm = wm.resize((round(wm.width * 256 / wm.height), 256), Image.LANCZOS)
     wm.save(OUT / "logo_sidebar.png", optimize=True)                        # st.logo (Sidebar) — cao 256 = 128 @2x
@@ -106,7 +111,8 @@ def main() -> None:
     vuong.save(OUT / "icon-512.png", optimize=True)
     vuong.save(OUT / "icon-512-sq.png", optimize=True)
     vuong.resize((192, 192), Image.LANCZOS).save(OUT / "icon-192.png", optimize=True)
-    vuong.resize((180, 180), Image.LANCZOS).save(OUT / "apple-touch-icon.png", optimize=True)
+    (Image.open(iphone).convert("RGB").resize((180, 180), Image.LANCZOS) if iphone
+     else vuong.resize((180, 180), Image.LANCZOS)).save(OUT / "apple-touch-icon.png", optimize=True)
     # ---- static/ (Streamlit phục vụ ở /app/static/… đúng kiểu MIME) + manifest phá cache
     STATIC.mkdir(exist_ok=True)
     for f in ("apple-touch-icon.png", "icon-192.png", "icon-512.png", "favicon.png", "logo_icon.png"):

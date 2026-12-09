@@ -1,4 +1,4 @@
-# Hoàng Anh Coaching v1.0 (2026-10-31) — khối giao diện dùng chung cho HLV và khách:
+# Hoàng Anh Coaching v5.1 (2026-12-09) — khối giao diện dùng chung phẳng Monolith cho HLV và khách:
 # dinh dưỡng · giáo án · ghi buổi tập · số tạ & kỷ lục · cân hằng ngày
 from __future__ import annotations
 
@@ -172,24 +172,23 @@ def form_dd(k: dict, hs: dict, vai: str, nguoi: str):
 ICON_NHOM = {"dam": "🍗", "sua": "🥛", "tinh_bot": "🍚", "trai_cay": "🍎", "beo": "🥑", "rau": "🥦"}
 TEN_NHOM = {"dam": "Đạm", "sua": "Sữa", "tinh_bot": "Tinh bột", "trai_cay": "Trái cây", "beo": "Chất béo", "rau": "Rau"}
 DD_CSS = """<style>
-.dd-day{background:radial-gradient(circle at 15% 0%,#3d3427,#14120F 70%);border-radius:22px;padding:20px 22px;color:#F3ECDC;
-  border:1px solid rgba(200,162,74,.3);margin:6px 0 14px}
-.dd-day .k{color:#E8C76A;letter-spacing:.18em;font-weight:800;font-size:.64rem}
-.dd-day .big{font-size:2.3rem;font-weight:800;color:#fff;line-height:1.05;margin:6px 0 2px}
-.dd-day .big small{font-size:.9rem;color:#D8D1C1;font-weight:600;margin-left:6px}
+.dd-day{background:#111111;border-radius:18px;padding:18px 22px;color:#F5F2EB;
+  border:1px solid #3D331E;border-top:2px solid #C8A458;margin:6px 0 14px}
+.dd-day .k{color:#C8A458;letter-spacing:.18em;font-weight:800;font-size:.64rem}
+.dd-day .big{font-size:2.2rem;font-weight:800;color:#F5F2EB;line-height:1.05;margin:6px 0 2px}
+.dd-day .big small{font-size:.9rem;color:#C7C0B2;font-weight:600;margin-left:6px}
 .dd-mac{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
 @media(max-width:640px){.dd-mac{grid-template-columns:repeat(2,1fr)}.dd-day .big{font-size:1.8rem}}
 .dd-m small{display:block;font-size:.62rem;letter-spacing:.12em;color:#BDB6A8;font-weight:800;text-transform:uppercase}
-.dd-m b{font-size:1.15rem;color:#fff}.dd-m i{font-style:normal;color:#9c958a;font-size:.75rem}
-.dd-m .bar{height:5px;border-radius:9px;background:rgba(255,255,255,.12);margin-top:5px;overflow:hidden}
+.dd-m b{font-size:1.15rem;color:#F5F2EB}.dd-m i{font-style:normal;color:#9c958a;font-size:.75rem}
+.dd-m .bar{height:5px;border-radius:9px;background:#2A241B;margin-top:5px;overflow:hidden}
 .dd-m .bar span{display:block;height:100%;border-radius:9px}
 .dd-tl{margin:4px 0}
-.dd-bua{position:relative;background:#fff;border:1px solid #E6DCC6;border-radius:18px;margin:0 0 14px;
-  box-shadow:0 6px 18px rgba(28,27,25,.05)}
-.dd-gio{display:inline-block;font-weight:800;font-size:.74rem;color:#1C1B19;background:#E8C76A;border-radius:999px;padding:3px 10px;margin-right:10px}
+.dd-bua{position:relative;background:#FFFFFF;border:1px solid #E5DCCA;border-radius:16px;margin:0 0 14px}
+.dd-gio{display:inline-block;font-weight:800;font-size:.74rem;color:#111111;background:#C8A458;border-radius:999px;padding:3px 10px;margin-right:10px}
 .dd-bh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px;
-  background:linear-gradient(90deg,#1C1B19,#2c2720);color:#F3ECDC;border-radius:17px 17px 0 0}
-.dd-bh b{font-size:1.02rem;color:#fff}.dd-bh .kc{font-weight:800;color:#E8C76A}
+  background:#111111;border-bottom:1px solid #3D331E;color:#F5F2EB;border-radius:15px 15px 0 0}
+.dd-bh b{font-size:1.02rem;color:#F5F2EB}.dd-bh .kc{font-weight:800;color:#C8A458}
 .dd-tag{font-size:.6rem;font-weight:900;letter-spacing:.1em;border-radius:999px;padding:3px 9px;margin-left:6px}
 .dd-it{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;padding:9px 16px;border-top:1px solid #F3ECDC}
 .dd-ic{width:34px;height:34px;border-radius:12px;background:#F7F1E3;display:grid;place-items:center;font-size:1.05rem}
@@ -326,7 +325,7 @@ def dinh_duong(k: dict, vai: str, nguoi: str, q: dict | None = None):
     if so:
         ui.tiles([(f"{kq['tap']['kcal']:,}".replace(",", "."), "kcal ngày tập", f"Đ {kq['tap']['p']} · TB {kq['tap']['c']} · B {kq['tap']['f']} g"),
                   (f"{kq['nghi']['kcal']:,}".replace(",", "."), "kcal ngày nghỉ", f"Đ {kq['nghi']['p']} · TB {kq['nghi']['c']} · B {kq['nghi']['f']} g"),
-                  (f"{kq['dam']} g", "đạm mỗi ngày", f"{kq['dam_g_kg']:g} g / kg cân · {dd.MUC_DAM.get(h.muc_dam, dd.MUC_DAM['cao'])['ten'].split(' · ')[0].lower()}".replace(".", ",")),
+                  (f"{kq['dam']} g", "đạm mỗi ngày", f"{kq['dam_g_kg']:g} g/kg · {dd.MUC_DAM.get(h.muc_dam, dd.MUC_DAM['cao'])['ten'].split(' · ')[0].split(' (')[0].lower()}".replace(".", ",")),
                   (f"{kq['nuoc_nghi']:g}–{kq['nuoc_tap']:g} L", "nước / ngày", "ngày nghỉ – ngày tập")])
         if kq["kg_tuan"]:
             dich = k.get("can_muc_tieu")
@@ -733,9 +732,9 @@ def ghi_buoi(k: dict, vai: str, nguoi: str, G: list[dict], L: list[dict]):
     from views import dong_ho_nghi as _dhn
     from core import buoi as _bt
     _dhn.cai()                                          # v4.7: đồng hồ nghỉ giữa hiệp
-    st.markdown("<style>.hac-nghi{white-space:nowrap;background:#FFF6DF;border:1px solid #E6C46A;border-radius:99px;padding:1px 8px;color:#7A5B14;font-weight:700}"
-                ".gb-pr{background:linear-gradient(90deg,#17140F,#2A2318);color:#F3ECDC;border-radius:12px;padding:7px 12px;font-size:.84rem;margin:2px 0 6px}"
-                ".gb-pr b{color:#F6D77E}.gb-tr{font-size:.74rem;color:#8b8577;text-align:center}"
+    st.markdown("<style>.hac-nghi{white-space:nowrap;background:#FAF6EB;border:1px solid #C8A458;border-radius:99px;padding:1px 8px;color:#8A6A22;font-weight:700}"
+                ".gb-pr{background:#111111;border:1px solid #3D331E;color:#F5F2EB;border-radius:12px;padding:7px 12px;font-size:.84rem;margin:2px 0 6px}"
+                ".gb-pr b{color:#C8A458}.gb-tr{font-size:.74rem;color:#8b8577;text-align:center}"
                 "div[class*='st-key-gbs_'] [data-testid=stHorizontalBlock]{flex-wrap:nowrap!important;gap:.4rem}"
                 "div[class*='st-key-gbs_'] [data-testid=stColumn]{min-width:0!important;width:auto!important}"
                 "div[class*='st-key-gbs_'] :is([data-testid=stNumberInputStepDown],[data-testid=stNumberInputStepUp]){display:none}"

@@ -1,4 +1,4 @@
-# Hoàng Anh Coaching v1.1 (2026-10-31) — Giáo án HLV kiểu Atlas: giáo án tuần tự xếp theo mục tiêu, trình độ, số buổi,
+# Hoàng Anh Coaching v5.1 (2026-12-09) — Giáo án HLV phẳng Monolith: giáo án tuần tự xếp theo mục tiêu, trình độ, số buổi,
 # dạng lịch, vùng chấn thương (8 bài / buổi, superset bụng, kết buổi strongman / HIIT); bảng sửa từng buổi;
 # đổi bài khi thiếu máy; ghi buổi với thể trạng đầu buổi + điểm sẵn sàng + gợi ý tạ. Chuyển từ Atlas Academy v3.64.
 from __future__ import annotations
@@ -19,8 +19,8 @@ div[class*="st-key-sets_"] [data-testid="stHorizontalBlock"]{flex-wrap:nowrap!im
 div[class*="st-key-sets_"] [data-testid="stColumn"]{min-width:0!important;width:auto!important}
 div[class*="st-key-sets_"] [data-testid="stNumberInputStepDown"],div[class*="st-key-sets_"] [data-testid="stNumberInputStepUp"]{display:none}
 div[class*="st-key-sets_"] input{text-align:center;font-weight:700}
-div[class*="st-key-gx_"]{background:#fff;border:1px solid #E6DCC6;border-left:4px solid #A3803C;border-radius:16px;
-  padding:14px 16px 8px;box-shadow:0 2px 10px rgba(28,27,25,.05)}
+div[class*="st-key-gx_"]{background:#FFFFFF;border:1px solid #E5DCCA;border-left:4px solid #C8A458;border-radius:14px;
+  padding:14px 16px 8px}
 div[class*="st-key-sw_"] div[data-baseweb="select"]>div{border:1px dashed #D9CBA8!important;background:#FFFDF8!important;border-radius:10px;min-height:50px}
 div[class*="st-key-sw_"] div[data-baseweb="select"] div, div[class*="st-key-sw_"] div[data-baseweb="select"] span{font-weight:800!important;
   font-size:1.18rem!important;color:#1C1B19!important}
@@ -36,8 +36,8 @@ div[class*="st-key-kb_"] label, div[class*="st-key-kb_"] p{color:#F3ECDC!importa
 .gx-eq{color:#8b8577;font-size:.76rem}.gx-sw{color:#A3803C;font-size:.74rem;font-weight:600}
 .gx-chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 6px}
 .gx-nghi{background:#FFF6DF!important;border-color:#E6C46A!important}.gx-nghi small{color:#7A5B14!important}
-.gx-pr{background:linear-gradient(90deg,#17140F,#2A2318);color:#F3ECDC;border-radius:12px;padding:8px 12px;font-size:.84rem;margin:0 0 6px}
-.gx-pr b{color:#F6D77E}.gx-tr{font-size:.74rem;color:#8b8577;text-align:center;line-height:1.1}
+.gx-pr{background:#111111;border:1px solid #3D331E;color:#F5F2EB;border-radius:12px;padding:8px 12px;font-size:.84rem;margin:0 0 6px}
+.gx-pr b{color:#C8A458}.gx-tr{font-size:.74rem;color:#8b8577;text-align:center;line-height:1.1}
 html[data-hac-theme=dark] .gx-nghi{background:#2A2318!important;border-color:#6B5524!important}
 .gx-c{background:#FBF8F1;border:1px solid #EFE6D3;border-radius:12px;padding:7px 6px;text-align:center}
 .gx-c small{display:block;font-size:.58rem;letter-spacing:.12em;color:#A3803C;font-weight:800;text-transform:uppercase}

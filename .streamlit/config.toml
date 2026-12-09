@@ -1,4 +1,4 @@
-# Hoàng Anh Coaching v1.7 (2026-11-01) — 2 giao diện sáng / tối (khách đổi ở ⋮ → Settings, mặc định theo điện thoại)
+# Hoàng Anh Coaching v5.1 (2026-12-09) — 2 giao diện sáng / tối đồng bộ bảng màu phẳng thương hiệu (#111111 / #3D331E / #F5F2EB / #C8A458)
 # Font: Be Vietnam Pro (Google Fonts, giấy phép OFL) — font hiện đại thiết kế cho tiếng Việt.
 [theme]
 font = "BeVietnamPro, sans-serif"
@@ -34,32 +34,32 @@ url = "app/static/BeVietnamPro-ExtraBold.ttf"
 weight = 800
 
 [theme.light]
-primaryColor = "#B8912F"
-backgroundColor = "#FFFFFF"
-secondaryBackgroundColor = "#F7F4EC"
-textColor = "#1B1B1B"
-borderColor = "#E6DCC6"
+primaryColor = "#C8A458"
+backgroundColor = "#FAF8F4"
+secondaryBackgroundColor = "#F3EFE6"
+textColor = "#111111"
+borderColor = "#E5DCCA"
 
 [theme.light.sidebar]
-backgroundColor = "#14120F"
-secondaryBackgroundColor = "#24201A"
-textColor = "#E9E2D0"
-primaryColor = "#E8C76A"
-borderColor = "#2E2920"
+backgroundColor = "#111111"
+secondaryBackgroundColor = "#1C1A16"
+textColor = "#F5F2EB"
+primaryColor = "#C8A458"
+borderColor = "#3D331E"
 
 [theme.dark]
-primaryColor = "#D9B65C"
-backgroundColor = "#0F0E0C"
-secondaryBackgroundColor = "#1D1A16"
-textColor = "#EDE6D6"
-borderColor = "#332E25"
+primaryColor = "#C8A458"
+backgroundColor = "#111111"
+secondaryBackgroundColor = "#1A1814"
+textColor = "#F5F2EB"
+borderColor = "#3D331E"
 
 [theme.dark.sidebar]
-backgroundColor = "#080706"
-secondaryBackgroundColor = "#1A1712"
-textColor = "#E9E2D0"
-primaryColor = "#E8C76A"
-borderColor = "#262119"
+backgroundColor = "#0B0A09"
+secondaryBackgroundColor = "#1A1814"
+textColor = "#F5F2EB"
+primaryColor = "#C8A458"
+borderColor = "#3D331E"
 
 [client]
 toolbarMode = "minimal"

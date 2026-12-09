@@ -1,4 +1,4 @@
-# Hoàng Anh Coaching v1.0 (2026-10-31) — kiểm tra lõi: lưu trữ, đăng nhập, lịch, dinh dưỡng, giáo án, chuyển dữ liệu Atlas
+# Hoàng Anh Coaching v5.1 (2026-12-09) — kiểm tra lõi: lưu trữ, đăng nhập, lịch, dinh dưỡng, giáo án, chuyển dữ liệu Atlas
 import json
 from datetime import date
 
@@ -792,3 +792,15 @@ def test_v50_khoa_mem():
     assert S({"ngay_het_han": "2026-11-01", "trang_thai_goi": "active"}) == "active"
     assert g.bi_khoa_mem({"trang_thai_goi": "locked"}, h) and not g.bi_khoa_mem({}, h)
     assert g.trang_thai({"ma": "X", "ngay_ket_thuc": "2026-11-01"}, h, {})["vao"]   # không còn khoá đăng nhập
+
+
+def test_v51_bmi_va_phien_ban():
+    from pathlib import Path
+    from core import pwa
+    nx1 = td.nhan_xet_dau_khoa({"chieu_cao": 160}, {"can_nang": 68})
+    nx2 = td.nhan_xet_dau_khoa({"chieu_cao": 160}, {"can_nang": 82})
+    assert any("béo phì độ I " in s for s in nx1) and not any("độ i " in s for s in nx1)
+    assert any("béo phì độ II " in s for s in nx2) and not any("độ ii " in s for s in nx2)
+    ver_file = (Path(config.ROOT) / "VERSION").read_text(encoding="utf-8").strip()
+    assert ver_file == config.VERSION_LABEL
+    assert pwa.VER == "?v=" + "".join(ch for ch in config.VERSION if ch.isdigit())

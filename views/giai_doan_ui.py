@@ -1,4 +1,4 @@
-# Hoàng Anh Coaching v2.0 (2026-11-03) — trang "Lộ trình" theo giai đoạn (khách + HLV).
+# Hoàng Anh Coaching v5.1 (2026-12-09) — trang "Lộ trình" theo giai đoạn phẳng Monolith (khách + HLV).
 from __future__ import annotations
 
 import html
@@ -17,7 +17,7 @@ CSS = """<style>
 html[data-hac-theme=dark] .gd-bar i{background:#3A372F}html[data-hac-theme=dark] .gd-bar i.n{background:#F3ECDC}
 .gd-ph{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:10px;margin:10px 0}
 .gd-c{border:1px solid #E7DFCF;border-radius:14px;padding:12px;opacity:.7}
-.gd-c.on{opacity:1;border:2px solid #C8A24A;box-shadow:0 6px 20px rgba(200,162,74,.18)}
+.gd-c.on{opacity:1;border:2px solid #C8A458}
 .gd-c small{font-size:.68rem;letter-spacing:.1em;font-weight:800;color:#8b8577}.gd-c h4{margin:2px 0 4px}
 .gd-c p{font-size:.84rem;margin:0}
 .gd-sec{margin:10px 0 2px;font-weight:800;font-size:.92rem}

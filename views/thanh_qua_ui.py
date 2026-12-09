@@ -1,4 +1,4 @@
-# Hoàng Anh Coaching v1.8 (2026-11-01) — hồ sơ HLV, thành quả học viên (khách xem), quản lý ảnh đại diện
+# Hoàng Anh Coaching v5.1 (2026-12-09) — hồ sơ HLV, thành quả học viên phẳng Monolith (khách xem), quản lý ảnh đại diện
 from __future__ import annotations
 
 import html
@@ -11,15 +11,15 @@ from core import anh as A, db, hinh, store, ui
 E = html.escape
 S = st.session_state
 CSS = """<style>
-.tq-hlv{display:flex;gap:18px;align-items:center;flex-wrap:wrap;background:radial-gradient(circle at 10% 0%,#3d3427,#14120F 70%);
-  border-radius:22px;padding:18px 20px;color:#F3ECDC;border:1px solid rgba(232,199,106,.3);margin:6px 0 14px}
-.tq-hlv .k{color:#E8C76A;letter-spacing:.16em;font-weight:800;font-size:.64rem}.tq-hlv .n{font-size:1.35rem;font-weight:800;color:#fff}
-.tq-hlv .c{color:#D8D1C1;font-size:.85rem}.tq-hlv p{margin:6px 0 0;font-size:.88rem;color:#E9E2D0;line-height:1.55}
-.tq-chip{display:inline-block;background:rgba(232,199,106,.16);color:#F1D78E;border:1px solid rgba(232,199,106,.35);border-radius:999px;
+.tq-hlv{display:flex;gap:18px;align-items:center;flex-wrap:wrap;background:#111111;
+  border-radius:18px;padding:18px 20px;color:#F5F2EB;border:1px solid #3D331E;border-top:2px solid #C8A458;margin:6px 0 14px}
+.tq-hlv .k{color:#C8A458;letter-spacing:.16em;font-weight:800;font-size:.64rem}.tq-hlv .n{font-size:1.35rem;font-weight:800;color:#F5F2EB}
+.tq-hlv .c{color:#C7C0B2;font-size:.85rem}.tq-hlv p{margin:6px 0 0;font-size:.88rem;color:#E9E2D0;line-height:1.55}
+.tq-chip{display:inline-block;background:#1F1B13;color:#C8A458;border:1px solid #3D331E;border-radius:999px;
   padding:3px 10px;font-size:.72rem;font-weight:700;margin:6px 6px 0 0}
 .tq-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:8px 0}
 @media(max-width:760px){.tq-grid{grid-template-columns:1fr}}
-.tq-c{background:#fff;border:1px solid #E6DCC6;border-radius:20px;overflow:hidden;box-shadow:0 8px 24px rgba(28,27,25,.06)}
+.tq-c{background:#FFFFFF;border:1px solid #E5DCCA;border-radius:18px;overflow:hidden}
 .tq-ba{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#14120F;position:relative}
 .tq-ba div{position:relative}.tq-ba img{width:100%;height:300px;object-fit:cover;display:block}
 .tq-ba span{position:absolute;left:10px;bottom:10px;background:rgba(20,18,15,.82);color:#fff;font-size:.62rem;font-weight:900;

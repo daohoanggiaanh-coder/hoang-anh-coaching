@@ -1,4 +1,4 @@
-# Hoàng Anh Coaching v1.0 (2026-10-31) — điểm vào: đăng nhập → trang HLV hoặc cổng khách
+# Hoàng Anh Coaching v5.1 (2026-12-09) — điểm vào: đăng nhập → trang HLV hoặc cổng khách
 # Chạy local:  streamlit run app.py   (chưa nối Google Sheets → dữ liệu lưu data/_local, HLV đăng nhập demo / demo)
 from pathlib import Path
 
@@ -70,7 +70,7 @@ def man_dang_nhap():
                     f"<div style='text-align:center;margin-bottom:10px'><img src='data:image/png;base64,{pwa.logo_b64()}' "
                     "style='width:92px;height:92px;border-radius:22px'></div>",
                     unsafe_allow_html=True)
-        ui.hero(config.BRAND, "Chào mừng bạn quay lại 💪", "Giáo án · thực đơn · số tạ · tiến độ — riêng cho bạn.")
+        ui.hero(config.BRAND, "Chào mừng quay lại", "Giáo án · thực đơn · số tạ · tiến độ — riêng cho bạn.")
         with st.form("login"):
             u = st.text_input("Tên đăng nhập", autocomplete="username")
             p = st.text_input("Mật khẩu", type="password", autocomplete="current-password")
@@ -81,9 +81,11 @@ def man_dang_nhap():
                     auth.set_user(user, nho)
                     st.rerun()
                 st.error(loi)
-        st.caption("Chưa có tài khoản hoặc quên mật khẩu? Nhắn HLV Hoàng Anh để được cấp lại.")
+        st.markdown("<div style='text-align:center;font-size:.8rem;opacity:.75;margin-top:8px'>Chưa có tài khoản hoặc quên mật khẩu? "
+                    "Nhắn HLV Hoàng Anh để được cấp lại.</div>", unsafe_allow_html=True)
         if not db._url():
-            st.caption("🧪 Đang chạy thử (chưa nối Google Sheets) — HLV đăng nhập **demo / demo**.")
+            st.markdown("<div style='text-align:center;font-size:.78rem;opacity:.7;margin-top:4px'>🧪 Đang chạy thử (chưa nối Google Sheets) — "
+                        "HLV đăng nhập <b>demo / demo</b>.</div>", unsafe_allow_html=True)
     ui.footer()
 
 
@@ -156,10 +158,11 @@ else:
     pages = [_P(V.trang_chu, "Hôm nay" if _cb else "Tổng quan", "🏠", "tong_quan", default=True)]
     if not _cb:
         pages.append(_P(V.tong_ket, "Tổng kết ngày", "📅", "tong_ket"))
-    if _cb:                                              # v2.7: giao diện cơ bản — chữ to, nút to
+    if _cb:                                              # v2.7 + v5.1: giao diện cơ bản — chữ to, nút to, hỗ trợ nền tối
         st.markdown("<style>html{font-size:19px}.stButton button,[data-testid='stPageLink'] a{min-height:3.1rem;font-size:1.05rem}"
                     "[data-testid='stSidebarNavLink'] span{font-size:1.08rem}[data-testid='stHeaderActionElements']{display:none}"
-                    "[data-testid='stPageLink'] a{border:1.5px solid #C8A24A;border-radius:12px;background:#FFF8E6;justify-content:center}"
+                    "[data-testid='stPageLink'] a{border:1.5px solid #C8A458;border-radius:12px;background:#FAF6EB;justify-content:center}"
+                    "html[data-hac-theme=dark] [data-testid='stPageLink'] a{background:#1A1814;border-color:#C8A458}"
                     "[data-testid='stPageLink'] p{font-weight:800}</style>", unsafe_allow_html=True)
     pages += [_P(*a_) for a_, on in (((V.tap, "Tập luyện", "🏋️", "tap_luyen"), _tr["tap"]),
                                      ((V.cardio, "Cardio", "🏃", "cardio"), _tr["cardio"]),

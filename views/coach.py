@@ -1,4 +1,4 @@
-# Hoàng Anh Coaching v1.0 (2026-10-31) — trang HLV: lịch & nhắc tập, khách & tài khoản, giáo án, dinh dưỡng,
+# Hoàng Anh Coaching v5.1 (2026-12-09) — trang HLV: lịch & nhắc tập, khách & tài khoản, giáo án, dinh dưỡng,
 # tiến độ & báo cáo, soạn tin Zalo, bảng thực phẩm, chuyển dữ liệu từ Atlas Academy
 from __future__ import annotations
 
@@ -204,12 +204,22 @@ def lich():
                        if T.get(b["ma"]) and b["ngay"] >= hom and T[b["ma"]]["han"] <= b["ngay"] and b["trang_thai"] != "huy" else "")
                     + (f'<span class="hac-chip" style="background:#3E6E9E">🏋️ {E(pl["buoi"])} · {E(pl["ten"])}{" (đã đổi)" if pl.get("doi") else ""}</span>'
                        if (pl := KH_PLAN.get(b["ma"], {}).get(b["id"])) else "")
-                    + f'<span class="m">{E(b.get("dia_diem") or "")}' + (f" · {E(store.mo_ta_goi(k, H, hom))}" if k else "")
-                    + (" · hẹn thêm" if not b.get("co_dinh") else "") + "</span></div>", unsafe_allow_html=True)
-        c1, c2, c3, c4 = st.columns(4)
-        if b["trang_thai"] != "xong" and c1.button("✅ Đã tập", key=f"x_{b['id']}", use_container_width=True):
-            store.ghi_hen(b["ma"], b["ngay"], b["gio"], "xong", u["name"], b.get("dia_diem", ""), goc=b["id"])
-            st.rerun()
+                    + (lambda _ms: f'<span class="m">{" · ".join(_ms)}</span>' if _ms else "")([
+                        x_ for x_ in (
+                            E(b.get("dia_diem") or ""),
+                            E(store.mo_ta_goi(k, H, hom)) if k else "",
+                            "hẹn thêm" if not b.get("co_dinh") else "",
+                        ) if x_
+                    ]) + "</div>", unsafe_allow_html=True)
+        can_done = b["trang_thai"] != "xong"
+        cols_b = st.columns(4 if can_done else 3)
+        ci_ = 0
+        if can_done:
+            if cols_b[ci_].button("✅ Đã tập", key=f"x_{b['id']}", use_container_width=True):
+                store.ghi_hen(b["ma"], b["ngay"], b["gio"], "xong", u["name"], b.get("dia_diem", ""), goc=b["id"])
+                st.rerun()
+            ci_ += 1
+        c2, c3, c4 = cols_b[ci_], cols_b[ci_ + 1], cols_b[ci_ + 2]
         if b["trang_thai"] == "hen" and c2.button("✖ Nghỉ", key=f"h_{b['id']}", use_container_width=True):
             store.ghi_hen(b["ma"], b["ngay"], b["gio"], "huy", u["name"], b.get("dia_diem", ""), goc=b["id"])
             st.rerun()
@@ -297,8 +307,8 @@ def khach():
     k0 = {} if cot == "__moi__" else by[cot]
     from views import goi_ui
     goi_ui.canh_bao(DS)
-    t1, t4, t3, t5, t2 = st.tabs(["✏️ Thông tin, gói & lịch tập", "💳 Gói · công nợ · bảo lưu", "🪪 Hồ sơ đầy đủ & ảnh đại diện",
-                                  "🌸 Chu kỳ (chỉ HLV)", "🔐 Tài khoản cổng khách"])
+    t1, t4, t3, t5, t2 = st.tabs(["✏️ Thông tin & lịch", "💳 Gói & công nợ", "🪪 Hồ sơ & ảnh",
+                                  "🌸 Chu kỳ", "🔐 Tài khoản"])
     with t5:
         if not k0:
             st.info("Lưu khách trước.")
@@ -369,7 +379,7 @@ def khach():
             pt_ = p_.selectbox("🏢 Phòng tập", ["— chưa chọn —"] + P_ + ["➕ Phòng khác…"],
                                index=(P_.index(pt0) + 1) if pt0 in P_ else 0,
                                help="Khách đang tập ở phòng nào — hiện ở danh sách khách, lịch, thanh bên. Chọn ➕ rồi ghi tên ở ô bên cạnh.")
-            dd_ = b.text_input("Nơi tập / tên phòng khác", value=k0.get("dia_diem", ""), placeholder="VD chi nhánh, nhà khách, online Zalo")
+            dd_ = b.text_input("Nơi tập / phòng khác", value=k0.get("dia_diem", ""), placeholder="VD chi nhánh, nhà khách, online")
             tt = c.selectbox("Trạng thái", store.TRANG_THAI, index=store.TRANG_THAI.index(k0.get("trang_thai") or "Đang tập")
                              if (k0.get("trang_thai") or "Đang tập") in store.TRANG_THAI else 0)
             from core import inbody as _ib

@@ -1,4 +1,4 @@
-# Hoàng Anh Coaching v2.3 (2026-11-05) — những chạm nhỏ khiến khách "wow": nút đi nhanh, chúc sinh nhật, quan tâm theo chu kỳ,
+# Hoàng Anh Coaching v5.1 (2026-12-09) — những chạm nhỏ khiến khách "wow": nút đi nhanh, chúc sinh nhật, quan tâm theo chu kỳ,
 # tổng kết tuần bằng hình ảnh dễ nhớ (tổng tạ đã nâng quy ra vật quen thuộc), mốc thành tích.
 from __future__ import annotations
 
@@ -46,7 +46,7 @@ def chu_ky(k: dict):
     from core import chu_ky as ck
     x = ck.dieu_chinh(k["ma"], db.now_vn().date(), k)
     if x and x["nang"] and x["khach"]:
-        st.markdown(f'<div class="hac-note" style="border-style:solid;border-color:#E6C46A;background:#FFF8E6">{E(x["khach"])}</div>',
+        st.markdown(f'<div class="hac-note gold">{E(x["khach"])}</div>',
                     unsafe_allow_html=True)
 
 

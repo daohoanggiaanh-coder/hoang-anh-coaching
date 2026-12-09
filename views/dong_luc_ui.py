@@ -1,4 +1,4 @@
-# Hoàng Anh Coaching v1.5 (2026-10-31) — giao diện động lực: chuỗi lửa, cấp độ, nhiệm vụ hôm nay, check-in, huy hiệu,
+# Hoàng Anh Coaching v5.1 (2026-12-09) — giao diện động lực phẳng Monolith: chuỗi lửa, cấp độ, nhiệm vụ hôm nay, check-in, huy hiệu,
 # hướng dẫn lần đầu (chỉ hiện 1 lần) và hướng dẫn cài app lên điện thoại.
 from __future__ import annotations
 
@@ -13,29 +13,30 @@ E = html.escape
 S = st.session_state
 LINK = {"tap": "tap_luyen", "cardio": "cardio", "can": None, "checkin": None, "so_do": "can_so_do", "anh": "can_so_do", "buoc": "cardio"}
 CSS = """<style>
-.dl-hero{background:radial-gradient(circle at 12% 0%,#4a3b22,#17140F 62%);border-radius:24px;padding:20px 22px;color:#F3ECDC;
-  border:1px solid rgba(232,199,106,.35);display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;margin:4px 0 12px}
+.dl-hero{background:#111111;border-radius:18px;padding:18px 22px;color:#F5F2EB;
+  border:1px solid #3D331E;border-top:2px solid #C8A458;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;margin:4px 0 12px}
 @media(max-width:640px){.dl-hero{grid-template-columns:1fr;gap:12px}}
-.dl-fire{text-align:center;min-width:120px}.dl-fire .n{font-size:3.4rem;font-weight:900;line-height:1;color:#fff}
-.dl-fire .f{font-size:2.6rem;filter:drop-shadow(0 0 14px rgba(255,140,40,.7))}.dl-fire .f.off{filter:grayscale(1);opacity:.45}
-.dl-fire small{display:block;font-size:.7rem;letter-spacing:.14em;color:#E8C76A;font-weight:800;margin-top:4px}
-.dl-cap .t{font-size:.66rem;letter-spacing:.16em;color:#E8C76A;font-weight:800}.dl-cap .c{font-size:1.4rem;font-weight:900;color:#fff}
-.dl-cap .bar{height:10px;border-radius:9px;background:rgba(255,255,255,.12);margin:8px 0 5px;overflow:hidden}
-.dl-cap .bar span{display:block;height:100%;background:linear-gradient(90deg,#C8A24A,#F6E3A1)}
-.dl-cap .r{font-size:.78rem;color:#D8D1C1;display:flex;gap:14px;flex-wrap:wrap}.dl-cap .r b{color:#fff}
-.dl-warn{background:linear-gradient(90deg,#B4442F,#D9653F);color:#fff;border-radius:14px;padding:10px 14px;font-weight:700;margin:0 0 10px}
-.dl-ok{background:linear-gradient(90deg,#1E7B4A,#2E9D61);color:#fff;border-radius:14px;padding:10px 14px;font-weight:700;margin:0 0 10px}
-.dl-nv{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:6px 0 10px}
-@media(max-width:760px){.dl-nv{grid-template-columns:repeat(2,1fr)}}
+.dl-fire{text-align:center;min-width:118px}.dl-fire .n{font-size:3.2rem;font-weight:900;line-height:1;color:#F5F2EB}
+.dl-fire .f{font-size:2.4rem}.dl-fire .f.off{filter:grayscale(1);opacity:.45}
+.dl-fire small{display:block;font-size:.7rem;letter-spacing:.14em;color:#C8A458;font-weight:800;margin-top:4px}
+.dl-cap .t{font-size:.66rem;letter-spacing:.16em;color:#C8A458;font-weight:800}.dl-cap .c{font-size:1.38rem;font-weight:900;color:#F5F2EB}
+.dl-cap .bar{height:9px;border-radius:9px;background:#2A241B;margin:8px 0 5px;overflow:hidden}
+.dl-cap .bar span{display:block;height:100%;background:#C8A458}
+.dl-cap .r{font-size:.78rem;color:#C7C0B2;display:flex;gap:14px;flex-wrap:wrap}.dl-cap .r b{color:#F5F2EB}
+.dl-warn{background:#9E3826;color:#F5F2EB;border:1px solid #B84A36;border-radius:12px;padding:10px 14px;font-weight:700;margin:0 0 10px}
+.dl-ok{background:#1E6B42;color:#F5F2EB;border:1px solid #2A8554;border-radius:12px;padding:10px 14px;font-weight:700;margin:0 0 10px}
+.dl-nv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:6px 0 10px;align-items:stretch}
+@media(max-width:760px){.dl-nv{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .dl-nv a{text-decoration:none}
-.dl-m{background:#fff;border:1.5px solid #E6DCC6;border-radius:16px;padding:12px;text-align:center;color:#1C1B19;height:100%}
-.dl-m.x{background:#F0F9F3;border-color:#2E9D61}.dl-m .i{font-size:1.6rem}.dl-m .t{font-weight:800;font-size:.86rem;margin-top:2px}
-.dl-m .s{font-size:.72rem;color:#8b8577}.dl-m.x .s{color:#1E7B4A;font-weight:800}
+.dl-m{background:#FFFFFF;border:1px solid #E5DCCA;border-radius:14px;padding:12px;text-align:center;color:#111111;height:100%;
+  display:flex;flex-direction:column;justify-content:center;align-items:center}
+.dl-m.x{background:#F0F9F3;border-color:#2E7D4F}.dl-m .i{font-size:1.55rem}.dl-m .t{font-weight:800;font-size:.86rem;margin-top:2px}
+.dl-m .s{font-size:.72rem;color:#777063}.dl-m.x .s{color:#1E7B4A;font-weight:800}
 .dl-14{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px}
-.dl-14 div{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:.66rem;font-weight:800;color:#1C1B19}
+.dl-14 div{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:.66rem;font-weight:800;color:#111111}
 .dl-bd{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:6px 0}
-.dl-b{background:#fff;border:1px solid #E6DCC6;border-radius:14px;padding:10px;text-align:center}
-.dl-b .i{font-size:1.7rem}.dl-b .t{font-weight:800;font-size:.8rem}.dl-b .m{font-size:.66rem;color:#8b8577}
+.dl-b{background:#FFFFFF;border:1px solid #E5DCCA;border-radius:14px;padding:10px;text-align:center}
+.dl-b .i{font-size:1.7rem}.dl-b .t{font-weight:800;font-size:.8rem}.dl-b .m{font-size:.66rem;color:#777063}
 .dl-b.no{opacity:.4;filter:grayscale(1)}
 </style>"""
 

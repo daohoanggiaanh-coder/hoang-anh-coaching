@@ -1,4 +1,4 @@
-# Hoàng Anh Coaching v1.4 (2026-10-31) — trang cardio dùng chung: HLV (đặt target, nhập từ ảnh khách) · khách (xem, nhập kết quả)
+# Hoàng Anh Coaching v5.1 (2026-12-09) — trang cardio dùng chung phẳng Monolith: HLV (đặt target, nhập từ ảnh khách) · khách (xem, nhập kết quả)
 from __future__ import annotations
 
 import html
@@ -16,19 +16,19 @@ LOAI = {"tap": ("Ngày tập tạ", "🏋️", "#C8A24A"), "nghi": ("Ngày ngh�
 CSS = """<style>
 .cd-wk{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}.cd-wk>.cd-d{flex:1 1 150px;min-width:0}
 @media(max-width:760px){.cd-wk>.cd-d{flex:1 1 calc(50% - 4px)}}
-.cd-d{background:#fff;border:1px solid #E6DCC6;border-radius:16px;padding:10px 11px;position:relative}
-.cd-d.h{border:2px solid #C8A24A;box-shadow:0 6px 18px rgba(200,162,74,.18)}
+.cd-d{background:#FFFFFF;border:1px solid #E5DCCA;border-radius:14px;padding:10px 11px;position:relative}
+.cd-d.h{border:2px solid #C8A458}
 .cd-d.x{background:#F2FAF4;border-color:#9FD0AE}.cd-d.m{background:#FDF3F1;border-color:#E9B8AE}
-.cd-d small{display:block;font-size:.62rem;letter-spacing:.12em;font-weight:900;color:#8b8577}
-.cd-d .t{font-size:1.25rem;font-weight:900;color:#1C1B19;margin:2px 0}.cd-d .t i{font-style:normal;font-size:.72rem;color:#8b8577}
+.cd-d small{display:block;font-size:.62rem;letter-spacing:.12em;font-weight:900;color:#777063}
+.cd-d .t{font-size:1.25rem;font-weight:900;color:#111111;margin:2px 0}.cd-d .t i{font-style:normal;font-size:.72rem;color:#777063}
 .cd-d .b{font-size:.7rem;font-weight:800;color:#B4442F}.cd-d .p{font-size:.72rem;color:#6C6860;margin-top:2px}
-.cd-d .bar{height:6px;border-radius:9px;background:#F0E9D8;margin-top:6px;overflow:hidden}.cd-d .bar span{display:block;height:100%}
-.cd-hero{background:radial-gradient(circle at 10% 0%,#3d3427,#14120F 70%);border-radius:22px;padding:18px 22px;color:#F3ECDC;margin:4px 0 10px}
-.cd-hero .k{color:#E8C76A;letter-spacing:.18em;font-weight:800;font-size:.64rem}
-.cd-hero .big{font-size:2.1rem;font-weight:900;color:#fff}.cd-hero .big small{font-size:.9rem;color:#D8D1C1;margin-left:6px}
-.cd-hero .bar{height:10px;border-radius:9px;background:rgba(255,255,255,.12);margin:10px 0 6px;overflow:hidden}
-.cd-hero .bar span{display:block;height:100%;background:linear-gradient(90deg,#C8A24A,#E8C76A)}
-.cd-hero .row{display:flex;gap:18px;flex-wrap:wrap;font-size:.8rem;color:#D8D1C1}.cd-hero .row b{color:#fff}
+.cd-d .bar{height:6px;border-radius:9px;background:#EFE8D8;margin-top:6px;overflow:hidden}.cd-d .bar span{display:block;height:100%}
+.cd-hero{background:#111111;border:1px solid #3D331E;border-top:2px solid #C8A458;border-radius:18px;padding:18px 22px;color:#F5F2EB;margin:4px 0 10px}
+.cd-hero .k{color:#C8A458;letter-spacing:.18em;font-weight:800;font-size:.64rem}
+.cd-hero .big{font-size:2.1rem;font-weight:900;color:#F5F2EB}.cd-hero .big small{font-size:.9rem;color:#C7C0B2;margin-left:6px}
+.cd-hero .bar{height:9px;border-radius:9px;background:#2A241B;margin:10px 0 6px;overflow:hidden}
+.cd-hero .bar span{display:block;height:100%;background:#C8A458}
+.cd-hero .row{display:flex;gap:18px;flex-wrap:wrap;font-size:.8rem;color:#C7C0B2}.cd-hero .row b{color:#F5F2EB}
 </style>"""
 
 

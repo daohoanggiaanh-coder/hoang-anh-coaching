@@ -1,4 +1,4 @@
-# Hoàng Anh Coaching v1.9 (2026-11-01) — hồ sơ khách đầy đủ (giống app tập): ảnh đại diện, thông tin cá nhân, kinh nghiệm tập,
+# Hoàng Anh Coaching v5.1 (2026-12-09) — hồ sơ khách đầy đủ (căn giữa ảnh đại diện): ảnh đại diện, thông tin cá nhân, kinh nghiệm tập,
 # sức khoẻ, liên hệ khẩn cấp. Khách tự điền ở Tài khoản; HLV điền thay ở Khách & tài khoản. Có % hoàn thành hồ sơ.
 from __future__ import annotations
 
@@ -72,7 +72,7 @@ def anh_dai_dien(k: dict, nguoi: str, vai: str):
         if rieng and vai == "hlv" and c2.button("↩ Dùng ảnh đầu khoá", key=f"hs_avr0_{ma}_{vai}", use_container_width=True):
             store.save_client({**k, "anh_dai_dien": "", "avatar_y": "", "avatar_r": ""}, nguoi)
             st.rerun()
-    khung.markdown(hinh.the_avatar(hinh._uri(goc, y, r) if goc else "", k.get("ho_ten", ""), 130), unsafe_allow_html=True)
+    khung.markdown(f"<div style='display:flex;justify-content:center;align-items:center;padding:8px 0'>{hinh.the_avatar(hinh._uri(goc, y, r) if goc else '', k.get('ho_ten', ''), 126)}</div>", unsafe_allow_html=True)
 
 
 def form(k: dict, nguoi: str, vai: str):

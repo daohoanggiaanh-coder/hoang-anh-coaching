@@ -1,4 +1,4 @@
-"""v4.3 — LỊCH THÁNG (khách + HLV) và trang 📊 Thống kê buổi tập cho HLV."""
+"""v5.1 (2026-12-09) — LỊCH THÁNG (khách + HLV, hỗ trợ nền tối & màu phẳng Monolith) và trang 📊 Thống kê buổi tập cho HLV."""
 from __future__ import annotations
 
 from datetime import date, timedelta
@@ -11,37 +11,67 @@ from core import db, store, thong_ke_buoi as tk, ui
 E = ui.E
 THANG = ["", "Tháng 1", "Tháng 2", "Tháng 3", "Tháng 4", "Tháng 5", "Tháng 6", "Tháng 7", "Tháng 8", "Tháng 9", "Tháng 10",
          "Tháng 11", "Tháng 12"]
-VANG, DEN, XAM = "#C8A24A", "#1C1B19", "#D9D2C3"
+VANG, DEN, XAM = "#C8A458", "#111111", "#D9D2C3"
 
 CSS = """<style>
 .lt-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:6px 0 4px}
 .lt-h{font-size:.68rem;font-weight:700;color:#8A8478;text-align:center;padding:2px 0}
-.lt-c{min-height:74px;border-radius:9px;padding:4px 4px 5px;background:#F7F3EA;border:1px solid #EEE6D4;position:relative;overflow:hidden}
+.lt-c{min-height:74px;border-radius:9px;padding:4px 4px 5px;background:#F7F3EA;border:1px solid #E5DCCA;position:relative;overflow:hidden}
 .lt-c .d{font-size:.78rem;font-weight:700;color:#5E584C;display:flex;justify-content:space-between;align-items:center;line-height:1.1}
-.lt-c .d i{font-style:normal;font-size:.6rem;font-weight:700;padding:0 4px;border-radius:6px;background:rgba(255,255,255,.75);color:#7A5B14}
+.lt-c .d i{font-style:normal;font-size:.6rem;font-weight:700;padding:0 4px;border-radius:6px;background:rgba(17,17,17,.1);color:#111111}
 .lt-c .t{font-size:.6rem;line-height:1.22;margin-top:3px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;
   overflow:hidden;word-break:break-word}
-.lt-c.da{background:linear-gradient(160deg,#D8B45C,#B8902F);border-color:#B8902F}
-.lt-c.da .d,.lt-c.da .t{color:#fff}
-.lt-c.hen{background:#fff;border:1.5px dashed #C8A24A}
-.lt-c.hen .t{color:#7A5B14;font-weight:600}
-.lt-c.lo{background:#FBEDEA;border-color:#F0CFC8}.lt-c.lo .t{color:#B4442F}
-.lt-c.nghi .t{color:#A39B8B}
+.lt-c.da{background:#C8A458;border-color:#C8A458}
+.lt-c.da .d,.lt-c.da .t{color:#111111;font-weight:700}
+.lt-c.da .d i{background:rgba(17,17,17,.16);color:#111111}
+.lt-c.hen{background:#FFFFFF;border:1.5px dashed #C8A458}
+.lt-c.hen .t{color:#8A6A22;font-weight:600}
+.lt-c.lo{background:#FBEDEA;border-color:#EBC3BA}.lt-c.lo .t{color:#B4442F}
+.lt-c.nghi .t{color:#8E8677}
 .lt-c.trong{background:transparent;border:0}
-.lt-c.hom{box-shadow:0 0 0 2.5px #1C1B19}
-.lt-c.moc{box-shadow:0 0 0 2.5px #2E7D4F}
-.lt-c.hom.moc{box-shadow:0 0 0 2.5px #1C1B19,0 0 0 5px #2E7D4F}
+.lt-c.hom{box-shadow:0 0 0 2px #111111}
+.lt-c.moc{box-shadow:0 0 0 2px #2E7D4F}
+.lt-c.hom.moc{box-shadow:0 0 0 2px #111111,0 0 0 4px #2E7D4F}
 .lt-c .m{position:absolute;right:3px;bottom:2px;font-size:.8rem}
-.lt-lg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.72rem;color:#6B6458;margin:2px 0 8px}
+.lt-lg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.72rem;color:#6B6458;margin:4px 0 8px}
 .lt-lg span{display:inline-flex;align-items:center;gap:4px}
 .lt-lg b{width:12px;height:12px;border-radius:3px;display:inline-block}
-.lt-bar{height:12px;border-radius:7px;background:#EEE6D4;overflow:hidden;margin:4px 0 2px}
-.lt-bar div{height:100%;background:linear-gradient(90deg,#D8B45C,#B8902F)}
+.lt-lg .sw-da{background:#C8A458}.lt-lg .sw-hen{background:#FFFFFF;border:1.5px dashed #C8A458}
+.lt-lg .sw-nghi{background:#F7F3EA;border:1px solid #E5DCCA}.lt-lg .sw-lo{background:#FBEDEA;border:1px solid #EBC3BA}
+.lt-lg .sw-moc{border:2px solid #2E7D4F;background:#FFFFFF}.lt-lg .sw-hom{border:2px solid #111111;background:#FFFFFF}
+.lt-bar{height:10px;border-radius:7px;background:#E8E0CE;overflow:hidden;margin:4px 0 2px}
+.lt-bar div{height:100%;background:#C8A458}
 .lt-ds{font-size:.84rem;margin:2px 0}
-.lt-ds .r{display:flex;gap:8px;padding:6px 2px;border-bottom:1px solid #F0E8D6;align-items:baseline}
+.lt-ds .r{display:flex;gap:8px;padding:6px 2px;border-bottom:1px solid #EDE5D4;align-items:baseline}
 .lt-ds .r .n{min-width:62px;font-weight:700;color:#5E584C}
 .lt-ds .r small{color:#8A8478}
 .lt-tip{background:#F3F7F1;border:1px solid #D6E6D3;border-radius:12px;padding:10px 12px;font-size:.88rem;margin:6px 0}
+.lt-tip.gold{background:#FAF6EB;border-color:#C8A458}
+.lt-meta{font-size:.8rem;color:#6B6458}
+html[data-hac-theme=dark] .lt-h,html[data-hac-theme=dark] .lt-lg,html[data-hac-theme=dark] .lt-meta{color:#A8A091}
+html[data-hac-theme=dark] .lt-c{background:#1A1814;border-color:#3D331E}
+html[data-hac-theme=dark] .lt-c .d{color:#F5F2EB}
+html[data-hac-theme=dark] .lt-c.nghi .t{color:#8E8677}
+html[data-hac-theme=dark] .lt-c.trong{background:transparent;border:0}
+html[data-hac-theme=dark] .lt-c.da{background:#C8A458;border-color:#C8A458}
+html[data-hac-theme=dark] .lt-c.da .d,html[data-hac-theme=dark] .lt-c.da .t{color:#111111}
+html[data-hac-theme=dark] .lt-c.hen{background:#111111;border:1.5px dashed #C8A458}
+html[data-hac-theme=dark] .lt-c.hen .t{color:#C8A458}
+html[data-hac-theme=dark] .lt-c.lo{background:#2A1714;border-color:#6B2E22}
+html[data-hac-theme=dark] .lt-c.lo .t{color:#F0A08F}
+html[data-hac-theme=dark] .lt-c.hom{box-shadow:0 0 0 2px #F5F2EB}
+html[data-hac-theme=dark] .lt-c.hom.moc{box-shadow:0 0 0 2px #F5F2EB,0 0 0 4px #2E7D4F}
+html[data-hac-theme=dark] .lt-lg .sw-hen{background:#111111;border:1.5px dashed #C8A458}
+html[data-hac-theme=dark] .lt-lg .sw-nghi{background:#1A1814;border:1px solid #3D331E}
+html[data-hac-theme=dark] .lt-lg .sw-lo{background:#2A1714;border:1px solid #6B2E22}
+html[data-hac-theme=dark] .lt-lg .sw-moc{border:2px solid #2E7D4F;background:#1A1814}
+html[data-hac-theme=dark] .lt-lg .sw-hom{border:2px solid #F5F2EB;background:#1A1814}
+html[data-hac-theme=dark] .lt-bar{background:#2A241B}
+html[data-hac-theme=dark] .lt-ds .r{border-color:#2E281F}
+html[data-hac-theme=dark] .lt-ds .r .n{color:#F5F2EB}
+html[data-hac-theme=dark] .lt-ds .r small{color:#A8A091}
+html[data-hac-theme=dark] .lt-tip{background:#162219;border-color:#2E593B;color:#E2EFE5}
+html[data-hac-theme=dark] .lt-tip.gold{background:#221D12;border-color:#C8A458;color:#F5F2EB}
 @media (max-width:480px){.lt-c{min-height:66px;padding:3px}.lt-c .t{font-size:.56rem}.lt-g{gap:3px}}
 </style>"""
 
@@ -98,7 +128,7 @@ def lich(k: dict, key: str = "lt", cho_khach: bool = True):
         st.markdown(f"<div style='font-size:.86rem'><b>{g['da']}/{g['tong']}</b> buổi trong gói · còn <b>{max(g['con'] or 0, 0)}</b> buổi"
                     f"<span style='float:right;color:#8A8478'>{pc}%</span></div><div class='lt-bar'><div style='width:{pc}%'></div></div>",
                     unsafe_allow_html=True)
-    st.markdown(f"<div style='font-size:.8rem;color:#6B6458'>{THANG[thang]}: <b>{L['da_thang']}</b> buổi đã tập"
+    st.markdown(f"<div class='lt-meta'>{THANG[thang]}: <b>{L['da_thang']}</b> buổi đã tập"
                 + (f" · <b>{L['hen_thang']}</b> buổi sắp tới" if L["hen_thang"] else "")
                 + (f" · {L['lo_thang']} buổi lỡ" if L["lo_thang"] else "") + "</div>", unsafe_allow_html=True)
     dau = L["o"][0]["ngay"].weekday()
@@ -106,24 +136,24 @@ def lich(k: dict, key: str = "lt", cho_khach: bool = True):
     cells += [None] * (-len(cells) % 7)
     st.markdown('<div class="lt-g">' + "".join(f'<div class="lt-h">{t}</div>' for t in ("T2", "T3", "T4", "T5", "T6", "T7", "CN"))
                 + "".join(_o(x, hom) for x in cells) + "</div>"
-                '<div class="lt-lg"><span><b style="background:#C8A24A"></b>Đã tập</span>'
-                '<span><b style="background:#fff;border:1.5px dashed #C8A24A"></b>Sắp tập</span>'
-                '<span><b style="background:#F7F3EA;border:1px solid #E6DCC4"></b>Nghỉ → tăng NEAT</span>'
-                '<span><b style="background:#FBEDEA"></b>Lỡ buổi</span>'
-                '<span><b style="box-shadow:0 0 0 2px #2E7D4F;background:#fff"></b>Cột mốc</span>'
-                '<span><b style="box-shadow:0 0 0 2px #1C1B19;background:#fff"></b>Hôm nay</span></div>', unsafe_allow_html=True)
+                '<div class="lt-lg"><span><b class="sw-da"></b>Đã tập</span>'
+                '<span><b class="sw-hen"></b>Sắp tập</span>'
+                '<span><b class="sw-nghi"></b>Nghỉ → tăng NEAT</span>'
+                '<span><b class="sw-lo"></b>Lỡ buổi</span>'
+                '<span><b class="sw-moc"></b>Cột mốc</span>'
+                '<span><b class="sw-hom"></b>Hôm nay</span></div>', unsafe_allow_html=True)
     # hôm nay
     o_hom = next((x for x in L["o"] if x["ngay"] == hom), None)
     if o_hom and o_hom["loai"] == "nghi" and cho_khach:
         i = hom.toordinal()
         nx = tk.buoi_tiep_theo(k) if not L["hen_thang"] else None
         if nx:      # khách tự tập, không có lịch cố định → nhắc buổi kế tiếp theo giáo án
-            st.markdown(f"<div class='lt-tip' style='background:#FBF6EA;border-color:#EBDDB7'><b>🏋️ Buổi tập tiếp theo của bạn:</b> "
+            st.markdown(f"<div class='lt-tip gold'><b>🏋️ Buổi tập tiếp theo của bạn:</b> "
                         f"{E(nx)}</div>", unsafe_allow_html=True)
         st.markdown(f"<div class='lt-tip'><b>😌 {'Ngày nghỉ' if nx else 'Hôm nay nghỉ tập'}</b> — giảm nhẹ calo và tăng vận động ngoài giờ tập "
                     f"(NEAT):<br>{E(tk.NEAT[i % len(tk.NEAT)])}<br>{E(tk.NEAT[(i + 3) % len(tk.NEAT)])}</div>", unsafe_allow_html=True)
     elif o_hom and o_hom["loai"] == "hen":
-        st.markdown(f"<div class='lt-tip' style='background:#FBF6EA;border-color:#EBDDB7'><b>🏋️ Hôm nay tập</b>"
+        st.markdown(f"<div class='lt-tip gold'><b>🏋️ Hôm nay tập</b>"
                     f"{' lúc ' + E(o_hom['gio']) if o_hom.get('gio') else ''}: <b>{E(o_hom['ten'])}</b>"
                     f"{' · ' + E(o_hom['moc']) if o_hom.get('moc') else ''}</div>", unsafe_allow_html=True)
     # chi tiết dạng danh sách — đọc rõ tên buổi

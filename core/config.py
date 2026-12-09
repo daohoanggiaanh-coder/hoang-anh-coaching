@@ -1,4 +1,4 @@
-# Hoàng Anh Coaching v1.1 (2026-10-31) — cấu hình trung tâm
+# Hoàng Anh Coaching v5.1 (2026-12-09) — cấu hình trung tâm
 """Đọc cấu hình từ st.secrets (Streamlit Cloud) hoặc biến môi trường (chạy local / test)."""
 from __future__ import annotations
 
@@ -7,8 +7,8 @@ import os
 from functools import lru_cache
 from pathlib import Path
 
-VERSION = "v5.0"
-VERSION_DATE = "2026-12-06"
+VERSION = "v5.1"
+VERSION_DATE = "2026-12-09"
 VERSION_LABEL = f"{VERSION} · {VERSION_DATE}"
 BRAND = "HOÀNG ANH COACHING"
 

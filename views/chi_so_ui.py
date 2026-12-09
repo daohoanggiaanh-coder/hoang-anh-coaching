@@ -1,4 +1,4 @@
-"""v3.6 — 🧬 Chỉ số cơ thể & tuổi cơ thể (giống trang tư vấn Atlas, mang thương hiệu Hoàng Anh Coaching).
+"""v5.1 (2026-12-09) — 🧬 Chỉ số cơ thể & tuổi cơ thể (thương hiệu phẳng Hoàng Anh Coaching, nhãn thang gọn rõ không đè chữ).
 
 Lấy lần đo InBody gần nhất của khách → xếp loại BMI / % mỡ / mỡ nội tạng theo chuẩn nam–nữ, tính tuổi cơ thể ước tính và so với
 lần đo đầu tiên. Tuổi cơ thể là ƯỚC TÍNH để theo dõi tiến bộ, không phải chẩn đoán y khoa.
@@ -18,16 +18,32 @@ LV = NM["muc_mau"]
 COT = ["can_nang", "pbf", "smm", "khoi_mo", "mo_noi_tang", "bmr", "diem_inbody", "nuoc", "protein", "khoang_chat", "tuoi_may", "tuoi",
        "v_eo", "v_hong"]
 CSS = """<style>
-.cs-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:10px;margin:8px 0 14px}
-.cs-t{border:1px solid rgba(163,128,60,.32);background:rgba(163,128,60,.07);border-radius:16px;padding:12px 14px;display:flex;gap:11px}
-.cs-i{flex:0 0 38px;height:38px;border-radius:50%;background:rgba(200,162,74,.18);display:grid;place-items:center}
-.cs-t small{display:block;font-size:.72rem;opacity:.7}.cs-t b{font-size:1.2rem;font-weight:800;line-height:1.25}
-.cs-p{display:inline-block;color:#fff;border-radius:999px;padding:2px 9px;font-size:.66rem;font-weight:700;margin-top:3px}
-.cs-d{font-size:.7rem;opacity:.75;margin-left:4px}
-.cs-age{background:#141311;color:#F4EFE4;border:1px solid #A3803C;border-radius:18px;padding:18px 20px}
-.cs-age .n{font-size:3rem;font-weight:800;line-height:1.05;color:#fff}
-.cs-tb{width:100%;border-collapse:collapse;font-size:.85rem}.cs-tb td{padding:5px 8px;border-bottom:1px solid rgba(163,128,60,.18)}
+.cs-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(162px,1fr));gap:10px;margin:8px 0 14px}
+.cs-t{border:1px solid #E5DCCA;background:#FFFFFF;border-radius:14px;padding:12px 14px;display:flex;gap:11px;align-items:flex-start}
+html[data-hac-theme=dark] .cs-t{background:#1A1814;border-color:#3D331E}
+.cs-i{flex:0 0 38px;height:38px;border-radius:50%;background:rgba(200,164,88,.16);display:grid;place-items:center}
+.cs-t small{display:block;font-size:.72rem;opacity:.75}.cs-t b{font-size:1.2rem;font-weight:800;line-height:1.25}
+.cs-p{display:inline-block;border-radius:999px;padding:2px 9px;font-size:.66rem;font-weight:800;margin-top:4px;white-space:nowrap}
+.cs-d{font-size:.7rem;opacity:.78;margin-left:4px}
+.cs-age{background:#111111;color:#F5F2EB;border:1px solid #3D331E;border-top:2px solid #C8A458;border-radius:16px;padding:18px 20px}
+.cs-age .n{font-size:3rem;font-weight:800;line-height:1.05;color:#F5F2EB}
+.cs-tb{width:100%;border-collapse:collapse;font-size:.85rem}.cs-tb td{padding:5px 8px;border-bottom:1px solid rgba(200,164,88,.2)}
+.cs-sc-labs{display:flex;gap:2px;margin-top:3px}
+.cs-sc-labs div{font-size:.62rem;opacity:.78;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 1px}
 </style>"""
+
+_SHORT_LAB = {
+    "Thiếu cân": "Thiếu",
+    "Bình thường": "Chuẩn",
+    "Thừa cân": "Thừa",
+    "Béo phì độ I": "BP I",
+    "Béo phì độ II": "BP II",
+    "Quá thấp (mỡ thiết yếu)": "Thấp",
+    "Vận động viên": "VĐV",
+    "Săn chắc (Fitness)": "Fit",
+    "Trung bình": "TB",
+    "Béo phì": "Cao",
+}
 
 
 def _f(v, unit="", nd=1):
@@ -37,11 +53,15 @@ def _f(v, unit="", nd=1):
     return (f"{x:.{nd}f}".rstrip("0").rstrip(".") if nd else f"{x:.0f}") + (f" {unit}" if unit else "")
 
 
+def _pill_ink(diem) -> str:
+    return "#111111" if str(diem) in ("2", "3") else "#FFFFFF"
+
+
 def _tile(icon, label, value, res=None, sub="", delta=""):
-    pill = (f'<span class="cs-p" style="background:{LV[str(res["diem"])]}">{E(res["nhan"])}</span>' if res else "")
-    return (f'<div class="cs-t"><div class="cs-i">{icons.svg(icon, "#C8A24A", 21)}</div><div style="min-width:0">'
+    pill = (f'<span class="cs-p" style="background:{LV[str(res["diem"])]};color:{_pill_ink(res["diem"])}">{E(res["nhan"])}</span>' if res else "")
+    return (f'<div class="cs-t"><div class="cs-i">{icons.svg(icon, "#C8A458", 21)}</div><div style="min-width:0">'
             f'<small>{E(label)}</small><b style="white-space:nowrap">{E(value)}</b>'
-            + (f'<div class="cs-d" style="margin:0;color:#B8912F;font-weight:600">{E(delta)}</div>' if delta else "")
+            + (f'<div class="cs-d" style="margin:0;color:#C8A458;font-weight:700">{E(delta)}</div>' if delta else "")
             + f'<div>{pill}<span class="cs-d">{E(sub)}</span></div></div></div>')
 
 
@@ -54,14 +74,13 @@ def _scale(levels, value, vmin, vmax):
         hi = lo
     segs.sort()
     bars = "".join(f'<div title="{E(n)}" style="flex:{b - a};background:{LV[str(d)]};height:10px"></div>' for a, b, d, n in segs)
-    labs = "".join(f'<div style="flex:{b - a};font-size:.6rem;opacity:.7;text-align:center;overflow:hidden;white-space:nowrap">{E(n)}</div>'
-                   for a, b, d, n in segs)
+    labs = "".join(f'<div title="{E(n)}" style="flex:{b - a}">{E(_SHORT_LAB.get(n, n))}</div>' for a, b, d, n in segs)
     mark = ""
     if value is not None:
         pos = (min(max(value, vmin), vmax) - vmin) / (vmax - vmin) * 100
         mark = f'<div style="position:absolute;left:calc({pos}% - 6px);top:-15px;font-size:.8rem">▼</div>'
     st.markdown(f'<div style="position:relative;margin:18px 0 4px"><div style="display:flex;border-radius:6px;overflow:hidden">{bars}</div>'
-                f'{mark}</div><div style="display:flex">{labs}</div>', unsafe_allow_html=True)
+                f'{mark}</div><div class="cs-sc-labs">{labs}</div>', unsafe_allow_html=True)
 
 
 def ho_so_do(k: dict, row: dict | None) -> dict:
@@ -139,7 +158,7 @@ def hien(k: dict, vai: str = "hlv"):
         _tile("nuoc", "Nước cơ thể", _f(h.get("nuoc"), "lít")),
         _tile("diem", "Điểm InBody", _f(h.get("diem_inbody"), nd=0), sub="trên 100", delta=dl("diem_inbody", nd=0)),
         _tile("tuoi", "Tuổi cơ thể", f"{ba['gia_tri']} tuổi" if ba else "—",
-              {"diem": ba["diem"], "nhan": f"{ba['chenh']:+d} so với tuổi thật" if ba["chenh"] else "Bằng tuổi thật"} if ba else None,
+              {"diem": ba["diem"], "nhan": f"{ba['chenh']:+d} năm tuổi thật" if ba["chenh"] else "Bằng tuổi thật"} if ba else None,
               delta=(f"{ba['gia_tri'] - ba0['gia_tri']:+d} từ lần đầu" if ba and ba0 and co_dau and ba["gia_tri"] != ba0["gia_tri"] else "")),
     ]
     st.markdown(f'<div class="cs-g">{"".join(T)}</div>', unsafe_allow_html=True)

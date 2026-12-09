@@ -1,4 +1,4 @@
-"""v4.7: đầu trang Tổng quan đổi theo giờ trong ngày — việc cần làm NGAY LÚC NÀY.
+"""v5.1 (2026-12-09): đầu trang Tổng quan đổi theo giờ trong ngày — thẻ phẳng Monolith, việc cần làm NGAY LÚC NÀY.
 Sáng 5–10h: cân sáng · bữa sáng · giữ lửa | Trưa–chiều 10–17h: bữa trưa / trước tập · nước · bước chân
 Tối 17–21h: vào buổi tập · bữa sau tập | Cuối ngày 21h–5h: check-in 30 giây · chốt chuỗi giữ lửa."""
 from __future__ import annotations
@@ -11,21 +11,20 @@ from core import cardio as cd, db, dinh_duong as dd
 from core.ui import E
 
 CSS = """<style>
-.kg-card{border-radius:22px;padding:16px 18px 14px;margin:2px 0 12px;border:1px solid rgba(232,199,106,.35);color:#F3ECDC;
-  background:radial-gradient(circle at 90% 0%,rgba(232,199,106,.22),transparent 55%),linear-gradient(135deg,#1C1913,#100E0B)}
-.kg-card.sang{background:radial-gradient(circle at 90% 0%,rgba(246,190,90,.35),transparent 55%),linear-gradient(135deg,#2A2015,#14110C)}
-.kg-card.khuya{background:radial-gradient(circle at 90% 0%,rgba(120,140,220,.25),transparent 55%),linear-gradient(135deg,#151826,#0D0E14)}
-.kg-k{font-size:.66rem;letter-spacing:.16em;font-weight:800;color:#E2BE62;text-transform:uppercase}
-.kg-h{font-size:1.25rem;font-weight:800;margin:2px 0 10px;line-height:1.25}
+.kg-card{border-radius:18px;padding:16px 18px 14px;margin:2px 0 12px;border:1px solid #3D331E;border-top:2px solid #C8A458;color:#F5F2EB;background:#111111}
+.kg-card.sang{border-top-color:#C8A458}
+.kg-card.khuya{border-top-color:#7E8EB8}
+.kg-k{font-size:.66rem;letter-spacing:.16em;font-weight:800;color:#C8A458;text-transform:uppercase}
+.kg-h{font-size:1.22rem;font-weight:800;margin:2px 0 10px;line-height:1.25;color:#F5F2EB}
 .kg-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.kg-g>:last-child:nth-child(odd){grid-column:1/-1}
 @media(max-width:640px){.kg-o{padding:9px 11px}.kg-o .s{font-size:.74rem}.kg-h{font-size:1.1rem}}
 .kg-g a{text-decoration:none!important;color:inherit!important}
-.kg-o{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);border-radius:16px;padding:11px 13px;height:100%}
-.kg-o.chinh{background:linear-gradient(135deg,#E2BE62,#B8923C);color:#17140F;border:none}
-.kg-o.chinh .s{color:#3A2E14}.kg-o.xong{opacity:.6}
-.kg-o .i{font-size:1.3rem}.kg-o .t{font-weight:800;font-size:.95rem;margin-top:2px}.kg-o .s{font-size:.78rem;color:#CFC6B4;margin-top:2px;line-height:1.35}
-.kg-bar{height:7px;border-radius:9px;background:rgba(255,255,255,.12);margin-top:7px;overflow:hidden}
-.kg-bar span{display:block;height:100%;background:#E2BE62;border-radius:9px}
+.kg-o{background:#1A1814;border:1px solid #3D331E;border-radius:14px;padding:11px 13px;height:100%}
+.kg-o.chinh{background:#C8A458;color:#111111;border:1px solid #C8A458}
+.kg-o.chinh .t{color:#111111}.kg-o.chinh .s{color:#2E2410}.kg-o.xong{opacity:.62}
+.kg-o .i{font-size:1.25rem}.kg-o .t{font-weight:800;font-size:.94rem;margin-top:2px;color:#F5F2EB}.kg-o .s{font-size:.78rem;color:#C7C0B2;margin-top:2px;line-height:1.35}
+.kg-bar{height:6px;border-radius:9px;background:#2A241B;margin-top:7px;overflow:hidden}
+.kg-bar span{display:block;height:100%;background:#C8A458;border-radius:9px}
 </style>"""
 
 

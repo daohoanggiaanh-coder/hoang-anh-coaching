@@ -1,4 +1,4 @@
-# Hoàng Anh Coaching v1.0 (2026-10-31) — tiến độ: cân hằng ngày (TB 7 ngày), số đo theo đợt, ảnh 3 góc,
+# Hoàng Anh Coaching v5.1 (2026-12-09) — tiến độ: cân hằng ngày (TB 7 ngày), số đo theo đợt, ảnh 3 góc,
 # báo cáo kết quả đầu khoá + tiến độ (tin Zalo + PDF). Chuyển từ Atlas Academy v3.71 (core/tien_do_rieng.py).
 """Bảng: SoDo (khoá "<mã>|<ngày>|<đợt>") · CanNang ("<mã>|<ngày>") · Anh ("<mã>|<ngày>|<góc>"). Module không import streamlit."""
 from __future__ import annotations
@@ -191,7 +191,9 @@ def nhan_xet_dau_khoa(k: dict, dau: dict) -> list[str]:
     out = []
     b = bmi(dau.get("can_nang"), k.get("chieu_cao"))
     if b:
-        out.append(f"BMI {b:g} — {muc_bmi(b).lower()} (chuẩn người châu Á).")
+        mb = muc_bmi(b)
+        mb_s = mb[:1].lower() + mb[1:] if mb else ""
+        out.append(f"BMI {b:g} — {mb_s} (chuẩn người châu Á).")
     if _so(dau.get("pbf")):
         out.append(f"Tỉ lệ mỡ {dau['pbf']:g}% — mức {muc_mo(dau['pbf'], k.get('gioi_tinh')).lower()}.")
     if _so(dau.get("mo_noi_tang")) and dau["mo_noi_tang"] >= 10:

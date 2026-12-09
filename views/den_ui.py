@@ -1,4 +1,4 @@
-"""v4.9 — 🚦 Đèn giao thông đầu ngày (HLV) · 💰 radar gia hạn · 📄 báo cáo hành trình · ✨ tin Zalo theo tính cách."""
+"""v5.1 (2026-12-09) — 🚦 Đèn giao thông đầu ngày (HLV) · 💰 radar gia hạn · 📄 báo cáo hành trình · ✨ tin Zalo theo tính cách."""
 from __future__ import annotations
 
 import time
@@ -10,12 +10,13 @@ from core import config, db, den
 from core.ui import E
 
 CSS = """<style>
-.dn-sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:4px 0 12px}
-.dn-sum a{text-decoration:none!important;color:inherit!important}
-.dn-s{border-radius:16px;padding:12px 14px;border:1px solid rgba(0,0,0,.08);background:#FFFDF8}
-.dn-s b{display:block;font-size:1.7rem;font-weight:900;line-height:1.1}.dn-s span{font-size:.78rem;color:#6F685B}
+.dn-sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:4px 0 12px;align-items:stretch}
+.dn-sum a{text-decoration:none!important;color:inherit!important;display:block;height:100%}
+.dn-s{border-radius:14px;padding:12px 14px;border:1px solid #E5DCCA;background:#FFFFFF;height:100%;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.dn-s b{display:block;font-size:1.7rem;font-weight:900;line-height:1.1}.dn-s span{font-size:.76rem;color:#6F685B;margin-top:3px;line-height:1.25}
 .dn-s.do b{color:#B4442F}.dn-s.vang b{color:#B8862A}.dn-s.xanh b{color:#1E7B4A}.dn-s.gh b{color:#6B4BA3}
-html[data-hac-theme=dark] .dn-s{background:#1A1814;border-color:#332E25}html[data-hac-theme=dark] .dn-s span{color:#A8A091}
+html[data-hac-theme=dark] .dn-s{background:#1A1814;border-color:#3D331E}html[data-hac-theme=dark] .dn-s span{color:#A8A091}
 @media(max-width:640px){.dn-sum{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .dn-ld{margin:2px 0;font-size:.88rem}.dn-kh{margin:2px 0;font-size:.86rem;color:#1E7B4A}
 html[data-hac-theme=dark] .dn-kh{color:#7BD3A0}
@@ -43,7 +44,7 @@ def tom_tat(DS: list[dict], link: bool = True):
     n = {m: sum(r["mau"] == m for r in R) for m in ("do", "vang", "xanh")}
     gh = sum(1 for r in R if r.get("radar"))
     o = [("do", n["do"], "🔴 cần nhắn ngay"), ("vang", n["vang"], "🟡 cần chỉnh nhẹ"), ("xanh", n["xanh"], "🟢 đang chạy tốt"),
-         ("gh", gh, "💰 sắp hết gói (≤ 21 ngày)")]
+         ("gh", gh, "💰 sắp hết (≤ 21 ngày)")]
     html = "".join((f'<a href="/cam_ket" target="_self">' if link else "") + f'<div class="dn-s {c}"><b>{v}</b><span>{t}</span></div>'
                    + ("</a>" if link else "") for c, v, t in o)
     st.markdown(f'<div class="dn-sum">{html}</div>', unsafe_allow_html=True)
@@ -89,15 +90,15 @@ def bang(DS: list[dict]):
             kh = "".join(f'<div class="dn-kh">★ {E(x["hlv"])}</div>' for x in r["khen"][:3])
             if ld or kh:
                 st.markdown(ld + kh, unsafe_allow_html=True)
-            b1, b2, b3 = st.columns(3)
-            if b1.button("✨ Tin Zalo tuần", key=f"dn_tin_{ma}", use_container_width=True):
-                S[f"dn_mo_{ma}"] = "tin" if S.get(f"dn_mo_{ma}") != "tin" else None
-            if b2.button("📄 Báo cáo hành trình", key=f"dn_ht_{ma}", use_container_width=True,
-                         type="primary" if r.get("radar") else "secondary"):
-                S[f"dn_mo_{ma}"] = "ht" if S.get(f"dn_mo_{ma}") != "ht" else None
             zl = zalo.link(k.get("sdt"))
+            btns = st.columns(3 if zl else 2)
+            if btns[0].button("✨ Tin Zalo tuần", key=f"dn_tin_{ma}", use_container_width=True):
+                S[f"dn_mo_{ma}"] = "tin" if S.get(f"dn_mo_{ma}") != "tin" else None
+            if btns[1].button("📄 Báo cáo hành trình", key=f"dn_ht_{ma}", use_container_width=True,
+                              type="primary" if r.get("radar") else "secondary"):
+                S[f"dn_mo_{ma}"] = "ht" if S.get(f"dn_mo_{ma}") != "ht" else None
             if zl:
-                b3.link_button("💬 Mở Zalo", zl, use_container_width=True)
+                btns[2].link_button("💬 Mở Zalo", zl, use_container_width=True)
             mo = S.get(f"dn_mo_{ma}")
             if mo == "tin":
                 hs = th.ho_so(ma)

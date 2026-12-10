@@ -90,6 +90,10 @@ def man_dang_nhap():
 
 
 from views import bang_gia_ui as _bg_ui  # noqa: E402
+if st.query_params.get("dk"):                       # v5.3: link hồ sơ trước khi lên giáo án — khách KHÔNG thấy gì khác của app
+    from views import dang_ky_ui as _dk_ui
+    _dk_ui.phieu(str(st.query_params.get("dk")))
+    st.stop()
 user = auth.current_user()
 st.session_state["_khoa_mem"] = False                 # v5.0: chỉ phiên khách hết gói mới bật (đặt lại ở nhánh khách)
 if not user:
@@ -107,6 +111,7 @@ if user["role"] == "coach":
         "👥 Khách hàng": [st.Page(V.khach, title="Khách & tài khoản", icon="👤", url_path="khach"),
                          st.Page(V.goi_buoi, title="Gói & buổi tập", icon="📦", url_path="goi_buoi"),
                          st.Page(_bg_ui.trang, title="Bảng giá", icon="💎", url_path="bang_gia"),
+                         st.Page("views/dang_ky_trang.py", title="Hồ sơ đăng ký", icon="📝", url_path="ho_so_dk"),
                          st.Page(V.thong_ke_buoi, title="Thống kê buổi tập", icon="📊", url_path="thong_ke_buoi"),
                          st.Page("views/f1_ui.py", title="Tư vấn F1 · F2", icon="🎯", url_path="f1"),
                          st.Page(V.thau_hieu, title="Thấu hiểu khách 🔒", icon="🧠", url_path="thau_hieu"),

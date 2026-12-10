@@ -89,6 +89,7 @@ def man_dang_nhap():
     ui.footer()
 
 
+from views import bang_gia_ui as _bg_ui  # noqa: E402
 user = auth.current_user()
 st.session_state["_khoa_mem"] = False                 # v5.0: chỉ phiên khách hết gói mới bật (đặt lại ở nhánh khách)
 if not user:
@@ -105,6 +106,7 @@ if user["role"] == "coach":
                       st.Page(V.cam_ket, title="Đèn giao thông khách", icon="🚦", url_path="cam_ket")],
         "👥 Khách hàng": [st.Page(V.khach, title="Khách & tài khoản", icon="👤", url_path="khach"),
                          st.Page(V.goi_buoi, title="Gói & buổi tập", icon="📦", url_path="goi_buoi"),
+                         st.Page(_bg_ui.trang, title="Bảng giá", icon="💎", url_path="bang_gia"),
                          st.Page(V.thong_ke_buoi, title="Thống kê buổi tập", icon="📊", url_path="thong_ke_buoi"),
                          st.Page("views/f1_ui.py", title="Tư vấn F1 · F2", icon="🎯", url_path="f1"),
                          st.Page(V.thau_hieu, title="Thấu hiểu khách 🔒", icon="🧠", url_path="thau_hieu"),

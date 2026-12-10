@@ -1,4 +1,4 @@
-# Hoàng Anh Coaching · v5.1 · 2026-12-09
+# Hoàng Anh Coaching · v5.2 · 2026-12-10
 
 **Mới ở v1.1:** 🏋️ **Giáo án khách phong cách Atlas** (chuyển nguyên từ Atlas Academy v3.64): giáo án tuần tự xếp theo mục tiêu ·
 trình độ · số buổi · 9 dạng lịch (toàn thân, chuỗi trước/sau, PPL, trên/dưới, tăng mông nữ, circuit, chiều cao, sai lệch tư thế) ·

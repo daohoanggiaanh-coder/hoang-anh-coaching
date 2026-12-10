@@ -13,13 +13,13 @@ CSS = f"""<style>
 .bg-hd h2{{font-size:2rem;font-weight:900;margin:.2rem 0 .1rem;color:{bg.NGA}!important}}.bg-hd p{{color:{bg.MUTE};font-size:.84rem;margin:0}}
 .bg-nh{{display:flex;align-items:center;gap:12px;margin:22px 0 12px;font-size:.8rem;letter-spacing:.2em;font-weight:800;color:{bg.GOLD}}}
 .bg-nh:after{{content:"";flex:1;height:1px;background:{bg.VIEN}}}
-.bg-g{{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}}
+.bg-g{{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px}}
 .bg-c{{position:relative;background:{bg.CARD};border:1px solid {bg.VIEN};border-radius:20px;padding:20px 18px 16px}}
 .bg-c.nb{{border:2px solid {bg.GOLD};background:#221D14}}
 .bg-tag{{display:inline-block;background:{bg.GOLD};color:{bg.NEN};border-radius:99px;padding:2px 10px;font-size:.66rem;font-weight:900;
   letter-spacing:.08em;margin-bottom:8px}}
 .bg-c h4{{text-align:left!important;margin:0 0 6px;font-size:1.06rem;font-weight:800;color:{bg.NGA}!important}}
-.bg-gia{{font-size:2rem;font-weight:900;color:{bg.GOLD2};line-height:1.1}}.bg-gia small{{font-size:.86rem;color:{bg.MUTE};font-weight:600}}
+.bg-gia{{font-size:1.75rem;white-space:nowrap;font-weight:900;color:{bg.GOLD2};line-height:1.1}}.bg-gia small{{font-size:.86rem;color:{bg.MUTE};font-weight:600}}
 .bg-phu{{color:#7BD3A0;font-weight:700;font-size:.8rem;margin-top:4px}}
 .bg-c ul{{margin:10px 0 0;padding-left:18px}}.bg-c li{{font-size:.84rem;color:#D9D2C2;margin:3px 0}}
 .bg-ck{{margin-top:22px;border-top:1px solid {bg.VIEN};padding-top:14px;font-size:.84rem;color:{bg.NGA}}}

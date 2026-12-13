@@ -90,6 +90,7 @@ def man_dang_nhap():
 
 
 from views import bang_gia_ui as _bg_ui  # noqa: E402
+from views import lich_day_ui as _ld_ui  # noqa: E402
 if st.query_params.get("dk"):                       # v5.3: link hồ sơ trước khi lên giáo án — khách KHÔNG thấy gì khác của app
     from views import dang_ky_ui as _dk_ui
     _dk_ui.phieu(str(st.query_params.get("dk")))
@@ -105,6 +106,7 @@ if user["role"] == "coach":
     from views import coach as V
     pages = {                                           # v3.7: chia nhóm theo việc trong ngày cho dễ tìm
         "📅 Hôm nay": [st.Page(V.lich, title="Lịch & nhắc tập", icon="📅", url_path="lich", default=True),
+                      st.Page(_ld_ui.trang, title="Lịch dạy tuần", icon="🗓", url_path="lich_day"),
                       st.Page(V.tong_ket, title="Tổng kết ngày", icon="📝", url_path="tong_ket"),
                       st.Page(V.cham_soc, title="Chăm sóc khách", icon="✨", url_path="cham_soc"),
                       st.Page(V.cam_ket, title="Đèn giao thông khách", icon="🚦", url_path="cam_ket")],

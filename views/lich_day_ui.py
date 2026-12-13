@@ -1,0 +1,175 @@
+"""v5.4 (2026-12-13) — 🗓 LỊCH DẠY TUẦN (chỉ HLV thấy): lịch tuần kiểu Atlas, chỉ buổi HLV dạy.
+Nguồn: Google Calendar phòng Atlas (lọc theo tên HLV) + lịch trong app. Xem core/lich_day.py."""
+from __future__ import annotations
+
+import html
+from datetime import timedelta
+
+import streamlit as st
+
+from core import db, lich_day as LD, store, ui
+
+E = html.escape
+VANG, XANH = "#C8A458", "#5B7A99"
+
+CSS = """<style>
+.ld-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:6px 0 8px}
+.ld-day{background:#F3EFE6;border-radius:12px;padding:8px 7px;min-height:150px;border-top:3px solid transparent}
+.ld-day.hom{background:#FBF5E6;border-top-color:#C8A458}
+.ld-day .h{font-weight:800;font-size:.82rem;margin-bottom:6px;color:#1C1B19;display:flex;justify-content:space-between}
+.ld-day.hom .h{color:#9A7A2E}
+.ld-day .h small{font-weight:500;color:#8A8478}
+.ld-day .h i{font-style:normal;font-weight:700;font-size:.7rem;background:#111111;color:#F5F2EB;border-radius:999px;padding:0 7px}
+.ld-chip{background:#FFFFFF;border:1px solid rgba(17,17,17,.08);border-left:4px solid #C8A458;border-radius:10px;padding:7px 8px 6px;
+  margin:0 0 7px;line-height:1.25;box-shadow:0 2px 8px -6px rgba(20,16,8,.25)}
+.ld-chip .r{display:flex;align-items:center;gap:7px}
+.ld-av{flex:0 0 auto;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:.72rem;font-weight:800;color:#111111}
+.ld-chip .g{font-weight:800;font-size:.8rem;color:#111111;font-variant-numeric:tabular-nums}
+.ld-chip .n{font-size:.76rem;font-weight:600;color:#1C1B19;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ld-chip .f{display:flex;justify-content:space-between;gap:4px;margin-top:5px;padding-top:4px;border-top:1px solid rgba(17,17,17,.06);
+  font-size:.62rem;color:#6B665C;white-space:nowrap}
+.ld-chip.da_tap{border-left-color:#2E7D4F}
+.ld-chip.da_qua{opacity:.72}
+.ld-chip.huy{background:#F3F1EC;border-left-color:#C9C2B4;opacity:.6}
+.ld-chip.huy .n,.ld-chip.huy .g{text-decoration:line-through}
+.ld-chip.ngoai{border-left-color:#5B7A99}
+.ld-empty{font-size:.7rem;color:#A8A091;text-align:center;padding-top:18px}
+.ld-lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.74rem;color:#6B665C;margin:2px 0 8px}
+.ld-lg span{display:inline-flex;align-items:center;gap:5px}
+.ld-lg b{width:12px;height:12px;border-radius:3px;display:inline-block}
+.ld-src{font-size:.82rem;color:#4A4740;margin:2px 0 6px}
+.ld-hn{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px}
+.ld-hn .c{flex:0 0 auto;background:#111111;color:#F5F2EB;border-radius:12px;padding:8px 12px;min-width:112px}
+.ld-hn .c b{display:block;color:#C8A458;font-size:.95rem;font-variant-numeric:tabular-nums}
+.ld-hn .c span{font-size:.8rem;font-weight:600}
+.st-key-ld_nav [data-testid="stHorizontalBlock"]{flex-wrap:nowrap!important;gap:6px!important}
+.st-key-ld_nav [data-testid="stColumn"]{min-width:0!important;width:auto!important;flex:1 1 0!important}
+.st-key-ld_nav button{padding-left:4px!important;padding-right:4px!important;white-space:nowrap}
+@media (max-width:900px){.ld-week{grid-template-columns:repeat(2,minmax(0,1fr))}.ld-day{min-height:90px}}
+html[data-hac-theme=dark] .ld-day{background:#1A1814}
+html[data-hac-theme=dark] .ld-day.hom{background:#221D12}
+html[data-hac-theme=dark] .ld-day .h{color:#F5F2EB}
+html[data-hac-theme=dark] .ld-day .h i{background:#C8A458;color:#111111}
+html[data-hac-theme=dark] .ld-chip{background:#111111;border-color:#3D331E}
+html[data-hac-theme=dark] .ld-chip .g,html[data-hac-theme=dark] .ld-chip .n{color:#F5F2EB}
+html[data-hac-theme=dark] .ld-chip .f{color:#A8A091;border-top-color:#3D331E}
+html[data-hac-theme=dark] .ld-chip.huy{background:#1A1814}
+html[data-hac-theme=dark] .ld-src,html[data-hac-theme=dark] .ld-lg{color:#A8A091}
+</style>"""
+
+NHAN = {"da_tap": "✓ đã tập", "xong": "✓ đã tập", "huy": "nghỉ", "da_qua": "đã qua", "hom_nay": "hôm nay", "sap_toi": ""}
+
+
+def _tat(ten: str) -> str:
+    w = LD.bo_xung_ho(LD.norm(ten)).split() or ["?"]
+    return w[-1][:1].upper() + (w[-2][:1].upper() if len(w) > 1 and len(w[-1]) < 3 else "")
+
+
+def _chip(x: dict) -> str:
+    tt = "da_tap" if x["trang_thai"] == "xong" else x["trang_thai"]
+    ngoai = not x.get("ma")
+    col = XANH if ngoai else VANG
+    nguon = " + ".join(n for n, c in (("Atlas", "atlas"), ("App", "app")) if c in x["nguon"])
+    nhan = NHAN.get(tt, "")
+    tip = f' title="{E(x["tieu_de"])}"' if x.get("tieu_de") else ""
+    return (f'<div class="ld-chip {tt}{" ngoai" if ngoai else ""}"{tip}><div class="r">'
+            f'<div class="ld-av" style="background:{col}">{E(_tat(x["ho_ten"] if x.get("ho_ten") else x["ten"]))}</div>'
+            f'<div style="min-width:0;flex:1"><div class="g">{E(store.gio_s(x["gio"]) or "—")}</div>'
+            f'<div class="n">{E(x["ten"])}{" 👥" if x.get("nhom") else ""}</div></div></div>'
+            f'<div class="f"><span>{E(nhan)}</span><span style="color:{col};font-weight:700">{E(nguon)}</span></div></div>')
+
+
+def trang():
+    from views.coach import _user
+    u = _user()
+    st.markdown(CSS, unsafe_allow_html=True)
+    hom = db.now_vn().date()
+    S = st.session_state
+    S.setdefault("_ld_tuan", LD.tuan_dau(hom))
+    W0 = S["_ld_tuan"]
+    ds = store.clients()
+    cd = LD.cai_dat()
+    with st.spinner("Đang đọc lịch…"):
+        R = LD.buoi_tuan(W0, W0 + timedelta(days=6), ds, cd)
+    it = R["items"]
+    hd = [x for x in it if x["trang_thai"] != "huy"]
+    ui.hero("LỊCH DẠY", f"{len(hd)} buổi tuần này",
+            f"{W0:%d/%m} – {W0 + timedelta(days=6):%d/%m/%Y} · {len({x.get('ma') or LD.key(x['ten']) for x in hd})} khách"
+            + (f" · hôm nay {len([x for x in hd if x['ngay'] == hom])} buổi" if W0 <= hom <= W0 + timedelta(days=6) else ""))
+
+    if R["ok_gcal"]:
+        n_at = len([x for x in it if "atlas" in x["nguon"]])
+        st.markdown(f'<div class="ld-src"><span style="color:#2E7D4F">●</span> <b>Đã đọc Google Calendar Atlas</b> · '
+                    f'{n_at} buổi có tên HLV <b>{E(", ".join(cd["ten_hlv"]))}</b> · cập nhật {E(R["luc"])}'
+                    f' — cộng thêm buổi trong lịch app.</div>', unsafe_allow_html=True)
+    else:
+        st.markdown(f'<div class="ld-src"><span style="color:#B4442F">●</span> Chưa đọc được Google Calendar Atlas'
+                    f'{" (" + E(R["loi"]) + ")" if R["loi"] else ""} — đang hiện lịch trong app.</div>', unsafe_allow_html=True)
+
+    # hôm nay — dải nhanh cho điện thoại
+    if W0 <= hom <= W0 + timedelta(days=6):
+        hn = [x for x in hd if x["ngay"] == hom]
+        if hn:
+            st.markdown('<div class="ld-hn">' + "".join(
+                f'<div class="c"><b>{E(store.gio_s(x["gio"]) or "—")}</b><span>{E(x["ten"])}</span></div>' for x in hn)
+                + "</div>", unsafe_allow_html=True)
+
+    nav = st.container(key="ld_nav")
+    a, b, c, d = nav.columns([1, 1.1, 1, 1], vertical_alignment="bottom")
+    if a.button("‹ Trước", use_container_width=True, key="ld_tr"):
+        S["_ld_tuan"] -= timedelta(days=7)
+        st.rerun()
+    if b.button("Tuần này", use_container_width=True, key="ld_nay", type="primary" if W0 == LD.tuan_dau(hom) else "secondary"):
+        S["_ld_tuan"] = LD.tuan_dau(hom)
+        st.rerun()
+    if c.button("Sau ›", use_container_width=True, key="ld_sau"):
+        S["_ld_tuan"] += timedelta(days=7)
+        st.rerun()
+    if d.button("↻ Tải", use_container_width=True, key="ld_tl", help="Đọc lại Google Calendar ngay (bình thường tự nhớ 5 phút)"):
+        LD.xoa_cache()
+        st.rerun()
+
+    cols = []
+    for i in range(7):
+        dd = W0 + timedelta(days=i)
+        day = [x for x in it if x["ngay"] == dd]
+        n = len([x for x in day if x["trang_thai"] != "huy"])
+        cols.append(f'<div class="ld-day{" hom" if dd == hom else ""}"><div class="h"><span>{LD.THU[i]} <small>{dd:%d/%m}</small></span>'
+                    + (f"<i>{n}</i>" if n else "") + "</div>"
+                    + ("".join(_chip(x) for x in day) or '<div class="ld-empty">Trống</div>') + "</div>")
+    st.markdown('<div class="ld-week">' + "".join(cols) + "</div>", unsafe_allow_html=True)
+    st.markdown('<div class="ld-lg"><span><b style="background:#C8A458"></b>Khách trong app</span>'
+                '<span><b style="background:#5B7A99"></b>Chỉ có trên lịch Atlas</span>'
+                '<span><b style="background:#2E7D4F"></b>Đã tập</span>'
+                '<span><b style="background:#C9C2B4"></b>Nghỉ (gạch ngang)</span><span>👥 buổi nhóm</span></div>',
+                unsafe_allow_html=True)
+    if not it:
+        st.info("Tuần này chưa có buổi nào. Lễ tân nhập lịch trên Google Calendar Atlas với tiêu đề **H.Anh - Tên khách** "
+                "là lịch tự hiện ở đây.")
+
+    # ------------------------------------------------------------ cài đặt
+    with st.expander("⚙️ Tên của bạn trên lịch Atlas · nối tên khách", expanded=False):
+        st.caption("Lịch chỉ lấy sự kiện có phần HLV (trước dấu “-”) trùng một trong các tên dưới đây. Không phân biệt hoa thường, dấu, dấu chấm.")
+        txt = st.text_input("Tên HLV trên lịch (cách nhau bằng dấu phẩy)", ", ".join(cd["ten_hlv"]), key="ld_ten")
+        noi = dict(cd["noi"])
+        if R["chua_noi"]:
+            st.markdown(f"**Tên khách trên lịch chưa khớp với khách trong app** · {len(R['chua_noi'])}  \n"
+                        "<span style='font-size:.8rem;color:#8A8478'>Không nối vẫn hiện trên lịch (màu xanh xám). "
+                        "Nối để buổi đó gộp với lịch app và hiện đúng tên khách.</span>", unsafe_allow_html=True)
+            by = {k["ma"]: k for k in ds}
+            opt = [""] + sorted(by, key=lambda m: str(by[m].get("ho_ten", "")).lower()) + ["-"]
+            for i, t in enumerate(R["chua_noi"][:20]):
+                pick = st.selectbox(f"“{t}” là", opt, key=f"ld_n_{i}",
+                                    format_func=lambda m: "Chưa chọn" if not m else ("Không phải khách app — chỉ hiện tên" if m == "-"
+                                                                                       else f"{by[m].get('ho_ten', '')} · {m}"))
+                if pick:
+                    noi[LD.key(t)] = "" if pick == "-" else pick
+        if st.button("Lưu", type="primary", key="ld_luu"):
+            ten = [x.strip() for x in txt.split(",") if x.strip()] or LD.TEN_HLV_MAC
+            if LD.luu_cai_dat(ten, noi, u.get("name", "HLV")):
+                LD.xoa_cache()
+                st.success("Đã lưu.")
+                st.rerun()
+            else:
+                st.error("Chưa lưu được, thử lại.")

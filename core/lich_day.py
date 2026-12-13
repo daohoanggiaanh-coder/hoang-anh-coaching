@@ -77,8 +77,11 @@ def cai_dat() -> dict:
     return {"ten_hlv": ten, "noi": v.get("noi") or {}}
 
 
-def luu_cai_dat(ten_hlv: list[str], noi: dict, nguoi: str) -> bool:
-    return db.append("DinhDuong", KEY, {"ten_hlv": ten_hlv, "noi": noi}, nguoi)
+def luu_cai_dat(ten_hlv: list[str], noi: dict, nguoi: str, **them) -> bool:
+    """Gộp với cài đặt cũ (giữ lịch cố định khách ngoài app, cài đặt lịch trống…)."""
+    v = {a: b for a, b in (db.latest("DinhDuong").get(KEY) or {}).items() if not str(a).startswith("_")}
+    v.update({"ten_hlv": ten_hlv, "noi": noi, **them})
+    return db.append("DinhDuong", KEY, v, nguoi)
 
 
 def _khop_cuoi(full: str, toks: list[str]) -> bool:

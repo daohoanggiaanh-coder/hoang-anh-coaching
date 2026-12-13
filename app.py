@@ -95,6 +95,10 @@ if st.query_params.get("dk"):                       # v5.3: link hồ sơ trư�
     from views import dang_ky_ui as _dk_ui
     _dk_ui.phieu(str(st.query_params.get("dk")))
     st.stop()
+if st.query_params.get("trong"):                    # v5.7: lịch trống cho khách tiềm năng — không đăng nhập, không thấy gì khác
+    from views import lich_trong_ui as _lt_ui
+    _lt_ui.trang_khach(str(st.query_params.get("trong")))
+    st.stop()
 if st.query_params.get("dan") or st.query_params.get("bo"):   # v5.5.1: link thêm / bỏ nhanh lịch — giữ qua bước đăng nhập
     st.session_state["_ld_dan"] = (str(st.query_params.get("dan") or ""), str(st.query_params.get("tu") or ""),
                                    str(st.query_params.get("bo") or ""))

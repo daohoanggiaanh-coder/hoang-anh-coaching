@@ -108,6 +108,8 @@ def trang():
     ds = store.clients()
     if st.session_state.get("_ld_dan"):
         _link_nhanh(u, ds, hom)
+    from views import lich_trong_ui as LTU
+    LTU.thong_bao_hlv(u.get("name", "HLV"))
     kq_ = st.session_state.pop("ld_kq", [])
     if kq_:
         st.success("Đã cập nhật lịch:  \n" + "  \n".join(kq_))
@@ -177,6 +179,7 @@ def trang():
                 "là lịch tự hiện ở đây.")
 
     _them_lich(u, ds, hom)
+    LTU.cai_dat_hlv(u.get("name", "HLV"))
 
     # ------------------------------------------------------------ cài đặt
     with st.expander("⚙️ Tên của bạn trên lịch Atlas · nối tên khách", expanded=False):

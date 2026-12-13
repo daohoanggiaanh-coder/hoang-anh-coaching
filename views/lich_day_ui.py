@@ -87,7 +87,7 @@ def _chip(x: dict, anh_hlv: str = "") -> str:
     tt = "da_tap" if x["trang_thai"] == "xong" else x["trang_thai"]
     ngoai = not x.get("ma")
     col = XANH if ngoai else VANG
-    nguon = " + ".join(n for n, c in (("Atlas", "atlas"), ("App", "app")) if c in x["nguon"])
+    nguon = " + ".join(n for n, c in (("Atlas", "atlas"), ("App", "app"), ("Cố định", "tay")) if c in x["nguon"])
     nhan = NHAN.get(tt, "")
     tip = (f' title="{E(x.get("ho_ten") or x["ten"])}' + (f' · Google Calendar: {E(x["tieu_de"])}' if x.get("tieu_de") else "") + '"')
     return (f'<div class="ld-chip {tt}{" ngoai" if ngoai else ""}"{tip}><div class="r">'
@@ -171,6 +171,8 @@ def trang():
         st.info("Tuần này chưa có buổi nào. Lễ tân nhập lịch trên Google Calendar Atlas với tiêu đề **H.Anh - Tên khách** "
                 "là lịch tự hiện ở đây.")
 
+    _them_lich(u, ds, hom)
+
     # ------------------------------------------------------------ cài đặt
     with st.expander("⚙️ Tên của bạn trên lịch Atlas · nối tên khách", expanded=False):
         st.caption("Lịch chỉ lấy sự kiện có phần HLV (trước dấu “-”) trùng một trong các tên dưới đây. Không phân biệt hoa thường, dấu, dấu chấm.")
@@ -196,3 +198,93 @@ def trang():
                 st.rerun()
             else:
                 st.error("Chưa lưu được, thử lại.")
+
+
+def _ten_thu(ts) -> str:
+    return " ".join(LD.THU[int(t)] for t in sorted(ts))
+
+
+def _them_lich(u: dict, ds: list[dict], hom):
+    """v5.5 — ➕ Thêm lịch khách: lịch cố định hằng tuần (khách trong app → lưu vào hồ sơ khách; ngoài app → chỉ lịch dạy)."""
+    ui.sec("➕ Thêm lịch khách")
+    nguoi = u.get("name", "HLV")
+    by = {k["ma"]: k for k in ds}
+    dang = sorted([k for k in ds if (k.get("trang_thai") or "Đang tập") == "Đang tập"], key=lambda k: str(k.get("ho_ten", "")).lower())
+    t1, t2, t3 = st.tabs(["Thêm 1 khách", "Dán nhiều dòng", "Lịch cố định đang có"])
+    with t1:
+        NGOAI = "__ngoai__"
+        ma = st.selectbox("Khách", [NGOAI] + [k["ma"] for k in dang], key="ld_k",
+                          format_func=lambda m: "✍️ Khách ngoài app (gõ tên)" if m == NGOAI else
+                          f"{by[m].get('ho_ten', '')}" + (f" · {by[m].get('goi_khach')}" if by[m].get("goi_khach") else ""))
+        ten = st.text_input("Tên khách (như lễ tân ghi, vd chú Peter)", key="ld_ten_k") if ma == NGOAI else ""
+        thu = st.pills("Ngày trong tuần", LD.THU, selection_mode="multi", key="ld_thu") or []
+        a, b = st.columns(2)
+        gio = a.time_input("Giờ", value=None, step=900, key="ld_gio")
+        tu = b.date_input("Áp dụng từ", value=LD.tuan_dau(hom), format="DD/MM/YYYY", key="ld_tu")
+        if st.button("➕ Thêm lịch", type="primary", key="ld_them",
+                     disabled=not thu or gio is None or (ma == NGOAI and not ten.strip())):
+            ok, mo = LD.them_lich(ten if ma == NGOAI else ma, [LD.THU.index(x) for x in thu], gio.strftime("%H:%M"), tu, nguoi, ds,
+                                  la_ma=ma != NGOAI)
+            if ok:
+                st.success(f"Đã thêm: {mo}")
+                st.rerun()
+            else:
+                st.error(f"Chưa thêm được: {mo}")
+    with t2:
+        st.caption("Mỗi khách 1 dòng: **tên · ngày · giờ**. Ngày viết liền như 246 (T2-T4-T6), 357, hoặc “thứ 3”, CN. "
+                   "Khác giờ thì cách nhau dấu phẩy: *chị Hà thứ 3 17h30, thứ 7 13h30*.")
+        txt = st.text_area("Danh sách", key=f"ld_dan{st.session_state.get('ld_dan_n', 0)}", height=170,
+                           placeholder="chú Peter 246 17h30\nKiệt 246 16h30\nchị Hà thứ 3 17h30, thứ 7 13h30")
+        ds_doc, loi = [], []
+        for dong in (txt or "").splitlines():
+            if not dong.strip():
+                continue
+            r = LD.doc_dong(dong)
+            (ds_doc.extend(r) if r else loi.append(dong.strip()))
+        if ds_doc:
+            noi = LD.cai_dat()["noi"]
+            for r in ds_doc:
+                m_ = LD.khop(r["ten"], ds, noi)
+                r["ma"] = m_
+                st.markdown(f"• **{E(r['ten'])}** — {_ten_thu(r['thu'])} · {store.gio_s(r['gio'])} · "
+                            + (f"<span style='color:#2E7D4F'>khách trong app: {E(by[m_].get('ho_ten', ''))}</span>" if m_ else
+                               "<span style='color:#5B7A99'>ngoài app (chỉ hiện ở lịch dạy)</span>"), unsafe_allow_html=True)
+        for l_ in loi:
+            st.markdown(f"<span style='color:#B4442F'>⚠ Không đọc được ngày / giờ: {E(l_)}</span>", unsafe_allow_html=True)
+        tu2 = st.date_input("Áp dụng từ", value=LD.tuan_dau(hom), format="DD/MM/YYYY", key="ld_tu2")
+        if st.button(f"➕ Thêm {len(ds_doc)} lịch", type="primary", key="ld_them_n", disabled=not ds_doc):
+            kq = []
+            for r in ds_doc:
+                ok, mo = LD.them_lich(r["ma"] or r["ten"], r["thu"], r["gio"], tu2, nguoi, store.clients(), la_ma=bool(r["ma"]))
+                kq.append(("✅ " if ok else "❌ ") + mo)
+            S = st.session_state
+            S["ld_kq"] = kq
+            S["ld_dan_n"] = S.get("ld_dan_n", 0) + 1
+            st.rerun()
+        for x in st.session_state.pop("ld_kq", []):
+            st.markdown(x)
+    with t3:
+        dong = []
+        for k in dang:
+            for x in LD.store.lich_co_dinh(k):
+                if x.get("den") and (store._d(x["den"]) or hom) < hom:
+                    continue
+                dong.append({"ma": k["ma"], "ten": k.get("ho_ten", ""), "thu": [int(x["thu"])], "gio": str(x.get("gio", "")), "app": True})
+        for x in LD.lich_rieng():
+            if x.get("den") and (store._d(x["den"]) or hom) < hom:
+                continue
+            dong.append({"ma": None, "ten": x["ten"], "thu": list(x["thu"]), "gio": str(x["gio"]), "app": False})
+        gom: dict = {}
+        for d in dong:
+            g = gom.setdefault((d["ma"] or LD.key(d["ten"]), d["gio"]), {**d, "thu": []})
+            g["thu"] = sorted(set(g["thu"]) | set(d["thu"]))
+        if not gom:
+            st.caption("Chưa có lịch cố định nào.")
+        for i, d in enumerate(sorted(gom.values(), key=lambda d: (LD.norm(d["ten"]), d["gio"]))):
+            a, b = st.columns([4, 1], vertical_alignment="center")
+            a.markdown(f"**{E(d['ten'])}** · {_ten_thu(d['thu'])} · {store.gio_s(d['gio'])}"
+                       + ("" if d["app"] else " <span style='font-size:.75rem;color:#5B7A99'>ngoài app</span>"), unsafe_allow_html=True)
+            if b.button("Bỏ", key=f"ld_x_{i}", use_container_width=True, help="Bỏ lịch này từ hôm nay (các buổi đã qua giữ nguyên)"):
+                ok = all(LD.xoa_lich(d["ma"], d["ten"], t, d["gio"], hom, nguoi) for t in d["thu"])
+                (st.success if ok else st.error)("Đã bỏ." if ok else "Chưa bỏ được.")
+                st.rerun()

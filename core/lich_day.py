@@ -323,6 +323,14 @@ def buoi_tuan(tu: date, den: date, ds: list[dict] | None = None, cd: dict | None
                 items.append({"ngay": nd, "gio": gio, "ten": t, "ho_ten": ka["ho_ten"] if ka else "", "ten_lich": t, "ma": ma,
                               "nguon": {"atlas"}, "trang_thai": "hen", "tieu_de": e.get("tieu_de", ""),
                               "nhom": len(p["khach"]) > 1, "anh": (ka or {}).get("anh", "")})
+    for r in buoi_rieng(tu, den):                         # v5.5: lịch cố định của khách ngoài app
+        cung = [x for x in items if x["ngay"] == r["ngay"] and x.get("ten_lich") and key(x["ten_lich"]) == key(r["ten"])]
+        if cung:
+            cung[0]["nguon"].add("tay")
+            continue
+        ka = khop_atlas(r["ten"], ak, cd["ten_hlv"]) if ak else None
+        items.append({"ngay": r["ngay"], "gio": r["gio"], "ten": r["ten"], "ho_ten": ka["ho_ten"] if ka else "", "ten_lich": r["ten"],
+                      "ma": None, "nguon": {"tay"}, "trang_thai": "hen", "tieu_de": "", "nhom": False, "anh": (ka or {}).get("anh", "")})
     try:
         B = store.buoi(ds, tu, den)
     except Exception:  # noqa: BLE001
@@ -364,3 +372,128 @@ def buoi_tuan(tu: date, den: date, ds: list[dict] | None = None, cd: dict | None
 
 def tuan_dau(d: date) -> date:
     return d - timedelta(days=d.weekday())
+
+
+# ------------------------------------------------------------------ v5.5: thêm lịch khách (lịch cố định hằng tuần)
+_THU_SO = {"2": 0, "3": 1, "4": 2, "5": 3, "6": 4, "7": 5, "8": 6}
+
+
+def doc_thu(s: str) -> list[int]:
+    """"246" / "2,4,6" / "thứ 3" / "T3 T5" / "cn" → [0, 2, 4] (T2 = 0 … CN = 6)."""
+    t = norm(s).replace("chu nhat", " 8 ").replace("cn", " 8 ")
+    out: list[int] = []
+    for so in re.findall(r"\d+", t):
+        for ch in so:
+            if ch in _THU_SO and _THU_SO[ch] not in out:
+                out.append(_THU_SO[ch])
+    return sorted(out)
+
+
+def doc_dong(dong: str) -> list[dict]:
+    """"chú Peter 246 17h30" · "chị Hà thứ 3 17h30, thứ 7 13h30" · "Đông 356 18h30"
+    → [{ten, thu:[...], gio}] (mỗi cặp ngày–giờ 1 mục)."""
+    s = str(dong or "").strip(" -•*\t")
+    if not s:
+        return []
+    ms = [x for x in (re.search(r"(?:\bth[ứu]\b|\bt\d|\bcn\b|\bch[ủu] nh[ậa]t\b|\b[2-8]{1,7}\b)", s, re.I),
+                      _GIO.search(s)) if x]
+    if not ms:
+        return []
+    bd = min(x.start() for x in ms)
+    ten = s[:bd].strip(" ,:-")
+    con = s[bd:]
+    out = []
+    for phan in re.split(r"[,;]|\bvà\b", con):
+        g = gio_tu_chu(phan)
+        thu_txt = _GIO.sub(" ", phan)
+        thu = doc_thu(re.sub(r"th[ứu]", " ", thu_txt, flags=re.I).replace("T", " ").replace("t", " "))
+        if thu and g:
+            out.append({"ten": ten, "thu": thu, "gio": g})
+        elif thu and out:
+            out[-1]["thu"] = sorted(set(out[-1]["thu"]) | set(thu))
+        elif g and out and not out[-1].get("gio"):
+            out[-1]["gio"] = g
+    if out and not out[0]["ten"]:
+        return []
+    return out
+
+
+def lich_rieng(cd: dict | None = None) -> list[dict]:
+    """Lịch cố định của khách KHÔNG có trong app (chỉ hiện trên Lịch dạy tuần)."""
+    v = db.latest("DinhDuong").get(KEY) or {}
+    return [x for x in (v.get("rieng") or []) if x.get("ten") and "thu" in x]
+
+
+def _luu_rieng(ds: list[dict], nguoi: str) -> bool:
+    v = dict(db.latest("DinhDuong").get(KEY) or {})
+    v = {a: b for a, b in v.items() if not str(a).startswith("_")}
+    v.setdefault("ten_hlv", TEN_HLV_MAC)
+    v["rieng"] = ds
+    return db.append("DinhDuong", KEY, v, nguoi)
+
+
+def them_lich(ten_hoac_ma: str, thu: list[int], gio: str, tu: date, nguoi: str, ds: list[dict] | None = None,
+              la_ma: bool = False) -> tuple[bool, str]:
+    """Khách trong app → thêm vào lịch cố định của khách (mọi trang trong app đều thấy).
+    Khách ngoài app → lưu riêng cho Lịch dạy tuần. → (ok, mô tả)."""
+    ds = store.clients() if ds is None else ds
+    gio = gio_tu_chu(gio) or str(gio)[:5]
+    if not thu or not gio:
+        return False, "thiếu ngày hoặc giờ"
+    ma = ten_hoac_ma if la_ma else khop(ten_hoac_ma, ds, cai_dat()["noi"])
+    if ma:
+        k = next((x for x in ds if x["ma"] == ma), None)
+        if not k:
+            return False, "không thấy khách"
+        L = store.lich_co_dinh(k)
+        moi = 0
+        for t in thu:
+            if not any(int(x["thu"]) == t and str(x.get("gio")) == gio and not x.get("den") for x in L):
+                L.append({"thu": t, "gio": gio, "tu": tu.isoformat()})
+                moi += 1
+        k = {**k, "lich": L}
+        ok = store.save_client(k, nguoi) if moi else True
+        return ok, f"{k.get('ho_ten', '')} (khách trong app) · thêm {moi} buổi/tuần"
+    R = lich_rieng()
+    R = [x for x in R if not (key(x["ten"]) == key(ten_hoac_ma) and str(x.get("gio")) == gio and set(x["thu"]) == set(thu))]
+    R.append({"ten": ten_hoac_ma.strip(), "thu": thu, "gio": gio, "tu": tu.isoformat()})
+    return _luu_rieng(R, nguoi), f"{ten_hoac_ma.strip()} (ngoài app) · {len(thu)} buổi/tuần"
+
+
+def xoa_lich(ma: str | None, ten: str, thu: int, gio: str, tu: date, nguoi: str, ds: list[dict] | None = None) -> bool:
+    """Bỏ 1 buổi cố định từ ngày `tu` (các tuần trước giữ nguyên)."""
+    if ma:
+        ds = store.clients() if ds is None else ds
+        k = next((x for x in ds if x["ma"] == ma), None)
+        if not k:
+            return False
+        L = []
+        for x in store.lich_co_dinh(k):
+            if int(x["thu"]) == thu and str(x.get("gio")) == gio and not x.get("den"):
+                if x.get("tu") and (store._d(x["tu"]) or date.min) >= tu:
+                    continue
+                x = {**x, "den": (tu - timedelta(days=1)).isoformat()}
+            L.append(x)
+        return store.save_client({**k, "lich": L}, nguoi)
+    R = []
+    for x in lich_rieng():
+        if key(x["ten"]) == key(ten) and str(x.get("gio")) == gio and thu in x["thu"] and not x.get("den"):
+            con = [t for t in x["thu"] if t != thu]
+            R.append({**x, "thu": [thu], "den": (tu - timedelta(days=1)).isoformat()})
+            if con:
+                R.append({**x, "thu": con})
+            continue
+        R.append(x)
+    return _luu_rieng(R, nguoi)
+
+
+def buoi_rieng(tu: date, den: date) -> list[dict]:
+    out = []
+    for x in lich_rieng():
+        a, b = store._d(x.get("tu")) or date.min, store._d(x.get("den")) or date.max
+        d = tu
+        while d <= den:
+            if d.weekday() in x["thu"] and a <= d <= b:
+                out.append({"ngay": d, "gio": str(x["gio"]), "ten": x["ten"]})
+            d += timedelta(days=1)
+    return out

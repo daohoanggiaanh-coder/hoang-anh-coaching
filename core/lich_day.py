@@ -1,4 +1,5 @@
-"""v5.4 (2026-12-13) — LỊCH DẠY TUẦN của HLV (giống lịch tuần bên Atlas Academy, chỉ buổi của HLV).
+"""v5.4.1 (2026-12-13) — thêm ảnh khách + ảnh HLV như Atlas, khớp tên HLV / khách theo luật Atlas.
+v5.4 (2026-12-13) — LỊCH DẠY TUẦN của HLV (giống lịch tuần bên Atlas Academy, chỉ buổi của HLV).
 
 Nguồn buổi:
   1) Google Calendar lịch tập của phòng Atlas — đọc qua Apps Script của Atlas (action "lich", Secrets
@@ -80,14 +81,27 @@ def luu_cai_dat(ten_hlv: list[str], noi: dict, nguoi: str) -> bool:
     return db.append("DinhDuong", KEY, {"ten_hlv": ten_hlv, "noi": noi}, nguoi)
 
 
+def _khop_cuoi(full: str, toks: list[str]) -> bool:
+    """"h anh" ~ "dao hoang anh": chữ cuối trùng, các chữ trước là chữ đầu (luật Atlas)."""
+    w = norm(full).split()
+    if not toks or len(toks) > len(w) or w[-1] != toks[-1]:
+        return False
+    return all(x == y or (len(x) == 1 and y.startswith(x)) for x, y in zip(toks[:-1], w[len(w) - len(toks):-1]))
+
+
 def la_toi(pt_lich: str, ten_hlv: list[str]) -> bool:
     a = norm(pt_lich)
     if not a:
         return False
-    for t in ten_hlv:
-        b = norm(t)
-        if b and (a == b or a.replace(" ", "") == b.replace(" ", "")):
-            return True
+    for cand in dict.fromkeys([a, bo_xung_ho(a)]):
+        for t in ten_hlv:
+            b = norm(t)
+            if not b:
+                continue
+            if cand == b or cand.replace(" ", "") == b.replace(" ", ""):
+                return True
+            if len(cand.split()) >= 2 and _khop_cuoi(b, cand.split()):
+                return True
     return False
 
 
@@ -132,6 +146,107 @@ def xoa_cache():
     st.cache_data.clear()
 
 
+# ------------------------------------------------------------------ danh sách khách + ảnh bên Atlas
+def _thu_nho(b64: str, px: int = 96) -> str:
+    """Ảnh base64 (Atlas) → data URI ảnh vuông nhỏ (nhẹ trang)."""
+    b64 = str(b64 or "").strip()
+    if len(b64) < 100:
+        return ""
+    if b64.startswith("data:"):
+        b64 = b64.split(",", 1)[-1]
+    try:
+        import base64
+        import io
+
+        from PIL import Image, ImageOps
+        im = Image.open(io.BytesIO(base64.b64decode(b64))).convert("RGB")
+        im = ImageOps.fit(im, (px, px), centering=(0.5, 0.3))
+        buf = io.BytesIO()
+        im.save(buf, "JPEG", quality=82)
+        return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
+    except Exception:  # noqa: BLE001
+        return ""
+
+
+def _doc_atlas(sheet: str) -> list[dict]:
+    if os.environ.get("HAC_FAKE_ATLAS_LICH"):
+        return json.load(open(os.environ["HAC_FAKE_ATLAS_LICH"], encoding="utf-8")).get(sheet, [])
+    from core import nhap_kh_atlas as NA
+    return NA.doc(sheet)
+
+
+def atlas_khach() -> list[dict]:
+    """Khách bên Atlas (bản mới nhất theo ma_kh, bỏ khách đã xoá): {ma_kh, ho_ten, pt, anh, trang_thai} — nhớ 30 phút."""
+    if not co_atlas():
+        return []
+    import streamlit as st
+
+    @st.cache_data(ttl=1800, show_spinner=False)
+    def _c() -> list[dict]:
+        try:
+            rows = _doc_atlas("KhachHang")
+        except Exception:  # noqa: BLE001
+            return []
+        rows = sorted(rows, key=lambda r: str(r.get("thoi_gian") or ""))
+        by: dict[str, dict] = {}
+        for r in rows:
+            m = str(r.get("ma_kh") or "").strip()
+            if m:
+                by[m] = r
+        out = []
+        for m, r in by.items():
+            if str(r.get("xoa") or "").strip().lower() in ("1", "true", "x", "co", "có"):
+                continue
+            out.append({"ma_kh": m, "ho_ten": str(r.get("ho_ten") or "").strip(), "pt": str(r.get("pt") or "").strip(),
+                        "trang_thai": str(r.get("trang_thai") or ""), "anh": _thu_nho(r.get("anh_dai_dien"))})
+        return [x for x in out if x["ho_ten"]]
+    return _c()
+
+
+def atlas_anh_hlv(ten_hlv: list[str]) -> str:
+    """Ảnh HLV bên Atlas: hồ sơ Đội ngũ PT trước, chưa có thì ảnh đại diện ở Bảng tin — nhớ 30 phút."""
+    if not co_atlas():
+        return ""
+    import streamlit as st
+
+    @st.cache_data(ttl=1800, show_spinner=False)
+    def _c(ten: tuple) -> str:
+        for sheet, fn, fa, loc in (("DoiNgu", "ten", "anh", None), ("TuongTac", "tu", "noi_dung", "anh_dai_dien")):
+            try:
+                rows = sorted(_doc_atlas(sheet), key=lambda r: str(r.get("thoi_gian") or ""), reverse=True)
+            except Exception:  # noqa: BLE001
+                continue
+            for r in rows:
+                if loc and str(r.get("loai") or "") != loc:
+                    continue
+                if la_toi(r.get(fn), list(ten)) or any(norm(t) and norm(r.get(fn)).endswith(norm(t)) for t in ten):
+                    u = _thu_nho(r.get(fa), 120)
+                    if u:
+                        return u
+        return ""
+    return _c(tuple(ten_hlv))
+
+
+def khop_atlas(ten_lich: str, ak: list[dict], ten_hlv: list[str]) -> dict | None:
+    """Tên trên lịch → khách Atlas (luật Atlas: trùng họ tên / đuôi họ tên; trùng nhiều → ưu tiên khách của mình, đang tập)."""
+    n0 = norm(bo_gio(ten_lich))
+    for n in dict.fromkeys([n0, bo_xung_ho(n0)]):
+        if not n:
+            continue
+        c = [k for k in ak if norm(k["ho_ten"]) == n] or [k for k in ak if (" " + norm(k["ho_ten"])).endswith(" " + n)]
+        if len(c) > 1:
+            c = [k for k in c if la_toi(k["pt"], ten_hlv) or any(_khop_cuoi(k["pt"], norm(t).split()) for t in ten_hlv)] or c
+        if len(c) > 1:
+            c = [k for k in c if (k.get("trang_thai") or "Đang tập") == "Đang tập"] or c
+        if len(c) == 1:
+            return c[0]
+    return None
+
+
+def cua_toi_atlas(k: dict | None, ten_hlv: list[str]) -> bool:
+    return bool(k) and (la_toi(k["pt"], ten_hlv) or any(_khop_cuoi(k["pt"], norm(t).split()) for t in ten_hlv))
+
+
 # ------------------------------------------------------------------ khớp khách
 def _khoa_khach(k: dict) -> set[str]:
     out = set()
@@ -149,13 +264,18 @@ def _khoa_khach(k: dict) -> set[str]:
     return {x for x in out if x}
 
 
-def khop(ten_lich: str, ds: list[dict], noi: dict) -> str | None:
-    """Tên trên lịch → mã khách trong app (chỉ khi khớp duy nhất). `noi` = tên đã nối tay {key: ma}."""
+def khop(ten_lich: str, ds: list[dict], noi: dict, ho_ten_atlas: str = "") -> str | None:
+    """Tên trên lịch → mã khách trong app (chỉ khi khớp duy nhất). `noi` = tên đã nối tay {key: ma}.
+    Có họ tên đầy đủ bên Atlas → so họ tên trước."""
     kk = key(ten_lich)
     if not kk:
         return None
     if kk in noi:
         return noi[kk] or None
+    if ho_ten_atlas:
+        hit = [k["ma"] for k in ds if norm(k.get("ho_ten")) == norm(ho_ten_atlas)]
+        if len(set(hit)) == 1:
+            return hit[0]
     hit = [k["ma"] for k in ds if kk in _khoa_khach(k)]
     return hit[0] if len(set(hit)) == 1 else None
 
@@ -170,21 +290,39 @@ def buoi_tuan(tu: date, den: date, ds: list[dict] | None = None, cd: dict | None
     items: list[dict] = []
     chua: dict[str, int] = {}
     G = su_kien(tu, den)
+    ak = atlas_khach() if G.get("ok") else []
+    pts_atlas = {norm(k["pt"]) for k in ak if k.get("pt")}
     if G.get("ok"):
         for e in G.get("su_kien") or []:
             p = tach_tieu_de(e.get("tieu_de"))
-            if not p or not la_toi(p["pt"], cd["ten_hlv"]):
+            if not p:
                 continue
             nd = store._d(e.get("ngay"))
             if not nd or not tu <= nd <= den:
                 continue
-            gio = str(e.get("gio") or p.get("gio") or "")
+            toi = la_toi(p["pt"], cd["ten_hlv"])
+            if not toi and pts_atlas:                     # luật Atlas: "Anh" → HLV duy nhất có tên cuối "Anh" bên Atlas
+                tk = bo_xung_ho(norm(p["pt"])).split()
+                ung = {x for x in pts_atlas if tk and (_khop_cuoi(x, tk) or (len(tk) == 1 and tk[0] in x.split()))}
+                toi = bool(ung) and all(la_toi(x, cd["ten_hlv"]) or any(_khop_cuoi(x, norm(t).split()) for t in cd["ten_hlv"])
+                                        for x in ung)
+            # tên HLV lạ (không phải HLV nào bên Atlas) → xét khách có phải của mình không (giống Atlas: lấy HLV phụ trách khách)
+            la = not toi and not any(_khop_cuoi(x, norm(p["pt"]).split()) or x == norm(p["pt"]) for x in pts_atlas)
+            gio = str(e.get("gio") or p.get("gio") or "")[:5]
             for t in p["khach"]:
-                ma = khop(t, ds, cd["noi"])
-                if not ma and key(t) not in cd["noi"]:
+                ka = khop_atlas(t, ak, cd["ten_hlv"]) if ak else None
+                if toi and ka and not cua_toi_atlas(ka, cd["ten_hlv"]) and khop(t, ds, cd["noi"]):
+                    ka = None                             # trùng tên với khách HLV khác → tin khách trong app
+                if not (toi or (la and cua_toi_atlas(ka, cd["ten_hlv"]))):
+                    continue
+                if any(x["ngay"] == nd and x["gio"] == gio and key(x["ten_lich"]) == key(t) for x in items):
+                    continue
+                ma = khop(t, ds, cd["noi"], ka["ho_ten"] if ka else "")
+                if not ma and not ka and key(t) not in cd["noi"]:
                     chua[t] = chua.get(t, 0) + 1
-                items.append({"ngay": nd, "gio": gio, "ten": t, "ma": ma, "nguon": {"atlas"}, "trang_thai": "hen",
-                              "tieu_de": e.get("tieu_de", ""), "nhom": len(p["khach"]) > 1})
+                items.append({"ngay": nd, "gio": gio, "ten": t, "ho_ten": ka["ho_ten"] if ka else "", "ten_lich": t, "ma": ma,
+                              "nguon": {"atlas"}, "trang_thai": "hen", "tieu_de": e.get("tieu_de", ""),
+                              "nhom": len(p["khach"]) > 1, "anh": (ka or {}).get("anh", "")})
     try:
         B = store.buoi(ds, tu, den)
     except Exception:  # noqa: BLE001
@@ -204,13 +342,19 @@ def buoi_tuan(tu: date, den: date, ds: list[dict] | None = None, cd: dict | None
             x["trang_thai"] = b["trang_thai"]
             x["gio"] = x["gio"] or str(b["gio"])
             continue
-        items.append({"ngay": b["ngay"], "gio": str(b["gio"]), "ten": k.get("goi_khach") or k.get("ho_ten", ""), "ma": b["ma"],
-                      "nguon": {"app"}, "trang_thai": b["trang_thai"], "tieu_de": "", "nhom": False})
+        items.append({"ngay": b["ngay"], "gio": str(b["gio"]), "ten": k.get("goi_khach") or k.get("ho_ten", ""), "ten_lich": "",
+                      "ma": b["ma"], "nguon": {"app"}, "trang_thai": b["trang_thai"], "tieu_de": "", "nhom": False, "anh": ""})
     for x in items:
         if x["ma"] and x["ma"] in by:
             k = by[x["ma"]]
             x["ho_ten"] = k.get("ho_ten", "")
             x["ten"] = str(k.get("goi_khach") or "").split("|")[0].strip() or k.get("ho_ten", "") or x["ten"]
+            if not x.get("anh"):
+                try:
+                    from core import hinh
+                    x["anh"] = hinh.avatar_khach(k)
+                except Exception:  # noqa: BLE001
+                    pass
         if x["trang_thai"] == "hen":
             x["trang_thai"] = "hom_nay" if x["ngay"] == hom else ("da_qua" if x["ngay"] < hom else "sap_toi")
     items.sort(key=lambda x: (x["ngay"], str(x["gio"]) or "99", x["ten"]))

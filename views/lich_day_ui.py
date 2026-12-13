@@ -1,4 +1,4 @@
-"""v5.4 (2026-12-13) — 🗓 LỊCH DẠY TUẦN (chỉ HLV thấy): lịch tuần kiểu Atlas, chỉ buổi HLV dạy.
+"""v5.4.1 (2026-12-13): ảnh khách + ảnh HLV ở góc như Atlas. v5.4 (2026-12-13) — 🗓 LỊCH DẠY TUẦN (chỉ HLV thấy): lịch tuần kiểu Atlas, chỉ buổi HLV dạy.
 Nguồn: Google Calendar phòng Atlas (lọc theo tên HLV) + lịch trong app. Xem core/lich_day.py."""
 from __future__ import annotations
 
@@ -23,10 +23,10 @@ CSS = """<style>
 .ld-chip{background:#FFFFFF;border:1px solid rgba(17,17,17,.08);border-left:4px solid #C8A458;border-radius:10px;padding:7px 8px 6px;
   margin:0 0 7px;line-height:1.25;box-shadow:0 2px 8px -6px rgba(20,16,8,.25)}
 .ld-chip .r{display:flex;align-items:center;gap:7px}
-.ld-av{flex:0 0 auto;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;
-  font-size:.72rem;font-weight:800;color:#111111}
+.ld-av{border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.74rem;font-weight:800;color:#111111}
+.ld-chip .r{gap:10px!important}
 .ld-chip .g{font-weight:800;font-size:.8rem;color:#111111;font-variant-numeric:tabular-nums}
-.ld-chip .n{font-size:.76rem;font-weight:600;color:#1C1B19;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ld-chip .n{font-size:.76rem;font-weight:600;color:#1C1B19;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-word}
 .ld-chip .f{display:flex;justify-content:space-between;gap:4px;margin-top:5px;padding-top:4px;border-top:1px solid rgba(17,17,17,.06);
   font-size:.62rem;color:#6B665C;white-space:nowrap}
 .ld-chip.da_tap{border-left-color:#2E7D4F}
@@ -66,15 +66,32 @@ def _tat(ten: str) -> str:
     return w[-1][:1].upper() + (w[-2][:1].upper() if len(w) > 1 and len(w[-1]) < 3 else "")
 
 
-def _chip(x: dict) -> str:
+def _duo(x: dict, col: str, anh_hlv: str, size: int = 34) -> str:
+    """Ảnh khách + ảnh nhỏ HLV ở góc (giống Atlas)."""
+    nho = max(int(size * 0.5), 15)
+    if x.get("anh"):
+        kh = (f'<img src="{x["anh"]}" style="width:{size}px;height:{size}px;border-radius:50%;object-fit:cover;'
+              f'border:2px solid {col};display:block" alt="">')
+    else:
+        kh = (f'<div class="ld-av" style="width:{size}px;height:{size}px;background:{col}">'
+              f'{E(_tat(x["ho_ten"] if x.get("ho_ten") else x["ten"]))}</div>')
+    hlv = (f'<img src="{anh_hlv}" style="width:{nho}px;height:{nho}px;border-radius:50%;object-fit:cover;border:1.5px solid #fff;'
+           f'display:block;box-shadow:0 1px 3px rgba(0,0,0,.25)" alt="">' if anh_hlv else
+           f'<div style="width:{nho}px;height:{nho}px;border-radius:50%;background:#111111;color:#C8A458;border:1.5px solid #fff;'
+           f'font-size:{nho * .42:.0f}px;font-weight:800;display:grid;place-items:center">HA</div>')
+    return (f'<div style="position:relative;width:{size}px;height:{size}px;flex:0 0 {size}px">{kh}'
+            f'<div style="position:absolute;right:-{nho // 3}px;bottom:-{nho // 4}px">{hlv}</div></div>')
+
+
+def _chip(x: dict, anh_hlv: str = "") -> str:
     tt = "da_tap" if x["trang_thai"] == "xong" else x["trang_thai"]
     ngoai = not x.get("ma")
     col = XANH if ngoai else VANG
     nguon = " + ".join(n for n, c in (("Atlas", "atlas"), ("App", "app")) if c in x["nguon"])
     nhan = NHAN.get(tt, "")
-    tip = f' title="{E(x["tieu_de"])}"' if x.get("tieu_de") else ""
+    tip = (f' title="{E(x.get("ho_ten") or x["ten"])}' + (f' · Google Calendar: {E(x["tieu_de"])}' if x.get("tieu_de") else "") + '"')
     return (f'<div class="ld-chip {tt}{" ngoai" if ngoai else ""}"{tip}><div class="r">'
-            f'<div class="ld-av" style="background:{col}">{E(_tat(x["ho_ten"] if x.get("ho_ten") else x["ten"]))}</div>'
+            f'{_duo(x, col, anh_hlv)}'
             f'<div style="min-width:0;flex:1"><div class="g">{E(store.gio_s(x["gio"]) or "—")}</div>'
             f'<div class="n">{E(x["ten"])}{" 👥" if x.get("nhom") else ""}</div></div></div>'
             f'<div class="f"><span>{E(nhan)}</span><span style="color:{col};font-weight:700">{E(nguon)}</span></div></div>')
@@ -93,6 +110,11 @@ def trang():
     with st.spinner("Đang đọc lịch…"):
         R = LD.buoi_tuan(W0, W0 + timedelta(days=6), ds, cd)
     it = R["items"]
+    try:
+        from core import hinh
+        anh_hlv = hinh.avatar_hlv() or LD.atlas_anh_hlv(cd["ten_hlv"])
+    except Exception:  # noqa: BLE001
+        anh_hlv = ""
     hd = [x for x in it if x["trang_thai"] != "huy"]
     ui.hero("LỊCH DẠY", f"{len(hd)} buổi tuần này",
             f"{W0:%d/%m} – {W0 + timedelta(days=6):%d/%m/%Y} · {len({x.get('ma') or LD.key(x['ten']) for x in hd})} khách"
@@ -112,7 +134,8 @@ def trang():
         hn = [x for x in hd if x["ngay"] == hom]
         if hn:
             st.markdown('<div class="ld-hn">' + "".join(
-                f'<div class="c"><b>{E(store.gio_s(x["gio"]) or "—")}</b><span>{E(x["ten"])}</span></div>' for x in hn)
+                f'<div class="c" style="display:flex;gap:10px;align-items:center">{_duo(x, XANH if not x.get("ma") else VANG, anh_hlv, 38)}'
+                f'<div><b>{E(store.gio_s(x["gio"]) or "—")}</b><span>{E(x["ten"])}</span></div></div>' for x in hn)
                 + "</div>", unsafe_allow_html=True)
 
     nav = st.container(key="ld_nav")
@@ -137,7 +160,7 @@ def trang():
         n = len([x for x in day if x["trang_thai"] != "huy"])
         cols.append(f'<div class="ld-day{" hom" if dd == hom else ""}"><div class="h"><span>{LD.THU[i]} <small>{dd:%d/%m}</small></span>'
                     + (f"<i>{n}</i>" if n else "") + "</div>"
-                    + ("".join(_chip(x) for x in day) or '<div class="ld-empty">Trống</div>') + "</div>")
+                    + ("".join(_chip(x, anh_hlv) for x in day) or '<div class="ld-empty">Trống</div>') + "</div>")
     st.markdown('<div class="ld-week">' + "".join(cols) + "</div>", unsafe_allow_html=True)
     st.markdown('<div class="ld-lg"><span><b style="background:#C8A458"></b>Khách trong app</span>'
                 '<span><b style="background:#5B7A99"></b>Chỉ có trên lịch Atlas</span>'

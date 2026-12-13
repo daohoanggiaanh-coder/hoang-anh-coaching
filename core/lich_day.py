@@ -331,8 +331,19 @@ def buoi_tuan(tu: date, den: date, ds: list[dict] | None = None, cd: dict | None
         ka = khop_atlas(r["ten"], ak, cd["ten_hlv"]) if ak else None
         items.append({"ngay": r["ngay"], "gio": r["gio"], "ten": r["ten"], "ho_ten": ka["ho_ten"] if ka else "", "ten_lich": r["ten"],
                       "ma": None, "nguon": {"tay"}, "trang_thai": "hen", "tieu_de": "", "nhom": False, "anh": (ka or {}).get("anh", "")})
+    # v5.5.2: lịch dạy hiện cả khách đã quá hạn gói trong app (vẫn đang tập thật) — đánh dấu "hết gói" để HLV nhắc gia hạn
+    from core import goi as _goi
+    KT = {}
+    for k in ds:
+        try:
+            KT[k["ma"]] = _goi.ngay_ket_thuc(k)
+        except Exception:  # noqa: BLE001
+            KT[k["ma"]] = None
+    ds_mo = [{**k, "ngay_ket_thuc": "2099-12-31"} if KT.get(k["ma"]) and KT[k["ma"]] < den else k for k in ds]
     try:
-        B = store.buoi(ds, tu, den)
+        B = store.buoi(ds_mo, tu, den)
+        for b in B:
+            b["het_goi"] = bool(KT.get(b["ma"]) and b["ngay"] > KT[b["ma"]])
     except Exception:  # noqa: BLE001
         B = []
     for b in B:
@@ -348,15 +359,19 @@ def buoi_tuan(tu: date, den: date, ds: list[dict] | None = None, cd: dict | None
             x = min(cung, key=lambda y: abs(_ph(y["gio"]) - _ph(b["gio"])))      # cùng ngày nhiều buổi → ghép buổi gần giờ nhất
             x["nguon"].add("app")
             x["trang_thai"] = b["trang_thai"]
+            x["het_goi"] = b.get("het_goi", False)
             x["gio"] = x["gio"] or str(b["gio"])
             continue
         items.append({"ngay": b["ngay"], "gio": str(b["gio"]), "ten": k.get("goi_khach") or k.get("ho_ten", ""), "ten_lich": "",
-                      "ma": b["ma"], "nguon": {"app"}, "trang_thai": b["trang_thai"], "tieu_de": "", "nhom": False, "anh": ""})
+                      "ma": b["ma"], "nguon": {"app"}, "trang_thai": b["trang_thai"], "tieu_de": "", "nhom": False, "anh": "",
+                      "het_goi": b.get("het_goi", False)})
     for x in items:
         if x["ma"] and x["ma"] in by:
             k = by[x["ma"]]
             x["ho_ten"] = k.get("ho_ten", "")
-            x["ten"] = str(k.get("goi_khach") or "").split("|")[0].strip() or k.get("ho_ten", "") or x["ten"]
+            ht = str(k.get("ho_ten") or "")
+            ht = ht.title() if ht.isupper() else ht
+            x["ten"] = str(k.get("goi_khach") or "").split("|")[0].strip() or ht or x["ten"]
             if not x.get("anh"):
                 try:
                     from core import hinh

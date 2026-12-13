@@ -106,6 +106,11 @@ def trang():
     S.setdefault("_ld_tuan", LD.tuan_dau(hom))
     W0 = S["_ld_tuan"]
     ds = store.clients()
+    if st.session_state.get("_ld_dan"):
+        _link_nhanh(u, ds, hom)
+    kq_ = st.session_state.pop("ld_kq", [])
+    if kq_:
+        st.success("Đã thêm lịch:  \n" + "  \n".join(kq_))
     cd = LD.cai_dat()
     with st.spinner("Đang đọc lịch…"):
         R = LD.buoi_tuan(W0, W0 + timedelta(days=6), ds, cd)
@@ -261,8 +266,6 @@ def _them_lich(u: dict, ds: list[dict], hom):
             S["ld_kq"] = kq
             S["ld_dan_n"] = S.get("ld_dan_n", 0) + 1
             st.rerun()
-        for x in st.session_state.pop("ld_kq", []):
-            st.markdown(x)
     with t3:
         dong = []
         for k in dang:
@@ -288,3 +291,38 @@ def _them_lich(u: dict, ds: list[dict], hom):
                 ok = all(LD.xoa_lich(d["ma"], d["ten"], t, d["gio"], hom, nguoi) for t in d["thu"])
                 (st.success if ok else st.error)("Đã bỏ." if ok else "Chưa bỏ được.")
                 st.rerun()
+
+
+def _link_nhanh(u: dict, ds: list[dict], hom):
+    """v5.5.1 — link soạn sẵn ?dan=<các dòng>&tu=YYYY-MM-DD: HLV mở link, xem trước, bấm 1 nút là thêm hết lịch."""
+    from datetime import date
+    txt, tu_s = st.session_state.get("_ld_dan") or ("", "")
+    try:
+        tu = date.fromisoformat(tu_s)
+    except ValueError:
+        tu = LD.tuan_dau(hom)
+    dong = [r for l_ in txt.splitlines() for r in LD.doc_dong(l_)]
+    if not dong:
+        return
+    by = {k["ma"]: k for k in ds}
+    noi = LD.cai_dat()["noi"]
+    with st.container(border=True):
+        st.markdown(f"#### 📥 Thêm nhanh {len(dong)} lịch cố định · áp dụng từ {tu:%d/%m/%Y}")
+        for r in dong:
+            r["ma"] = LD.khop(r["ten"], ds, noi)
+            st.markdown(f"• **{E(r['ten'])}** — {_ten_thu(r['thu'])} · {store.gio_s(r['gio'])} · "
+                        + (f"<span style='color:#2E7D4F'>khách trong app: {E(by[r['ma']].get('ho_ten', ''))}</span>" if r["ma"] else
+                           "<span style='color:#5B7A99'>ngoài app</span>"), unsafe_allow_html=True)
+        a, b = st.columns(2)
+        if a.button(f"✅ Thêm cả {len(dong)} lịch", type="primary", use_container_width=True, key="ld_ln_ok"):
+            kq = [LD.them_lich(r["ma"] or r["ten"], r["thu"], r["gio"], tu, u.get("name", "HLV"), store.clients(), la_ma=bool(r["ma"]))
+                  for r in dong]
+            st.query_params.clear()
+            st.session_state.pop("_ld_dan", None)
+            st.session_state["_ld_tuan"] = LD.tuan_dau(tu)
+            st.session_state["ld_kq"] = [("✅ " if ok else "❌ ") + mo for ok, mo in kq]
+            st.rerun()
+        if b.button("Bỏ qua", use_container_width=True, key="ld_ln_bo"):
+            st.query_params.clear()
+            st.session_state.pop("_ld_dan", None)
+            st.rerun()

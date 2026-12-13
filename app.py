@@ -95,6 +95,8 @@ if st.query_params.get("dk"):                       # v5.3: link hồ sơ trư�
     from views import dang_ky_ui as _dk_ui
     _dk_ui.phieu(str(st.query_params.get("dk")))
     st.stop()
+if st.query_params.get("dan"):                      # v5.5.1: link thêm nhanh lịch — giữ qua bước đăng nhập
+    st.session_state["_ld_dan"] = (str(st.query_params.get("dan")), str(st.query_params.get("tu") or ""))
 user = auth.current_user()
 st.session_state["_khoa_mem"] = False                 # v5.0: chỉ phiên khách hết gói mới bật (đặt lại ở nhánh khách)
 if not user:

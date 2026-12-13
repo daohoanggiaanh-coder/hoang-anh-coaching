@@ -215,7 +215,9 @@ def _them_lich(u: dict, ds: list[dict], hom):
     nguoi = u.get("name", "HLV")
     by = {k["ma"]: k for k in ds}
     dang = sorted([k for k in ds if (k.get("trang_thai") or "Đang tập") == "Đang tập"], key=lambda k: str(k.get("ho_ten", "")).lower())
-    t1, t2, t3 = st.tabs(["Thêm 1 khách", "Dán nhiều dòng", "Lịch cố định đang có"])
+    t1, t2, t3, t4 = st.tabs(["Thêm 1 khách", "Dán nhiều dòng", "Lịch cố định đang có", "📷 Ảnh khách ngoài app"])
+    with t4:
+        _anh_ngoai(nguoi)
     with t1:
         NGOAI = "__ngoai__"
         ma = st.selectbox("Khách", [NGOAI] + [k["ma"] for k in dang], key="ld_k",
@@ -343,4 +345,40 @@ def _link_nhanh(u: dict, ds: list[dict], hom):
         if b.button("Bỏ qua", use_container_width=True, key="ld_ln_bo"):
             st.query_params.clear()
             st.session_state.pop("_ld_dan", None)
+            st.rerun()
+
+
+def _anh_ngoai(nguoi: str):
+    """v5.6 — ảnh đại diện cho khách chưa có trong app (hiện trên lịch như Atlas)."""
+    ten_ds = sorted({x["ten"] for x in LD.lich_rieng()}, key=LD.norm)
+    if not ten_ds:
+        st.caption("Chưa có khách ngoài app nào. Khách trong app thì đổi ảnh ở hồ sơ khách.")
+        return
+    AR = LD.anh_rieng()
+    st.markdown('<div style="display:flex;flex-wrap:wrap;gap:12px;margin:4px 0 10px">' + "".join(
+        f'<div style="text-align:center;font-size:.72rem;width:64px">'
+        + (f'<img src="{AR[LD.key(t)]}" style="width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid #5B7A99">'
+           if AR.get(LD.key(t)) else
+           f'<div style="width:52px;height:52px;border-radius:50%;background:#5B7A99;color:#111;font-weight:800;display:grid;'
+           f'place-items:center;margin:auto">{E(_tat(t))}</div>')
+        + f'<div style="margin-top:3px">{E(t)}</div></div>' for t in ten_ds) + "</div>", unsafe_allow_html=True)
+    ten = st.selectbox("Khách", ten_ds, key="ld_a_ten")
+    f = st.file_uploader("Chọn ảnh (chụp chân dung hoặc toàn thân đều được)", type=["jpg", "jpeg", "png", "webp"],
+                         key=f"ld_a_f_{LD.key(ten)}")
+    if f is None:
+        return
+    data = f.getvalue()
+    y0, r0 = LD.mac_dinh_cat(data)
+    a, b = st.columns(2)
+    y = a.slider("Vị trí khuôn mặt (trên ↔ dưới)", 0, 100, y0, key=f"ld_a_y_{LD.key(ten)}_{f.file_id}")
+    r = b.slider("Thu phóng (nhỏ = gần mặt)", 15, 100, r0, key=f"ld_a_r_{LD.key(ten)}_{f.file_id}")
+    from core import hinh
+    xem = hinh.cat_vuong(data, y, r, 160)
+    if xem:
+        st.markdown(f'<img src="{hinh.data_uri(xem)}" style="width:96px;height:96px;border-radius:50%;object-fit:cover;'
+                    f'border:3px solid #C8A458">', unsafe_allow_html=True)
+    if st.button(f"💾 Lưu ảnh cho {ten}", type="primary", key="ld_a_luu", disabled=not xem):
+        ok = LD.luu_anh(ten, data, y, r, nguoi)
+        (st.success if ok else st.error)("Đã lưu ảnh." if ok else "Chưa lưu được, thử lại.")
+        if ok:
             st.rerun()

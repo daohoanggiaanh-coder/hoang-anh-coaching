@@ -1,4 +1,4 @@
-# Hoàng Anh Coaching · v5.5.4 · 2026-12-13
+# Hoàng Anh Coaching · v5.6 · 2026-12-13
 
 **Mới ở v1.1:** 🏋️ **Giáo án khách phong cách Atlas** (chuyển nguyên từ Atlas Academy v3.64): giáo án tuần tự xếp theo mục tiêu ·
 trình độ · số buổi · 9 dạng lịch (toàn thân, chuỗi trước/sau, PPL, trên/dưới, tăng mông nữ, circuit, chiều cao, sai lệch tư thế) ·
@@ -60,6 +60,7 @@ Streamlit Community Cloud + Google Sheets / Drive đứng tên Gmail cá nhân.
   **lịch tập sắp tới theo giáo án** (buổi nối tiếp theo thứ tự: Push → Pull → Leg → Push 2…); nhập **BMR trên phiếu InBody** để khớp InBody,
   giải thích vì sao khác số InBody ở tab Cách tính; lưu khách xong vẫn ở lại khách đó.
 - 🆕 **v5.1**: **Nâng cấp đồng bộ giao diện phẳng Monolith + sửa lỗi Chế độ tối & Mobile** — thống nhất toàn app về bảng màu phẳng thương hiệu (`#111111` / `#3D331E` / `#F5F2EB` / `#C8A458`, bỏ toàn bộ gradient, bóng 3D & glow ở Hero, Tổng quan theo giờ, Chuỗi lửa, Cardio, Thực đơn, Giáo án, Lộ trình, Thành quả, Tab & Nút bấm); nút chính dùng chữ đen trên nền vàng lì tăng tương phản; **sửa lỗi nền tối Lịch tập tháng** (ô ngày, ô đã tập, thanh tiến độ, chú thích, thẻ gợi ý NEAT khớp nền tối) & **thanh chọn ngày T2–CN** trên Thực đơn (hiện rõ chữ ở nền tối, không cắt chữ CN ở màn 390px); **sửa thang đo InBody** (nhãn gọn không đè chữ, pill tuổi cơ thể 1 dòng, giữ chữ hoa La Mã `"béo phì độ I / II"`); cân bằng chiều cao tất cả thẻ KPI (`hac-tiles` & Đèn giao thông); trang Lịch & Đèn giao thông tự co cột nút khi không có Zalo / đã tập, bỏ dấu `·` thừa khi trống nơi tập; 5 tab Khách & tài khoản gọn 1 hàng; thanh bên HLV gọn chiều cao hơn (giữ nguyên 6 nhóm); căn giữa ảnh đại diện Hồ sơ và ghi chú đăng nhập.
+- 🆕 **v5.6**: Lịch dạy tuần — tab **📷 Ảnh khách ngoài app**: tải ảnh đại diện cho khách chưa có trong app (tự cắt quanh mặt, chỉnh vị trí / thu phóng), hiện trên lịch như Atlas.
 - 🆕 **v5.5.4**: link cập nhật nhanh lịch thêm `bo=<các dòng>` — xoá hẳn lịch cố định theo giờ (vd "chú Peter 6h"), cùng lúc thêm lịch mới.
 - 🆕 **v5.5.3**: bỏ nhãn "hết gói" trên Lịch dạy tuần (khách đều đã sang gói mới — hạn gói xem ở Gói & buổi tập).
 - 🆕 **v5.5.2**: Lịch dạy tuần hiện cả khách đã quá ngày hết gói trong app (vẫn đang tập) — gắn nhãn "⚠ hết gói" để nhắc gia hạn; tên viết HOA tự đổi thành chữ thường.

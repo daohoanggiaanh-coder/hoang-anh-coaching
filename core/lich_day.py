@@ -323,6 +323,11 @@ def buoi_tuan(tu: date, den: date, ds: list[dict] | None = None, cd: dict | None
                 items.append({"ngay": nd, "gio": gio, "ten": t, "ho_ten": ka["ho_ten"] if ka else "", "ten_lich": t, "ma": ma,
                               "nguon": {"atlas"}, "trang_thai": "hen", "tieu_de": e.get("tieu_de", ""),
                               "nhom": len(p["khach"]) > 1, "anh": (ka or {}).get("anh", "")})
+    AR0 = anh_rieng()
+    for x in items:
+        if not x.get("ma") and AR0.get(key(x["ten_lich"])):
+            x["anh"] = AR0[key(x["ten_lich"])]
+    AR = anh_rieng()
     for r in buoi_rieng(tu, den):                         # v5.5: lịch cố định của khách ngoài app
         cung = [x for x in items if x["ngay"] == r["ngay"] and x.get("ten_lich") and key(x["ten_lich"]) == key(r["ten"])]
         if cung:
@@ -330,7 +335,8 @@ def buoi_tuan(tu: date, den: date, ds: list[dict] | None = None, cd: dict | None
             continue
         ka = khop_atlas(r["ten"], ak, cd["ten_hlv"]) if ak else None
         items.append({"ngay": r["ngay"], "gio": r["gio"], "ten": r["ten"], "ho_ten": ka["ho_ten"] if ka else "", "ten_lich": r["ten"],
-                      "ma": None, "nguon": {"tay"}, "trang_thai": "hen", "tieu_de": "", "nhom": False, "anh": (ka or {}).get("anh", "")})
+                      "ma": None, "nguon": {"tay"}, "trang_thai": "hen", "tieu_de": "", "nhom": False,
+                      "anh": AR.get(key(r["ten"])) or (ka or {}).get("anh", "")})
     # v5.5.2: lịch dạy hiện cả khách đã quá hạn gói trong app (vẫn đang tập thật) — đánh dấu "hết gói" để HLV nhắc gia hạn
     from core import goi as _goi
     KT = {}
@@ -538,3 +544,42 @@ def xoa_han(ten_hoac_ma: str, gio: str, thu: list[int] | None, nguoi: str, ds: l
             continue
         giu.append(x)
     return (_luu_rieng(giu, nguoi) if n else True), f"{ten_hoac_ma} · bỏ {n} buổi/tuần lúc {store.gio_s(gio)}"
+
+
+# ------------------------------------------------------------------ v5.6: ảnh đại diện khách ngoài app
+KEY_ANH = "lich_day_anh|"
+
+
+def mac_dinh_cat(data: bytes) -> tuple[int, int]:
+    """Ảnh dọc (toàn thân) → mặt ở ~30 % chiều cao; ảnh vuông / ngang → giữa ảnh."""
+    try:
+        import io
+
+        from PIL import Image, ImageOps
+        w, h = ImageOps.exif_transpose(Image.open(io.BytesIO(data))).size
+        return (31, 40) if h > w * 1.3 else (50, 80)
+    except Exception:  # noqa: BLE001
+        return 50, 80
+
+
+def luu_anh(ten: str, data: bytes, y: float, r: float, nguoi: str) -> bool:
+    import base64
+
+    from core import hinh
+    b = hinh.cat_vuong(data, y, r, 160)
+    if not b:
+        return False
+    return db.append("DinhDuong", KEY_ANH + key(ten), {"ten": ten, "anh": base64.b64encode(b).decode()}, nguoi)
+
+
+def xoa_anh(ten: str, nguoi: str) -> bool:
+    return db.append("DinhDuong", KEY_ANH + key(ten), {"ten": ten, "xoa": "1"}, nguoi)
+
+
+def anh_rieng() -> dict[str, str]:
+    """{key(tên): data URI} ảnh khách ngoài app."""
+    out = {}
+    for k_, v in db.latest("DinhDuong").items():
+        if k_.startswith(KEY_ANH) and v.get("anh"):
+            out[k_[len(KEY_ANH):]] = "data:image/jpeg;base64," + str(v["anh"])
+    return out

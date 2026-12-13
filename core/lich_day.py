@@ -512,3 +512,29 @@ def buoi_rieng(tu: date, den: date) -> list[dict]:
                 out.append({"ngay": d, "gio": str(x["gio"]), "ten": x["ten"]})
             d += timedelta(days=1)
     return out
+
+
+def xoa_han(ten_hoac_ma: str, gio: str, thu: list[int] | None, nguoi: str, ds: list[dict] | None = None) -> tuple[bool, str]:
+    """v5.5.4 — XOÁ HẲN lịch cố định (cả các tuần đã qua) của 1 khách theo giờ (và ngày, nếu có)."""
+    ds = store.clients() if ds is None else ds
+    gio = gio_tu_chu(gio) or str(gio)[:5]
+    ma = khop(ten_hoac_ma, ds, cai_dat()["noi"]) if not any(k["ma"] == ten_hoac_ma for k in ds) else ten_hoac_ma
+    if ma:
+        k = next(x for x in ds if x["ma"] == ma)
+        L = store.lich_co_dinh(k)
+        giu = [x for x in L if not (str(x.get("gio")) == gio and (not thu or int(x["thu"]) in thu))]
+        n = len(L) - len(giu)
+        ok = store.save_client({**k, "lich": giu}, nguoi) if n else True
+        return ok, f"{k.get('ho_ten', '')} · bỏ {n} buổi/tuần lúc {store.gio_s(gio)}"
+    R = lich_rieng()
+    giu = []
+    n = 0
+    for x in R:
+        if key(x["ten"]) == key(ten_hoac_ma) and str(x.get("gio")) == gio:
+            con = [t for t in x["thu"] if thu and t not in thu]
+            n += len(x["thu"]) - len(con)
+            if con:
+                giu.append({**x, "thu": con})
+            continue
+        giu.append(x)
+    return (_luu_rieng(giu, nguoi) if n else True), f"{ten_hoac_ma} · bỏ {n} buổi/tuần lúc {store.gio_s(gio)}"

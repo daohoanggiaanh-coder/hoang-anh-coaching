@@ -89,8 +89,6 @@ def _chip(x: dict, anh_hlv: str = "") -> str:
     col = XANH if ngoai else VANG
     nguon = " + ".join(n for n, c in (("Atlas", "atlas"), ("App", "app"), ("Cố định", "tay")) if c in x["nguon"])
     nhan = NHAN.get(tt, "")
-    if x.get("het_goi") and tt != "huy":
-        nhan = "⚠ hết gói"
     tip = (f' title="{E(x.get("ho_ten") or x["ten"])}' + (f' · Google Calendar: {E(x["tieu_de"])}' if x.get("tieu_de") else "") + '"')
     return (f'<div class="ld-chip {tt}{" ngoai" if ngoai else ""}"{tip}><div class="r">'
             f'{_duo(x, col, anh_hlv)}'

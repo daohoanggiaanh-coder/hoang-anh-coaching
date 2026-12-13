@@ -804,3 +804,23 @@ def test_v51_bmi_va_phien_ban():
     ver_file = (Path(config.ROOT) / "VERSION").read_text(encoding="utf-8").strip()
     assert ver_file == config.VERSION_LABEL
     assert pwa.VER == "?v=" + "".join(ch for ch in config.VERSION if ch.isdigit())
+
+
+def test_v58_lich_trong_khoang_va_anh():
+    from datetime import date
+    from core import lich_trong as LT
+    d1, d2 = date(2026, 12, 14), date(2026, 12, 15)
+    assert LT.khoang_trong(["06:00", "06:30", "07:00", "14:00", "14:30", "18:30"], 60) == ["6h–8h", "14h–15h30", "18h30–19h30"]
+    assert LT.khoang_trong([]) == []
+    items = [
+        {"ngay": d1, "gio": "07:00", "ten": "Chị Lan", "ma": "KH1", "anh": "data:image/jpeg;base64,AAA", "trang_thai": "hen"},
+        {"ngay": d1, "gio": "18:00", "ten": "Chú Peter", "ma": None, "anh": "data:image/jpeg;base64,BBB", "trang_thai": "hen"},
+        {"ngay": d2, "gio": "07:00", "ten": "Chị Lan", "ma": "KH1", "anh": "data:image/jpeg;base64,AAA", "trang_thai": "hen"},
+        {"ngay": d2, "gio": "09:00", "ten": "Anh B", "ma": "KH2", "anh": "data:image/jpeg;base64,CCC", "trang_thai": "huy"},
+    ]
+    sp = LT.anh_khach_tuan(items)
+    assert sp["so_buoi"] == 3 and sp["so_khach"] == 2 and sp["anhs"] == ["data:image/jpeg;base64,AAA", "data:image/jpeg;base64,BBB"]
+    ban = LT.ban_theo_ngay(items, {"phut": 60})
+    assert len(ban[d1]) == 2 and ban[d1][0] == {"tu": 420, "den": 480, "anh": "data:image/jpeg;base64,AAA"}
+    assert "ten" not in ban[d1][0] and "ma" not in ban[d1][0]          # tuyệt đối không lộ tên / mã khách
+    assert LT.moc_gio_tron({"tu": "06:00", "den": "21:00", "phut": 60}) == list(range(360, 1201, 60))

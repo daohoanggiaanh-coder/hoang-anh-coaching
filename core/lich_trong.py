@@ -1,6 +1,6 @@
-"""v5.7 (2026-12-13) — LỊCH TRỐNG cho khách tiềm năng: link công khai ?trong=<mã> chỉ hiện các khung giờ HLV còn trống
-(không lộ tên / số khách). Khách chọn giờ muốn tập + để lại tên, SĐT → HLV thấy ở trang Lịch dạy tuần.
-Cài đặt (giờ làm, ngày nghỉ, độ dài buổi…) lưu chung khoá cai_dat|lich_day trong DinhDuong; yêu cầu lưu HangCho "trong|<số>"."""
+"""v5.8 (2026-12-13) — LỊCH TRỐNG cho khách tiềm năng: link công khai ?trong=<mã> hiện bảng lịch tuần gọn theo giờ tròn
+kèm ảnh đại diện tròn học viên đang dạy (không lộ tên / SĐT), tóm tắt khoảng giờ trống dễ đọc, lọc theo buổi Sáng/Trưa/Chiều/Tối.
+Cài đặt (giờ làm, ngày nghỉ, độ dài buổi, bật/tắt ảnh…) lưu chung khoá cai_dat|lich_day trong DinhDuong; yêu cầu lưu HangCho "trong|<số>"."""
 from __future__ import annotations
 
 import secrets
@@ -9,7 +9,8 @@ from datetime import date, datetime, timedelta
 from core import db, lich_day as LD
 
 BASE = "https://hoang-anh-coaching.streamlit.app/"
-MAC = {"bat": True, "ma": "", "tu": "06:00", "den": "21:00", "nghi": [6], "trua": "", "phut": 60, "tuan": 2, "bao_truoc": 12}
+MAC = {"bat": True, "ma": "", "tu": "06:00", "den": "21:00", "nghi": [6], "trua": "", "phut": 60, "tuan": 2, "bao_truoc": 12,
+       "hien_anh": True}
 
 
 def cai_dat() -> dict:
@@ -42,6 +43,11 @@ def _ph(g: str) -> int:
 
 def _g(p: int) -> str:
     return f"{p // 60:02d}:{p % 60:02d}"
+
+
+def _gio_gon(p: int) -> str:
+    h, m = p // 60, p % 60
+    return f"{h}h" if m == 0 else f"{h}h{m:02d}"
 
 
 def khung(tu: date, den: date, c: dict | None = None, items: list[dict] | None = None) -> dict[date, list[str]]:
@@ -78,6 +84,60 @@ def khung(tu: date, den: date, c: dict | None = None, items: list[dict] | None =
     return out
 
 
+def ban_theo_ngay(items: list[dict], c: dict | None = None) -> dict[date, list[dict]]:
+    """{ngày: [{tu, den, anh}]} các buổi đã có lịch (đã ẩn hoàn toàn tên / mã khách — chỉ giữ giờ & ảnh đại diện)."""
+    c = c or cai_dat()
+    dai = int(c.get("phut") or 60)
+    out: dict[date, list[dict]] = {}
+    for x in items:
+        if x.get("trang_thai") == "huy":
+            continue
+        p = _ph(x.get("gio"))
+        if p < 0:
+            continue
+        out.setdefault(x["ngay"], []).append({"tu": p, "den": p + dai, "anh": str(x.get("anh") or "")})
+    for ds in out.values():
+        ds.sort(key=lambda r: r["tu"])
+    return out
+
+
+def anh_khach_tuan(items: list[dict], toi_da: int = 12) -> dict:
+    """Tóm tắt social-proof cho trang lịch trống (không lộ tên khách): danh sách ảnh đại diện duy nhất + số buổi + số khách."""
+    anhs: list[str] = []
+    seen_anh: set[str] = set()
+    khach_keys: set[str] = set()
+    so_buoi = 0
+    for x in items:
+        if x.get("trang_thai") == "huy":
+            continue
+        so_buoi += 1
+        k_id = str(x.get("ma") or LD.key(x.get("ten") or x.get("ho_ten") or ""))
+        if k_id:
+            khach_keys.add(k_id)
+        uri = str(x.get("anh") or "").strip()
+        if uri and uri not in seen_anh:
+            seen_anh.add(uri)
+            anhs.append(uri)
+    return {"anhs": anhs[:toi_da], "tong_anh": len(anhs), "so_khach": len(khach_keys), "so_buoi": so_buoi}
+
+
+def khoang_trong(ds: list[str], dai: int = 60) -> list[str]:
+    """Gom danh sách giờ bắt đầu liên tiếp thành khoảng dễ đọc: ['06:00','06:30','07:00','14:00'] → ['6h–8h', '14h–15h']."""
+    ps = sorted({_ph(g) for g in ds if _ph(g) >= 0})
+    if not ps:
+        return []
+    out: list[str] = []
+    s = prev = ps[0]
+    for p in ps[1:]:
+        if p <= prev + 30:
+            prev = p
+        else:
+            out.append(f"{_gio_gon(s)}–{_gio_gon(prev + dai)}")
+            s = prev = p
+    out.append(f"{_gio_gon(s)}–{_gio_gon(prev + dai)}")
+    return out
+
+
 BUOI = [("Sáng", 0, 11 * 60), ("Trưa", 11 * 60, 14 * 60), ("Chiều", 14 * 60, 17 * 60), ("Tối", 17 * 60, 24 * 60)]
 
 
@@ -103,3 +163,11 @@ def moc_gio(c: dict | None = None) -> list[str]:
     c = c or cai_dat()
     a, b, dai = _ph(c["tu"]), _ph(c["den"]), int(c.get("phut") or 60)
     return [_g(p) for p in range(a, b - dai + 1, 30)]
+
+
+def moc_gio_tron(c: dict | None = None) -> list[int]:
+    """Các mốc giờ tròn (bước 60 phút) để vẽ bảng tuần gọn gàng, thoáng mắt (06:00, 07:00 … 20:00)."""
+    c = c or cai_dat()
+    a, b, dai = _ph(c["tu"]), _ph(c["den"]), int(c.get("phut") or 60)
+    dau = (a // 60) * 60
+    return list(range(dau, b - dai + 1, 60))

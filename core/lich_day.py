@@ -1,4 +1,5 @@
-"""v5.4.1 (2026-12-13) — thêm ảnh khách + ảnh HLV như Atlas, khớp tên HLV / khách theo luật Atlas.
+"""v5.9 (2026-12-13) — bổ sung dự phòng lấy ảnh khách đủ 3 nguồn (app → ảnh ngoài app → Atlas) để không sót ảnh khách trên lịch.
+v5.4.1 (2026-12-13) — thêm ảnh khách + ảnh HLV như Atlas, khớp tên HLV / khách theo luật Atlas.
 v5.4 (2026-12-13) — LỊCH DẠY TUẦN của HLV (giống lịch tuần bên Atlas Academy, chỉ buổi của HLV).
 
 Nguồn buổi:
@@ -293,7 +294,7 @@ def buoi_tuan(tu: date, den: date, ds: list[dict] | None = None, cd: dict | None
     items: list[dict] = []
     chua: dict[str, int] = {}
     G = su_kien(tu, den)
-    ak = atlas_khach() if G.get("ok") else []
+    ak = atlas_khach() if co_atlas() else []
     pts_atlas = {norm(k["pt"]) for k in ak if k.get("pt")}
     if G.get("ok"):
         for e in G.get("su_kien") or []:
@@ -326,15 +327,16 @@ def buoi_tuan(tu: date, den: date, ds: list[dict] | None = None, cd: dict | None
                 items.append({"ngay": nd, "gio": gio, "ten": t, "ho_ten": ka["ho_ten"] if ka else "", "ten_lich": t, "ma": ma,
                               "nguon": {"atlas"}, "trang_thai": "hen", "tieu_de": e.get("tieu_de", ""),
                               "nhom": len(p["khach"]) > 1, "anh": (ka or {}).get("anh", "")})
-    AR0 = anh_rieng()
-    for x in items:
-        if not x.get("ma") and AR0.get(key(x["ten_lich"])):
-            x["anh"] = AR0[key(x["ten_lich"])]
     AR = anh_rieng()
+    for x in items:
+        if not x.get("anh") and AR.get(key(x.get("ten_lich"))):
+            x["anh"] = AR[key(x["ten_lich"])]
     for r in buoi_rieng(tu, den):                         # v5.5: lịch cố định của khách ngoài app
         cung = [x for x in items if x["ngay"] == r["ngay"] and x.get("ten_lich") and key(x["ten_lich"]) == key(r["ten"])]
         if cung:
             cung[0]["nguon"].add("tay")
+            if not cung[0].get("anh") and AR.get(key(r["ten"])):
+                cung[0]["anh"] = AR[key(r["ten"])]
             continue
         ka = khop_atlas(r["ten"], ak, cd["ten_hlv"]) if ak else None
         items.append({"ngay": r["ngay"], "gio": r["gio"], "ten": r["ten"], "ho_ten": ka["ho_ten"] if ka else "", "ten_lich": r["ten"],
@@ -387,6 +389,20 @@ def buoi_tuan(tu: date, den: date, ds: list[dict] | None = None, cd: dict | None
                     x["anh"] = hinh.avatar_khach(k)
                 except Exception:  # noqa: BLE001
                     pass
+        if not x.get("anh") and AR:                       # v5.9: thử khớp ảnh đã tải lên ở mục Ảnh khách ngoài app
+            cands = [x.get("ten_lich"), x.get("ten"), x.get("ho_ten")]
+            if x.get("ma") and x["ma"] in by:
+                k_ = by[x["ma"]]
+                cands += [str(k_.get("goi_khach") or "").split("|")[0], k_.get("ten_zalo"), k_.get("ho_ten")]
+            for c_ in cands:
+                kc = key(c_)
+                if kc and AR.get(kc):
+                    x["anh"] = AR[kc]
+                    break
+        if not x.get("anh") and ak:                       # v5.9: chưa có ảnh trong app → lấy ảnh bên Atlas nếu khớp
+            ka2 = khop_atlas(x.get("ho_ten") or x.get("ten") or x.get("ten_lich") or "", ak, cd["ten_hlv"])
+            if ka2 and ka2.get("anh"):
+                x["anh"] = ka2["anh"]
         if x["trang_thai"] == "hen":
             x["trang_thai"] = "hom_nay" if x["ngay"] == hom else ("da_qua" if x["ngay"] < hom else "sap_toi")
     items.sort(key=lambda x: (x["ngay"], str(x["gio"]) or "99", x["ten"]))

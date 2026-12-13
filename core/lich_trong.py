@@ -1,5 +1,6 @@
-"""v5.8 (2026-12-13) — LỊCH TRỐNG cho khách tiềm năng: link công khai ?trong=<mã> hiện bảng lịch tuần gọn theo giờ tròn
-kèm ảnh đại diện tròn học viên đang dạy (không lộ tên / SĐT), tóm tắt khoảng giờ trống dễ đọc, lọc theo buổi Sáng/Trưa/Chiều/Tối.
+"""v5.9 (2026-12-13) — LỊCH TRỐNG cho khách tiềm năng: link công khai ?trong=<mã> thiết kế dạng thẻ dòng thời gian theo từng ngày
+(bỏ bảng ma trận 90 ô khó nhìn): hiện chính xác giờ từng buổi đã kín kèm ảnh đại diện tròn lớn của học viên đang dạy (ẩn tên/SĐT),
+xen kẽ khối vàng ✅ TRỐNG theo khoảng giờ rõ ràng, xem đâu bấm chọn giờ ngay đó.
 Cài đặt (giờ làm, ngày nghỉ, độ dài buổi, bật/tắt ảnh…) lưu chung khoá cai_dat|lich_day trong DinhDuong; yêu cầu lưu HangCho "trong|<số>"."""
 from __future__ import annotations
 
@@ -85,20 +86,30 @@ def khung(tu: date, den: date, c: dict | None = None, items: list[dict] | None =
 
 
 def ban_theo_ngay(items: list[dict], c: dict | None = None) -> dict[date, list[dict]]:
-    """{ngày: [{tu, den, anh}]} các buổi đã có lịch (đã ẩn hoàn toàn tên / mã khách — chỉ giữ giờ & ảnh đại diện)."""
+    """{ngày: [{tu, den, anh, nhan}]} các buổi đã có lịch (đã ẩn hoàn toàn tên / mã khách — chỉ giữ giờ & ảnh đại diện).
+    Cùng giờ có nhiều học viên (buổi nhóm) → gộp thành 1 khung có danh sách ảnh `anhs`."""
     c = c or cai_dat()
     dai = int(c.get("phut") or 60)
-    out: dict[date, list[dict]] = {}
+    by_day: dict[date, dict[int, dict]] = {}
     for x in items:
         if x.get("trang_thai") == "huy":
             continue
         p = _ph(x.get("gio"))
         if p < 0:
             continue
-        out.setdefault(x["ngay"], []).append({"tu": p, "den": p + dai, "anh": str(x.get("anh") or "")})
-    for ds in out.values():
-        ds.sort(key=lambda r: r["tu"])
-    return out
+        anh = str(x.get("anh") or "").strip()
+        slot = by_day.setdefault(x["ngay"], {}).get(p)
+        if not slot:
+            slot = {"tu": p, "den": p + dai, "nhan": f"{_gio_gon(p)} – {_gio_gon(p + dai)}",
+                    "anh": anh, "anhs": [anh] if anh else [], "so": 1}
+            by_day[x["ngay"]][p] = slot
+        else:
+            slot["so"] += 1
+            if anh and anh not in slot["anhs"]:
+                slot["anhs"].append(anh)
+            if not slot["anh"] and anh:
+                slot["anh"] = anh
+    return {d: [m[p] for p in sorted(m)] for d, m in by_day.items()}
 
 
 def anh_khach_tuan(items: list[dict], toi_da: int = 12) -> dict:
@@ -138,6 +149,32 @@ def khoang_trong(ds: list[str], dai: int = 60) -> list[str]:
     return out
 
 
+def dong_thoi_gian(ds_trong: list[str], ban: list[dict], dai: int = 60) -> list[dict]:
+    """Dòng thời gian trong 1 ngày theo thứ tự từ sáng đến tối: xen kẽ buổi đã kín (kèm ảnh) và khối giờ còn trống."""
+    out: list[dict] = []
+    for b in ban:
+        out.append({"loai": "ban", "tu": b["tu"], "den": b["den"], "nhan": b["nhan"],
+                    "anh": b.get("anh", ""), "anhs": b.get("anhs") or ([b["anh"]] if b.get("anh") else []),
+                    "so": b.get("so", 1)})
+    ps = sorted({_ph(g) for g in ds_trong if _ph(g) >= 0})
+    if ps:
+        s = prev = ps[0]
+        nhom = [_g(ps[0])]
+        for p in ps[1:]:
+            if p <= prev + 30:
+                prev = p
+                nhom.append(_g(p))
+            else:
+                out.append({"loai": "trong", "tu": s, "den": prev + dai,
+                            "nhan": f"{_gio_gon(s)} – {_gio_gon(prev + dai)}", "gio": nhom})
+                s = prev = p
+                nhom = [_g(p)]
+        out.append({"loai": "trong", "tu": s, "den": prev + dai,
+                    "nhan": f"{_gio_gon(s)} – {_gio_gon(prev + dai)}", "gio": nhom})
+    out.sort(key=lambda x: (x["tu"], 0 if x["loai"] == "ban" else 1))
+    return out
+
+
 BUOI = [("Sáng", 0, 11 * 60), ("Trưa", 11 * 60, 14 * 60), ("Chiều", 14 * 60, 17 * 60), ("Tối", 17 * 60, 24 * 60)]
 
 
@@ -166,7 +203,7 @@ def moc_gio(c: dict | None = None) -> list[str]:
 
 
 def moc_gio_tron(c: dict | None = None) -> list[int]:
-    """Các mốc giờ tròn (bước 60 phút) để vẽ bảng tuần gọn gàng, thoáng mắt (06:00, 07:00 … 20:00)."""
+    """Các mốc giờ tròn (bước 60 phút) (giữ tương thích)."""
     c = c or cai_dat()
     a, b, dai = _ph(c["tu"]), _ph(c["den"]), int(c.get("phut") or 60)
     dau = (a // 60) * 60

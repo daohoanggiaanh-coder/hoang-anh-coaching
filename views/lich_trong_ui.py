@@ -1,6 +1,6 @@
-"""v5.8 (2026-12-13) — 🌐 LỊCH TRỐNG: trang công khai ?trong=<mã> cho khách tiềm năng chọn giờ tập (không đăng nhập,
-không lộ tên khách khác) — lịch tuần gọn theo giờ tròn, hiện ảnh đại diện tròn các học viên đang dạy, tóm tắt khoảng giờ trống,
-lọc theo buổi Sáng/Trưa/Chiều/Tối, hỗ trợ đầy đủ nền sáng & tối + cài đặt cho HLV ở trang Lịch dạy tuần."""
+"""v5.9 (2026-12-13) — 🌐 LỊCH TRỐNG: trang công khai ?trong=<mã> hiển thị LỊCH CẢ TUẦN dạng cột ngày cạnh nhau (T2 → T7/CN,
+phong cách Lịch dạy tuần Atlas — bỏ ma trận 90 ô): mỗi cột ngày xếp từ sáng đến tối các buổi đã kín kèm ảnh đại diện tròn 36px
++ ảnh HLV ở góc (ẩn tên/SĐT) xen kẽ các thẻ vàng ✓ CÒN TRỐNG theo khoảng giờ rõ ràng, bên dưới là khung bấm chọn giờ gọn nhẹ."""
 from __future__ import annotations
 
 import html
@@ -18,52 +18,58 @@ BUOI_ICON = {"Sáng": "☀️ Sáng", "Trưa": "🌤 Trưa", "Chiều": "🌇 Ch
 
 CSS = f"""<style>
 [data-testid=stSidebar],[data-testid=stSidebarCollapsedControl],[data-testid=stExpandSidebarButton],header [data-testid=stLogo]{{display:none!important}}
-.block-container{{max-width:780px!important;padding-top:1.1rem!important}}
-.lt-hero{{background:{NEN};border:1px solid {VIEN};border-top:2px solid {G};border-radius:24px;padding:26px 20px 22px;text-align:center;color:{NGA};margin:0 0 12px}}
+.block-container{{max-width:1180px!important;padding-top:1rem!important}}
+.lt-hero{{background:{NEN};border:1px solid {VIEN};border-top:2px solid {G};border-radius:22px;padding:22px 20px 18px;text-align:center;color:{NGA};margin:0 0 12px}}
 .lt-brand{{display:inline-flex;align-items:center;justify-content:center;gap:12px}}
-.lt-brand .lg{{width:56px;height:56px;border-radius:14px;display:block}}
-.lt-brand .av-hlv{{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid {G};display:block}}
-.lt-hero .k{{font-size:.68rem;letter-spacing:.24em;font-weight:800;color:{G};margin:12px 0 6px}}
-.lt-hero h1{{font-size:1.55rem;font-weight:900;line-height:1.25;margin:0 0 8px;color:{NGA}!important}}
-.lt-hero p{{color:#C7C0B2;font-size:.88rem;margin:0 auto;max-width:520px;line-height:1.55}}
-.lt-cam{{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:14px;font-size:.75rem;color:{NGA}}}
+.lt-brand .lg{{width:52px;height:52px;border-radius:14px;display:block}}
+.lt-brand .av-hlv{{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid {G};display:block}}
+.lt-hero .k{{font-size:.66rem;letter-spacing:.24em;font-weight:800;color:{G};margin:10px 0 4px}}
+.lt-hero h1{{font-size:1.48rem;font-weight:900;line-height:1.25;margin:0 0 6px;color:{NGA}!important}}
+.lt-hero p{{color:#C7C0B2;font-size:.86rem;margin:0 auto;max-width:580px;line-height:1.5}}
+.lt-cam{{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px;font-size:.74rem;color:{NGA}}}
 .lt-cam span{{border:1px solid {VIEN};background:#1A1814;border-radius:99px;padding:4px 11px}}
-.lt-proof{{background:#FAF6EB;border:1px solid #E5DCCA;border-radius:18px;padding:12px 16px;margin:0 0 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}}
-.lt-proof .txt{{min-width:180px;flex:1}}
-.lt-proof .tt{{font-size:.84rem;font-weight:800;color:#111111;line-height:1.3}}
+.lt-proof{{background:#FAF6EB;border:1px solid #E5DCCA;border-radius:16px;padding:10px 16px;margin:0 0 12px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}}
+.lt-proof .txt{{min-width:190px;flex:1}}
+.lt-proof .tt{{font-size:.85rem;font-weight:800;color:#111111;line-height:1.3}}
 .lt-proof .sub{{font-size:.74rem;color:#6B665C;margin-top:2px}}
 .lt-avs{{display:flex;align-items:center;flex-wrap:nowrap}}
-.lt-avs img,.lt-avs .more{{width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid #FAF6EB;box-shadow:0 0 0 1.5px {G};margin-left:-10px;background:#1A1814;flex:0 0 auto}}
+.lt-avs img,.lt-avs .more{{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid #FAF6EB;box-shadow:0 0 0 1.5px {G};margin-left:-9px;background:#1A1814;flex:0 0 auto}}
 .lt-avs img:first-child{{margin-left:0}}
 .lt-avs .more{{display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:800;color:{G};background:{NEN}}}
-.lt-wrap{{background:#FFFFFF;border:1px solid #E5DCCA;border-radius:18px;padding:12px 12px 10px;margin:6px 0 12px}}
-.lt-grid{{display:grid;gap:4px;font-variant-numeric:tabular-nums;align-items:center}}
-.lt-grid .h{{font-size:.74rem;font-weight:800;text-align:center;color:#111111;line-height:1.2;padding:4px 2px 6px;border-radius:8px}}
-.lt-grid .h.hom{{background:#FAF6EB;color:#8A6A22;border:1px solid {G}}}
-.lt-grid .h small{{display:block;font-weight:600;color:#7A7467;font-size:.64rem;margin-top:1px}}
-.lt-grid .g{{font-size:.7rem;font-weight:700;color:#6B665C;text-align:right;padding-right:6px}}
-.lt-grid .c{{height:38px;border-radius:9px;font-size:.72rem;display:flex;align-items:center;justify-content:center;gap:4px;font-weight:800;overflow:hidden}}
-.lt-grid .c.tr{{background:#FFF8E6;border:1.5px solid {G};color:#8A6A22}}
-.lt-grid .c.tr .lbl{{display:inline}}
-.lt-grid .c.tr30{{background:#FFFDF6;border:1.5px dashed {G};color:#9A7A2E;font-size:.68rem}}
-.lt-grid .c.ban{{background:#F3EFE6;border:1px solid #E5DCCA;color:#8A8478}}
-.lt-grid .c.ban img{{width:26px;height:26px;border-radius:50%;object-fit:cover;border:1.5px solid {G};display:block}}
-.lt-grid .c.ban .dot{{width:8px;height:8px;border-radius:50%;background:#B8B0A0;display:inline-block}}
-.lt-grid .c.ban .m{{font-size:.6rem;font-weight:700;color:#8A8478}}
-.lt-grid .c.qua{{background:#F7F5F0;color:#CBC4B6}}
-.lt-grid .c.trua{{background:repeating-linear-gradient(45deg,#F6F4EE,#F6F4EE 4px,#ECE7DC 4px,#ECE7DC 8px)}}
-.lt-lg{{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.74rem;color:#5E584C;margin:10px 2px 2px;align-items:center}}
+.lt-week-wrap{{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px;margin:8px 0 4px}}
+.lt-week{{display:grid;gap:8px;align-items:stretch;min-width:100%}}
+.lt-swipe{{display:none;text-align:center;font-size:.72rem;color:#8A8478;margin:0 0 6px}}
+.lt-col{{background:#F3EFE6;border:1px solid #E5DCCA;border-top:3px solid transparent;border-radius:14px;padding:9px 8px;display:flex;flex-direction:column;gap:6px;min-width:0}}
+.lt-col.hom{{background:#FBF5E6;border-top-color:{G}}}
+.lt-col.qua{{opacity:.52}}
+.lt-col .hd{{display:flex;justify-content:space-between;align-items:baseline;gap:4px;padding-bottom:6px;border-bottom:1px solid rgba(17,17,17,.08)}}
+.lt-col .hd b{{font-size:.88rem;font-weight:900;color:#111111}}
+.lt-col.hom .hd b{{color:#8A6A22}}
+.lt-col .hd small{{font-size:.72rem;font-weight:600;color:#7A7467;margin-left:3px}}
+.lt-col .hd i{{font-style:normal;font-size:.64rem;font-weight:800;padding:1px 7px;border-radius:99px;background:#FFF3CF;color:#7A5B14;white-space:nowrap}}
+.lt-col .hd i.kin{{background:#E5DCCA;color:#6B665C}}
+.lt-slot{{border-radius:10px;padding:7px 8px;display:flex;align-items:center;gap:8px;min-width:0;line-height:1.22}}
+.lt-slot.tr{{background:#FFF8E6;border:1.5px solid {G}}}
+.lt-slot.tr .ic{{width:24px;height:24px;border-radius:7px;background:{G};color:{NEN};display:flex;align-items:center;justify-content:center;font-size:.74rem;font-weight:900;flex:0 0 24px}}
+.lt-slot.tr .g{{font-size:.78rem;font-weight:900;color:#111111;font-variant-numeric:tabular-nums}}
+.lt-slot.tr .s{{font-size:.66rem;font-weight:700;color:#8A6A22;margin-top:1px}}
+.lt-slot.ban{{background:#FFFFFF;border:1px solid rgba(17,17,17,.08);border-left:3px solid {G}}}
+.lt-slot.ban .g{{font-size:.76rem;font-weight:800;color:#1C1B19;font-variant-numeric:tabular-nums}}
+.lt-slot.ban .s{{font-size:.64rem;color:#7A7467;margin-top:1px}}
+.lt-duo{{position:relative;width:36px;height:36px;flex:0 0 36px}}
+.lt-duo .kh{{width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid {G};display:block;background:#1A1814}}
+.lt-duo .kh-ph{{width:36px;height:36px;border-radius:50%;border:1.5px solid #C9C2B4;background:#E8E2D4;color:#6B665C;display:flex;align-items:center;justify-content:center;font-size:.86rem}}
+.lt-duo .hlv{{position:absolute;right:-4px;bottom:-3px;width:17px;height:17px;border-radius:50%;object-fit:cover;border:1.5px solid #FFFFFF;display:block;background:{NEN}}}
+.lt-duo .hlv-t{{position:absolute;right:-4px;bottom:-3px;width:17px;height:17px;border-radius:50%;background:{NEN};color:{G};border:1.5px solid #FFFFFF;font-size:7px;font-weight:900;display:flex;align-items:center;justify-content:center}}
+.lt-empty{{font-size:.72rem;color:#8A8478;text-align:center;padding:12px 4px;font-style:italic}}
+.lt-lg{{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.75rem;color:#5E584C;margin:4px 2px 12px;align-items:center}}
 .lt-lg span{{display:inline-flex;align-items:center;gap:6px}}.lt-lg b{{width:14px;height:14px;border-radius:4px;display:inline-block}}
 .lt-lg .av-dot{{width:14px;height:14px;border-radius:50%;background:#111111;border:1.5px solid {G};display:inline-block}}
-.lt-daycard{{background:#FAF8F3;border:1px solid #E5DCCA;border-radius:14px;padding:10px 14px;margin:12px 0 6px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}}
-.lt-daycard .d{{font-size:.94rem;font-weight:900;color:#111111}}
-.lt-daycard .d small{{font-weight:600;color:#7A7467;font-size:.78rem;margin-left:6px}}
-.lt-daycard .rg{{display:flex;flex-wrap:wrap;gap:5px}}
-.lt-daycard .rg span{{background:#FFF8E6;border:1px solid {G};color:#7A5B14;font-size:.72rem;font-weight:800;padding:2px 9px;border-radius:99px}}
-.lt-daycard.kin{{opacity:.62;padding:8px 14px}}
-.lt-daycard.kin .rg span{{background:#EFECE4;border-color:#D9D2C3;color:#8A8478}}
-.lt-sel{{background:{NEN};border:1px solid {VIEN};border-left:4px solid {G};border-radius:16px;padding:14px 16px;color:{NGA};margin:12px 0}}
-.lt-sel .t{{font-size:.86rem;font-weight:800;color:{G};margin-bottom:6px}}
+.lt-pick-row{{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin:10px 0 2px;padding-top:8px;border-top:1px solid #EAE4D7}}
+.lt-pick-row b{{font-size:.92rem;font-weight:900;color:#111111}}
+.lt-pick-row small{{font-size:.76rem;color:#8A6A22;font-weight:700}}
+.lt-sel{{background:{NEN};border:1px solid {VIEN};border-left:4px solid {G};border-radius:16px;padding:14px 16px;color:{NGA};margin:14px 0 12px}}
+.lt-sel .t{{font-size:.88rem;font-weight:800;color:{G};margin-bottom:6px}}
 .lt-sel .chips{{display:flex;flex-wrap:wrap;gap:6px}}
 .lt-sel .chips span{{background:#1E1B15;border:1px solid {VIEN};color:{NGA};border-radius:99px;padding:4px 10px;font-size:.76rem;font-weight:700}}
 .lt-sel .empty{{font-size:.82rem;color:#A8A091}}
@@ -73,37 +79,41 @@ CSS = f"""<style>
 .lt-xong a{{display:inline-block;margin-top:16px;background:{G};color:{NEN}!important;border-radius:99px;padding:12px 26px;font-weight:900;
   text-decoration:none!important}}
 .lt-chu{{font-size:.8rem;color:#6B665C;margin:6px 0 10px;text-align:center}}
-@media(max-width:560px){{
-  .lt-hero{{padding:22px 14px 18px}}
-  .lt-hero h1{{font-size:1.34rem}}
-  .lt-wrap{{padding:9px 7px 8px}}
-  .lt-grid{{gap:3px}}
-  .lt-grid .g{{font-size:.62rem;padding-right:3px}}
-  .lt-grid .h{{font-size:.66rem}}
-  .lt-grid .c{{height:34px;border-radius:7px;font-size:.66rem}}
-  .lt-grid .c.tr .lbl{{display:none}}
-  .lt-grid .c.ban img{{width:23px;height:23px}}
+@media(max-width:860px){{
+  .lt-swipe{{display:block}}
+  .lt-week{{gap:6px}}
+  .lt-col{{padding:7px 6px}}
+  .lt-slot{{padding:6px 6px;gap:6px}}
+  .lt-duo,.lt-duo .kh,.lt-duo .kh-ph{{width:32px;height:32px;flex:0 0 32px}}
+}}
+@media(max-width:600px){{
+  .lt-hero{{padding:18px 14px 16px}}
+  .lt-hero h1{{font-size:1.3rem}}
   .lt-avs img,.lt-avs .more{{width:34px;height:34px;margin-left:-8px}}
 }}
 html[data-hac-theme=dark] .lt-proof{{background:#1A1814;border-color:{VIEN}}}
 html[data-hac-theme=dark] .lt-proof .tt{{color:{NGA}}}
-html[data-hac-theme=dark] .lt-proof .sub{{color:#A8A091}}
+html[data-hac-theme=dark] .lt-proof .sub,html[data-hac-theme=dark] .lt-lg,html[data-hac-theme=dark] .lt-chu{{color:#A8A091}}
 html[data-hac-theme=dark] .lt-avs img,html[data-hac-theme=dark] .lt-avs .more{{border-color:#1A1814}}
-html[data-hac-theme=dark] .lt-wrap{{background:#161411;border-color:{VIEN}}}
-html[data-hac-theme=dark] .lt-grid .h{{color:{NGA}}}
-html[data-hac-theme=dark] .lt-grid .h.hom{{background:#241E12;color:{G};border-color:{G}}}
-html[data-hac-theme=dark] .lt-grid .h small,html[data-hac-theme=dark] .lt-grid .g,html[data-hac-theme=dark] .lt-lg,html[data-hac-theme=dark] .lt-chu{{color:#A8A091}}
-html[data-hac-theme=dark] .lt-grid .c.tr{{background:#241E12;border-color:{G};color:{G}}}
-html[data-hac-theme=dark] .lt-grid .c.tr30{{background:#1D1911;border-color:{G};color:{G}}}
-html[data-hac-theme=dark] .lt-grid .c.ban{{background:#201E1A;border-color:#2F2A20;color:#8A8478}}
-html[data-hac-theme=dark] .lt-grid .c.ban .dot{{background:#595346}}
-html[data-hac-theme=dark] .lt-grid .c.qua{{background:#13120F;color:#3A362E}}
-html[data-hac-theme=dark] .lt-grid .c.trua{{background:repeating-linear-gradient(45deg,#181612,#181612 4px,#221F18 4px,#221F18 8px)}}
-html[data-hac-theme=dark] .lt-daycard{{background:#1A1814;border-color:{VIEN}}}
-html[data-hac-theme=dark] .lt-daycard .d{{color:{NGA}}}
-html[data-hac-theme=dark] .lt-daycard .d small{{color:#A8A091}}
-html[data-hac-theme=dark] .lt-daycard .rg span{{background:#241E12;border-color:{G};color:{G}}}
-html[data-hac-theme=dark] .lt-daycard.kin .rg span{{background:#201E1A;border-color:#2F2A20;color:#8A8478}}
+html[data-hac-theme=dark] .lt-col{{background:#1A1814;border-color:{VIEN}}}
+html[data-hac-theme=dark] .lt-col.hom{{background:#221D12;border-top-color:{G}}}
+html[data-hac-theme=dark] .lt-col .hd{{border-bottom-color:#2E281F}}
+html[data-hac-theme=dark] .lt-col .hd b{{color:{NGA}}}
+html[data-hac-theme=dark] .lt-col.hom .hd b{{color:{G}}}
+html[data-hac-theme=dark] .lt-col .hd small{{color:#A8A091}}
+html[data-hac-theme=dark] .lt-col .hd i{{background:#342A14;color:{G}}}
+html[data-hac-theme=dark] .lt-col .hd i.kin{{background:#24211B;color:#8A8478}}
+html[data-hac-theme=dark] .lt-slot.tr{{background:#241E12;border-color:{G}}}
+html[data-hac-theme=dark] .lt-slot.tr .g{{color:{NGA}}}
+html[data-hac-theme=dark] .lt-slot.tr .s{{color:{G}}}
+html[data-hac-theme=dark] .lt-slot.ban{{background:#111111;border-color:{VIEN};border-left-color:{G}}}
+html[data-hac-theme=dark] .lt-slot.ban .g{{color:{NGA}}}
+html[data-hac-theme=dark] .lt-slot.ban .s{{color:#A8A091}}
+html[data-hac-theme=dark] .lt-duo .kh-ph{{background:#2A261E;border-color:{VIEN};color:#A8A091}}
+html[data-hac-theme=dark] .lt-duo .hlv,html[data-hac-theme=dark] .lt-duo .hlv-t{{border-color:#111111}}
+html[data-hac-theme=dark] .lt-pick-row{{border-top-color:#2E281F}}
+html[data-hac-theme=dark] .lt-pick-row b{{color:{NGA}}}
+html[data-hac-theme=dark] .lt-pick-row small{{color:{G}}}
 </style>"""
 
 
@@ -119,25 +129,78 @@ def _social_proof(info: dict, hien_anh: bool) -> str:
     avs = "".join(f'<img src="{u}" alt="">' for u in anhs) + (f'<span class="more">+{du}</span>' if du else "")
     so_k = info.get("so_khach") or len(anhs)
     so_b = info.get("so_buoi") or 0
-    return (f'<div class="lt-proof"><div class="txt"><div class="tt">👥 Đang trực tiếp đồng hành cùng {so_k} học viên</div>'
-            f'<div class="sub">{so_b} buổi 1-1 đã lên lịch trong khung này · ô có ảnh là khung giờ đã kín (ẩn tên bảo mật)</div></div>'
+    return (f'<div class="lt-proof"><div class="txt"><div class="tt">👥 Đang trực tiếp huấn luyện {so_k} học viên</div>'
+            f'<div class="sub">{so_b} buổi 1-1 đã lên lịch · ô có ảnh là giờ HLV đang dạy (ẩn tên bảo mật)</div></div>'
             f'<div class="lt-avs">{avs}</div></div>')
+
+
+def _duo_khach(anh: str, anh_hlv: str, hien_anh: bool) -> str:
+    kh = (f'<img class="kh" src="{anh}" alt="">' if (hien_anh and anh)
+          else '<div class="kh-ph">🏋️</div>')
+    hlv = (f'<img class="hlv" src="{anh_hlv}" alt="">' if (hien_anh and anh_hlv)
+           else '<span class="hlv-t">HA</span>')
+    return f'<div class="lt-duo">{kh}{hlv}</div>'
+
+
+def _lich_tuan(w0: date, K: dict, ban_ngay: dict, c: dict, hom: date, anh_hlv: str, hien_anh: bool, loc_buoi: str) -> str:
+    """Lịch cả tuần dạng cột ngày cạnh nhau (T2 → T7/CN): mỗi cột xếp từ sáng tới tối buổi đã kín (kèm ảnh học viên) & khối vàng Trống."""
+    ngay = [w0 + timedelta(days=j) for j in range(7) if j not in (c.get("nghi") or [])]
+    if not ngay:
+        return ""
+    dai = int(c.get("phut") or 60)
+    cols = []
+    for d in ngay:
+        qua = d < hom or d not in K
+        ds = [] if qua else K[d]
+        ban = ban_ngay.get(d, [])
+        if loc_buoi != "Tất cả":
+            a_, b_ = next((a, b) for ten_b, a, b in LT.BUOI if ten_b == loc_buoi)
+            ds_f = [g for g in ds if a_ <= LT._ph(g) < b_]
+            ban_f = [x for x in ban if x["tu"] < b_ and x["den"] > a_]
+        else:
+            ds_f, ban_f = ds, ban
+        tl = LT.dong_thoi_gian(ds_f, ban_f, dai)
+        kr = LT.khoang_trong(ds_f, dai)
+        cls = (" hom" if d == hom else "") + (" qua" if qua else "")
+        badge = ('<i class="kin">Đã qua</i>' if qua else
+                 (f'<i>{len(kr)} trống</i>' if kr else '<i class="kin">Kín</i>'))
+        items_html = []
+        for x in tl:
+            if x["loai"] == "trong":
+                items_html.append(f'<div class="lt-slot tr"><div class="ic">✓</div>'
+                                  f'<div style="min-width:0"><div class="g">{E(x["nhan"])}</div>'
+                                  f'<div class="s">Còn trống</div></div></div>')
+            else:
+                nhom = f" ({x['so']} HV)" if x.get("so", 1) > 1 else ""
+                items_html.append(f'<div class="lt-slot ban">{_duo_khach(x.get("anh", ""), anh_hlv, hien_anh)}'
+                                  f'<div style="min-width:0"><div class="g">{E(x["nhan"])}</div>'
+                                  f'<div class="s">Đã có lịch{nhom}</div></div></div>')
+        body = "".join(items_html) or '<div class="lt-empty">Không có lịch</div>'
+        cols.append(f'<div class="lt-col{cls}"><div class="hd"><span><b>{LD.THU[d.weekday()]}</b>'
+                    f'<small>{d:%d/%m}</small></span>{badge}</div>{body}</div>')
+    lg_ban = ('<span><i class="av-dot"></i>Đã có học viên (ẩn tên)</span>' if hien_anh
+              else '<span><b style="background:#FFFFFF;border:1px solid #C8A458"></b>Đã có lịch tập</span>')
+    return (f'<div class="lt-week-wrap"><div class="lt-week" style="grid-template-columns:repeat({len(ngay)},minmax(136px,1fr))">{"".join(cols)}</div></div>'
+            '<div class="lt-swipe">⇠ Vuốt ngang để so sánh các thứ trong tuần ⇢</div>'
+            '<div class="lt-lg">'
+            '<span><b style="background:#FFF8E6;border:1.5px solid #C8A458"></b>Khung giờ còn trống</span>'
+            f'{lg_ban}</div>')
 
 
 # ================================================================== KHÁCH (không đăng nhập)
 def trang_khach(ma: str) -> None:
     st.markdown(CSS, unsafe_allow_html=True)
+    db.tai_truoc(("KhachHang", "LichHen", "DinhDuong", "Anh", "HangCho"))
     c = LT.cai_dat()
     hien_anh = bool(c.get("hien_anh", True))
     logo = f'<img class="lg" src="data:image/png;base64,{pwa.logo_b64()}" alt="HA">'
-    av_hlv = ""
+    anh_hlv = ""
     if hien_anh:
         try:
-            u_hlv = hinh.avatar_hlv()
-            if u_hlv:
-                av_hlv = f'<img class="av-hlv" src="{u_hlv}" alt="HLV Hoàng Anh">'
+            anh_hlv = hinh.avatar_hlv() or LD.atlas_anh_hlv(LD.cai_dat()["ten_hlv"])
         except Exception:  # noqa: BLE001
-            av_hlv = ""
+            anh_hlv = ""
+    av_hlv_html = f'<img class="av-hlv" src="{anh_hlv}" alt="HLV Hoàng Anh">' if anh_hlv else ""
     if not c.get("bat") or not c.get("ma") or ma != c["ma"]:
         st.markdown(f'<div class="lt-xong">{logo}<h2>Link đã hết hiệu lực</h2><p>Bạn nhắn HLV Hoàng Anh để nhận lịch trống mới nhất nhé.</p>'
                     f'<a href="{ZALO}" target="_blank">💬 Nhắn HLV qua Zalo</a></div>', unsafe_allow_html=True)
@@ -149,10 +212,10 @@ def trang_khach(ma: str) -> None:
                     '<p>HLV sẽ nhắn Zalo xác nhận giờ tập trong ngày. Giờ chỉ được giữ chỗ khi HLV xác nhận.</p>'
                     f'<a href="{ZALO}" target="_blank">💬 Nhắn HLV Hoàng Anh qua Zalo</a></div>', unsafe_allow_html=True)
         return
-    st.markdown(f'<div class="lt-hero"><div class="lt-brand">{logo}{av_hlv}</div>'
-                '<div class="k">HOÀNG ANH COACHING</div><h1>Chọn giờ tập<br>cùng HLV Hoàng Anh</h1>'
-                '<p>Ô <b>màu vàng ✓</b> là khung giờ còn trống — ô có <b>ảnh học viên</b> là khung giờ HLV đang dạy. '
-                'Chọn các khung giờ thuận tiện rồi để lại tên &amp; SĐT, HLV nhắn xác nhận qua Zalo trong ngày.</p>'
+    st.markdown(f'<div class="lt-hero"><div class="lt-brand">{logo}{av_hlv_html}</div>'
+                '<div class="k">HOÀNG ANH COACHING</div><h1>Lịch tập 1 kèm 1<br>cùng HLV Hoàng Anh</h1>'
+                '<p>Xem nhanh cả tuần bên dưới: <b>thẻ màu vàng ✓ là khung giờ còn trống</b>, thẻ có <b>ảnh học viên là giờ HLV đang dạy</b>. '
+                'Chọn giờ thuận tiện ở bên dưới rồi để lại tên &amp; SĐT, HLV nhắn xác nhận qua Zalo trong ngày.</p>'
                 f'<div class="lt-cam"><span>🏋️ Buổi {int(c.get("phut") or 60)} phút · 1 kèm 1</span><span>✅ Xác nhận qua Zalo</span>'
                 '<span>🔄 Lịch thật cập nhật liên tục</span></div></div>', unsafe_allow_html=True)
     hom = db.now_vn().date()
@@ -162,7 +225,7 @@ def trang_khach(ma: str) -> None:
     with st.spinner("Đang tải lịch trống…"):
         items = LD.buoi_tuan(t0, den_cuoi)["items"]
         K = LT.khung(hom, t0 + timedelta(days=7 * so_tuan - 1), c, items=items)
-        if not any(d < t0 + timedelta(days=7) for d in K):          # tuần này hết ngày làm việc → mở thêm tuần kế tiếp
+        if not any(d < t0 + timedelta(days=7) for d in K):
             K.update(LT.khung(t0 + timedelta(days=7 * so_tuan), den_cuoi, c, items=items))
     if hien_anh:
         sp_html = _social_proof(LT.anh_khach_tuan(items, toi_da=10), hien_anh)
@@ -172,41 +235,33 @@ def trang_khach(ma: str) -> None:
     nhan = ["Tuần này", "Tuần sau"] + [f"Tuần {i + 1}" for i in range(2, so_tuan + 1)]
     tuan = [i for i in range(so_tuan + 1) if any(t0 + timedelta(days=7 * i) <= d < t0 + timedelta(days=7 * i + 7) for d in K)]
     tabs = st.tabs([f"{nhan[i]} · {t0 + timedelta(days=7 * i):%d/%m}" for i in tuan])
-    moc_h = LT.moc_gio_tron(c)
-    K0 = LT.khung(min(K), max(K), {**c, "bao_truoc": -100000}, items=items) if K else {}
     dai = int(c.get("phut") or 60)
     luu_chon: dict[tuple, list[str]] = st.session_state.setdefault("_lt_sel", {})
     for i, tab in zip(tuan, tabs):
         with tab:
-            _luoi(t0 + timedelta(days=7 * i), K, K0, ban_ngay, moc_h, c, hom, hien_anh)
-            st.markdown("#### 👇 Bấm chọn giờ bạn muốn tập *(chọn được nhiều giờ)*")
+            w0 = t0 + timedelta(days=7 * i)
             loc_buoi = st.segmented_control("Lọc nhanh theo buổi", ["Tất cả", "Sáng", "Trưa", "Chiều", "Tối"],
-                                            default="Tất cả", format_func=lambda x: BUOI_ICON.get(x, "✨ Tất cả"),
+                                            default="Tất cả", format_func=lambda x: BUOI_ICON.get(x, "✨ Cả ngày"),
                                             key=f"lt_loc_buoi_{i}") or "Tất cả"
+            st.markdown(_lich_tuan(w0, K, ban_ngay, c, hom, anh_hlv, hien_anh, loc_buoi), unsafe_allow_html=True)
+            st.markdown("#### 👇 Bấm chọn giờ bạn muốn tập *(chọn được nhiều giờ)*")
             co = False
             for j in range(7):
-                d = t0 + timedelta(days=7 * i + j)
+                d = w0 + timedelta(days=j)
                 if d < hom or d not in K:
                     continue
-                co = True
                 ds = K[d]
                 if loc_buoi != "Tất cả":
                     a_, b_ = next((a, b) for ten_b, a, b in LT.BUOI if ten_b == loc_buoi)
                     ds_loc = [g for g in ds if a_ <= LT._ph(g) < b_]
                 else:
                     ds_loc = ds
-                khoang = LT.khoang_trong(ds_loc, dai)
-                hom_tag = " · Hôm nay" if d == hom else ""
                 if not ds_loc:
-                    ly_do = f"Hết giờ {loc_buoi.lower()}" if ds else "Đã kín lịch"
-                    st.markdown(f'<div class="lt-daycard kin"><div class="d">{THU_DAI[d.weekday()]}'
-                                f'<small>{d:%d/%m}{hom_tag}</small></div><div class="rg"><span>{E(ly_do)}</span></div></div>',
-                                unsafe_allow_html=True)
                     continue
-                rg_html = "".join(f"<span>✓ {E(r)}</span>" for r in khoang)
-                st.markdown(f'<div class="lt-daycard"><div class="d">{THU_DAI[d.weekday()]}'
-                            f'<small>{d:%d/%m}{hom_tag}</small></div><div class="rg">{rg_html}</div></div>',
-                            unsafe_allow_html=True)
+                co = True
+                kr = " · ".join(LT.khoang_trong(ds_loc, dai))
+                st.markdown(f'<div class="lt-pick-row"><b>{THU_DAI[d.weekday()]} · {d:%d/%m}</b>'
+                            f'<small>✓ Trống {E(kr)}</small></div>', unsafe_allow_html=True)
                 for ten_b, a, b in LT.BUOI:
                     if loc_buoi != "Tất cả" and ten_b != loc_buoi:
                         continue
@@ -219,7 +274,7 @@ def trang_khach(ma: str) -> None:
                                    format_func=_gio, key=f"lt_{d}_{ten_b}")
                     luu_chon[k_sel] = list(sel or [])
             if not co:
-                st.caption("Tuần này đã qua hết ngày làm việc — chuyển sang tab Tuần sau nhé.")
+                st.caption("Không có giờ trống ở khung buổi này — thử chọn buổi khác hoặc chuyển sang Tuần sau nhé.")
     chon: list[str] = []
     for d in sorted(K):
         if d < hom:
@@ -236,78 +291,27 @@ def trang_khach(ma: str) -> None:
         st.markdown('<div class="lt-sel"><div class="t">🗓 Chưa chọn khung giờ nào</div>'
                     '<div class="empty">Bấm vào các nút giờ trống ở trên (có thể chọn 2–3 khung để HLV dễ xếp lịch cố định hằng tuần).</div></div>',
                     unsafe_allow_html=True)
-    with st.form("lt_form"):
-        ten = st.text_input("Tên của bạn *", placeholder="VD: Chị Lan")
-        sdt = st.text_input("Số điện thoại / Zalo *", placeholder="09xx xxx xxx")
-        gc = st.text_area("Ghi chú (không bắt buộc)", placeholder="VD: muốn tập 3 buổi/tuần, mục tiêu giảm mỡ…", height=80)
-        ok = st.form_submit_button("📩 Gửi giờ mong muốn cho HLV", type="primary", use_container_width=True)
-    if ok:
-        so = "".join(ch for ch in sdt if ch.isdigit())
-        if not ten.strip() or len(so) < 9:
-            st.error("Bạn điền giúp tên và số điện thoại (ít nhất 9 số) nhé.")
-        elif not chon:
-            st.error("Bạn chọn ít nhất 1 giờ ở trên nhé.")
-        elif LT.gui_yeu_cau(ten, sdt, chon, gc):
-            st.session_state.pop("_lt_sel", None)
-            st.session_state["_lt_xong"] = (ten.strip(), chon)
-            st.rerun()
-        else:
-            st.error("Chưa gửi được, bạn thử lại hoặc nhắn Zalo HLV giúp mình nhé.")
-    st.markdown(f'<div class="lt-chu">Hoặc nhắn trực tiếp: <a href="{ZALO}" target="_blank">Zalo HLV Hoàng Anh</a></div>',
-                unsafe_allow_html=True)
-
-
-def _o_gio(d: date, p: int, K: dict, K0: dict, ban_ngay: dict, trua: list[int], hom: date, hien_anh: bool) -> str:
-    """1 ô theo giờ tròn [p, p+60): ưu tiên hiện ảnh học viên nếu đã kín; hiện vàng ✓ nếu còn trống."""
-    g0, g30 = LT._g(p), LT._g(p + 30)
-    if trua and len(trua) == 2 and trua[0] >= 0 and p < trua[1] and trua[0] < p + 60:
-        return '<div class="c trua" title="Giờ nghỉ trưa"></div>'
-    if d < hom or d not in K:
-        # Ngày đã qua trong tuần: vẫn hiện ảnh mờ nhẹ nếu có buổi dạy để thấy lịch sống động, không thì để trống nhạt
-        b_ = [x for x in ban_ngay.get(d, []) if x["tu"] < p + 60 and p < x["den"]]
-        if b_ and hien_anh and b_[0].get("anh"):
-            return f'<div class="c qua" style="opacity:.45" title="Đã hoàn thành"><img src="{b_[0]["anh"]}" style="width:22px;height:22px;border-radius:50%;object-fit:cover" alt=""></div>'
-        return '<div class="c qua"></div>'
-    if g0 in K[d]:
-        return f'<div class="c tr" title="Còn trống lúc {E(_gio(g0))}">✓<span class="lbl"> Trống</span></div>'
-    if g30 in K[d]:
-        return f'<div class="c tr30" title="Còn trống từ {E(_gio(g30))}">✓ {E(_gio(g30))}</div>'
-    b_ = [x for x in ban_ngay.get(d, []) if x["tu"] < p + 60 and p < x["den"]]
-    if b_:
-        anh = next((x["anh"] for x in b_ if x.get("anh")), "")
-        if hien_anh and anh:
-            them = f'<span class="m">+{len(b_) - 1}</span>' if len(b_) > 1 else ""
-            return f'<div class="c ban" title="Đã có học viên đặt lịch"><img src="{anh}" alt="">{them}</div>'
-        return '<div class="c ban" title="Đã có lịch tập"><span class="dot"></span></div>'
-    if g0 in K0.get(d, []) or g30 in K0.get(d, []):
-        return '<div class="c qua" title="Quá sát giờ tập"></div>'
-    return '<div class="c ban" title="Đã có lịch tập"><span class="dot"></span></div>'
-
-
-def _luoi(w0: date, K: dict, K0: dict, ban_ngay: dict, moc_h: list[int], c: dict, hom: date, hien_anh: bool) -> None:
-    """Lịch tuần gọn theo giờ tròn (6h–20h): vàng ✓ = còn trống, ảnh tròn học viên = đã có lịch (không lộ tên)."""
-    ngay = [w0 + timedelta(days=j) for j in range(7) if j not in (c.get("nghi") or [])]
-    if not ngay:
-        return
-    trua = [LT._ph(t) for t in str(c.get("trua") or "").split("-")] if "-" in str(c.get("trua") or "") else []
-    o = [f'<div class="lt-wrap"><div class="lt-grid" style="grid-template-columns:42px repeat({len(ngay)},minmax(0,1fr))"><div></div>']
-    for d in ngay:
-        cls = " hom" if d == hom else ""
-        o.append(f'<div class="h{cls}">{LD.THU[d.weekday()]}<small>{d:%d/%m}</small></div>')
-    for p in moc_h:
-        o.append(f'<div class="g">{p // 60}h</div>')
-        for d in ngay:
-            o.append(_o_gio(d, p, K, K0, ban_ngay, trua, hom, hien_anh))
-    o.append("</div>")
-    lg_ban = ('<span><i class="av-dot"></i>Đã có học viên (ẩn tên)</span>' if hien_anh
-              else '<span><b style="background:#F3EFE6;border:1px solid #D9D2C3"></b>Đã có lịch tập</span>')
-    o.append('<div class="lt-lg">'
-             '<span><b style="background:#FFF8E6;border:1.5px solid #C8A458"></b>Còn trống — chọn được</span>'
-             '<span><b style="background:#FFFDF6;border:1.5px dashed #C8A458"></b>Trống từ :30</span>'
-             f'{lg_ban}'
-             '<span><b style="background:#F7F5F0;border:1px solid #E5DCCA"></b>Đã qua / sát giờ</span>'
-             '</div></div>')
-    st.markdown("".join(o), unsafe_allow_html=True)
+    _, giua_f, _ = st.columns([0.15, 1, 0.15])
+    with giua_f:
+        with st.form("lt_form"):
+            ten = st.text_input("Tên của bạn *", placeholder="VD: Chị Lan")
+            sdt = st.text_input("Số điện thoại / Zalo *", placeholder="09xx xxx xxx")
+            gc = st.text_area("Ghi chú (không bắt buộc)", placeholder="VD: muốn tập 3 buổi/tuần, mục tiêu giảm mỡ…", height=80)
+            ok = st.form_submit_button("📩 Gửi giờ mong muốn cho HLV", type="primary", use_container_width=True)
+        if ok:
+            so = "".join(ch for ch in sdt if ch.isdigit())
+            if not ten.strip() or len(so) < 9:
+                st.error("Bạn điền giúp tên và số điện thoại (ít nhất 9 số) nhé.")
+            elif not chon:
+                st.error("Bạn chọn ít nhất 1 giờ ở trên nhé.")
+            elif LT.gui_yeu_cau(ten, sdt, chon, gc):
+                st.session_state.pop("_lt_sel", None)
+                st.session_state["_lt_xong"] = (ten.strip(), chon)
+                st.rerun()
+            else:
+                st.error("Chưa gửi được, bạn thử lại hoặc nhắn Zalo HLV giúp mình nhé.")
+        st.markdown(f'<div class="lt-chu">Hoặc nhắn trực tiếp: <a href="{ZALO}" target="_blank">Zalo HLV Hoàng Anh</a></div>',
+                    unsafe_allow_html=True)
 
 
 # ================================================================== HLV (trong trang Lịch dạy tuần)
@@ -333,8 +337,8 @@ def cai_dat_hlv(nguoi: str) -> None:
     ui_ = __import__("core.ui", fromlist=["x"])
     ui_.sec("🌐 Lịch trống cho khách tiềm năng")
     c = LT.cai_dat()
-    st.caption("Link công khai hiện **khung giờ còn trống** kèm ảnh đại diện tròn học viên đang dạy (không lộ tên / SĐT). "
-               "Khách tiềm năng chọn giờ + để lại tên, SĐT → hiện thông báo ở đầu trang này.")
+    st.caption("Link công khai hiện **lịch cả tuần dạng cột (T2 → T7/CN)**: thẻ vàng ✓ là giờ trống, thẻ có ảnh đại diện tròn học viên là giờ đã kín (tuyệt đối không lộ tên / SĐT). "
+               "Khách chọn giờ + để lại tên, SĐT → hiện thông báo ở đầu trang này.")
     if c.get("bat") and c.get("ma"):
         url = LT.link(c["ma"])
         st.code(url, language=None)
@@ -358,7 +362,7 @@ def cai_dat_hlv(nguoi: str) -> None:
         a, b = st.columns(2)
         bat = a.toggle("Bật link công khai", value=bool(c.get("bat")), key="lt_bat")
         hien_anh = b.toggle("🖼️ Hiện ảnh học viên đang dạy", value=bool(c.get("hien_anh", True)), key="lt_anh",
-                            help="Hiện ảnh đại diện tròn của các học viên trên khung giờ đã kín & dải tổng quan (tuyệt đối không lộ tên / SĐT)")
+                            help="Hiện ảnh đại diện tròn của các học viên trên từng buổi đã kín & dải tổng quan (tuyệt đối không lộ tên / SĐT)")
         a, b = st.columns(2)
         if a.button("💾 Lưu cài đặt", type="primary", use_container_width=True, key="lt_luu"):
             moi = {**c, "tu": LD.gio_tu_chu(tu) or c["tu"], "den": LD.gio_tu_chu(den) or c["den"],

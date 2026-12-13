@@ -821,6 +821,10 @@ def test_v58_lich_trong_khoang_va_anh():
     sp = LT.anh_khach_tuan(items)
     assert sp["so_buoi"] == 3 and sp["so_khach"] == 2 and sp["anhs"] == ["data:image/jpeg;base64,AAA", "data:image/jpeg;base64,BBB"]
     ban = LT.ban_theo_ngay(items, {"phut": 60})
-    assert len(ban[d1]) == 2 and ban[d1][0] == {"tu": 420, "den": 480, "anh": "data:image/jpeg;base64,AAA"}
-    assert "ten" not in ban[d1][0] and "ma" not in ban[d1][0]          # tuyệt đối không lộ tên / mã khách
+    assert len(ban[d1]) == 2 and ban[d1][0]["tu"] == 420 and ban[d1][0]["den"] == 480 and ban[d1][0]["anh"] == "data:image/jpeg;base64,AAA"
+    assert ban[d1][0]["nhan"] == "7h – 8h" and "ten" not in ban[d1][0] and "ma" not in ban[d1][0]
+    tl = LT.dong_thoi_gian(["08:00", "08:30", "09:00", "19:00"], ban[d1], 60)
+    assert [(x["loai"], x["nhan"]) for x in tl] == [
+        ("ban", "7h – 8h"), ("trong", "8h – 10h"), ("ban", "18h – 19h"), ("trong", "19h – 20h")
+    ]
     assert LT.moc_gio_tron({"tu": "06:00", "den": "21:00", "phut": 60}) == list(range(360, 1201, 60))

@@ -32,6 +32,17 @@ CSS = f"""<style>
 .lt-xong h2{{color:{NGA}!important;font-weight:900;margin:12px 0 8px}}.lt-xong p{{color:#BDB6A6;line-height:1.6;margin:0 0 6px}}
 .lt-xong a{{display:inline-block;margin-top:16px;background:{G};color:{NEN}!important;border-radius:99px;padding:12px 26px;font-weight:900;
   text-decoration:none!important}}
+.lt-grid{{display:grid;gap:3px;margin:8px 0 6px;font-variant-numeric:tabular-nums}}
+.lt-grid .h{{font-size:.68rem;font-weight:800;text-align:center;color:#1C1B19;line-height:1.15;padding-bottom:3px}}
+.lt-grid .h small{{display:block;font-weight:500;color:#8A8478;font-size:.6rem}}
+.lt-grid .g{{font-size:.62rem;color:#8A8478;text-align:right;padding-right:3px;line-height:22px}}
+.lt-grid .c{{height:22px;border-radius:5px;font-size:.58rem;display:flex;align-items:center;justify-content:center;font-weight:700}}
+.lt-grid .c.tr{{background:#FFF8E6;border:1.5px solid {G};color:#8A6A22}}
+.lt-grid .c.ban{{background:#2B2A27;color:#8A8478}}
+.lt-grid .c.qua{{background:#EFECE4;color:#C9C2B4}}
+.lt-grid .c.nghi{{background:repeating-linear-gradient(45deg,#F3F1EC,#F3F1EC 4px,#E9E5DC 4px,#E9E5DC 8px)}}
+.lt-lg{{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.74rem;color:#6B665C;margin:4px 0 10px}}
+.lt-lg span{{display:inline-flex;align-items:center;gap:5px}}.lt-lg b{{width:14px;height:12px;border-radius:3px;display:inline-block}}
 .lt-chu{{font-size:.78rem;color:#6B665C;margin:4px 0 8px}}
 </style>"""
 
@@ -72,8 +83,12 @@ def trang_khach(ma: str) -> None:
     tuan = [i for i in range(so_tuan + 1) if any(t0 + timedelta(days=7 * i) <= d < t0 + timedelta(days=7 * i + 7) for d in K)]
     tabs = st.tabs([f"{nhan[i]} · {t0 + timedelta(days=7 * i):%d/%m}" for i in tuan])
     chon: list[str] = []
+    moc = LT.moc_gio(c)
+    K0 = LT.khung(min(K), max(K), {**c, "bao_truoc": -100000}) if K else {}     # trống thật (kể cả giờ đã qua / quá gấp)
     for i, tab in zip(tuan, tabs):
         with tab:
+            _luoi(t0 + timedelta(days=7 * i), K, K0, moc, c, hom)
+            st.markdown("**Chọn giờ bạn muốn tập** (bấm vào giờ, chọn được nhiều giờ):")
             co = False
             for j in range(7):
                 d = t0 + timedelta(days=7 * i + j)
@@ -114,6 +129,31 @@ def trang_khach(ma: str) -> None:
             st.error("Chưa gửi được, bạn thử lại hoặc nhắn Zalo HLV giúp mình nhé.")
     st.markdown(f'<div class="lt-chu">Hoặc nhắn trực tiếp: <a href="{ZALO}" target="_blank">Zalo HLV Hoàng Anh</a></div>',
                 unsafe_allow_html=True)
+
+
+def _luoi(w0, K: dict, K0: dict, moc: list[str], c: dict, hom) -> None:
+    """Lịch tuần dạng bảng: cột = ngày, hàng = giờ bắt đầu; vàng = trống, đen = đã có lịch (không hiện tên)."""
+    ngay = [w0 + timedelta(days=j) for j in range(7) if j not in (c.get("nghi") or [])]
+    if not ngay:
+        return
+    o = [f'<div class="lt-grid" style="grid-template-columns:38px repeat({len(ngay)},minmax(0,1fr))"><div></div>']
+    o += [f'<div class="h">{LD.THU[d.weekday()]}<small>{d:%d/%m}</small></div>' for d in ngay]
+    for g in moc:
+        o.append(f'<div class="g">{E(_gio(g))}</div>')
+        for d in ngay:
+            if d < hom or d not in K:
+                o.append('<div class="c qua"></div>')
+            elif g in K[d]:
+                o.append('<div class="c tr">Trống</div>')
+            elif g in K0.get(d, []):
+                o.append('<div class="c qua"></div>')
+            else:
+                o.append('<div class="c ban">Có lịch</div>')
+    o.append("</div>")
+    st.markdown("".join(o), unsafe_allow_html=True)
+    st.markdown('<div class="lt-lg"><span><b style="background:#FFF8E6;border:1.5px solid #C8A458"></b>Còn trống — chọn được</span>'
+                '<span><b style="background:#2B2A27"></b>Đã có lịch tập</span><span><b style="background:#EFECE4"></b>Đã qua / quá gấp</span>'
+                f'</div>', unsafe_allow_html=True)
 
 
 # ================================================================== HLV (trong trang Lịch dạy tuần)

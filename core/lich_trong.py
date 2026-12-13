@@ -96,3 +96,10 @@ def yeu_cau(ca_cu: bool = False) -> list[tuple[str, dict]]:
 
 def danh_dau(k: str, v: dict, tt: str, nguoi: str) -> bool:
     return db.append("HangCho", k, {**{a: b for a, b in v.items() if not str(a).startswith("_")}, "trang_thai": tt}, nguoi)
+
+
+def moc_gio(c: dict | None = None) -> list[str]:
+    """Các giờ bắt đầu trong khung làm việc (bước 30 phút)."""
+    c = c or cai_dat()
+    a, b, dai = _ph(c["tu"]), _ph(c["den"]), int(c.get("phut") or 60)
+    return [_g(p) for p in range(a, b - dai + 1, 30)]

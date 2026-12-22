@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import sys
+from datetime import timedelta
 
 from core import db, mail
 
@@ -14,7 +15,9 @@ def main() -> int:
     if not mail.cai_dat()["cuoi_ngay"]:
         print("HLV đã tắt tổng kết cuối ngày — bỏ qua.")
         return 0
-    ok, m = mail.gui(*mail.tong_ket_ngay())
+    luc = db.now_vn()
+    hom = luc.date() - timedelta(days=1) if luc.hour < 12 else luc.date()   # GitHub hay chạy trễ qua nửa đêm
+    ok, m = mail.gui(*mail.tong_ket_ngay(hom))
     print(("Đã gửi tổng kết → " if ok else "Chưa gửi được: ") + m)
     return 0
 

@@ -363,7 +363,7 @@ def tong_ket_ngay(hom: date | None = None) -> tuple[str, str]:
         if not buoi_hom and g.get("buoi_cuoi") == hom:
             tap.append([f"<b>{ten}</b>", "Đã tập (đánh dấu trên lịch)", "HLV", "<i>chưa ghi chi tiết bài</i>", ""])
         try:
-            for b in store.buoi([k], mai, mai, H):
+            for b in store.buoi(store.mo_han([k], mai), mai, mai, H):
                 if b["trang_thai"] == "hen":
                     lich_mai.append(f"{E(store.gio_s(b['gio']))} · {ten}" + (f" · {E(b.get('dia_diem') or '')}" if b.get("dia_diem") else ""))
         except Exception:  # noqa: BLE001
@@ -387,6 +387,8 @@ def tong_ket_ngay(hom: date | None = None) -> tuple[str, str]:
                     chu_y.append(f"{ten}: {E(r['ten'])} đang đi ngược mục tiêu ({_so(r['goc'])} → {_so(r['hien_tai'])} {E(r['dv'])}).")
         except Exception:  # noqa: BLE001
             pass
+    from core import lich_day as ld
+    lich_mai += [f"{E(store.gio_s(x['gio']))} · {E(x['ten'])}" for x in ld.buoi_rieng(mai, mai)]
     than = (_muc(f"🏋️ Buổi tập hôm nay ({len(tap)})", _bang(["Khách", "Buổi", "Ghi", "So lần trước", "Cảm nhận"], tap) if tap
                  else "<i>Hôm nay chưa có buổi nào được ghi.</i>")
             + _muc(f"⚖️ Khách cân hôm nay ({len(can_hom)})", _ds(can_hom) if can_hom else "<i>Chưa ai cân.</i>")

@@ -142,7 +142,7 @@ def _duo_khach(anh: str, anh_hlv: str, hien_anh: bool) -> str:
     return f'<div class="lt-duo">{kh}{hlv}</div>'
 
 
-def _lich_tuan(w0: date, K: dict, ban_ngay: dict, c: dict, hom: date, anh_hlv: str, hien_anh: bool, loc_buoi: str) -> str:
+def _lich_tuan(w0: date, K: dict, K0: dict, ban_ngay: dict, c: dict, hom: date, anh_hlv: str, hien_anh: bool, loc_buoi: str) -> str:
     """Lịch cả tuần dạng cột ngày cạnh nhau (T2 → T7/CN): mỗi cột xếp từ sáng tới tối buổi đã kín (kèm ảnh học viên) & khối vàng Trống."""
     ngay = [w0 + timedelta(days=j) for j in range(7) if j not in (c.get("nghi") or [])]
     if not ngay:
@@ -163,7 +163,8 @@ def _lich_tuan(w0: date, K: dict, ban_ngay: dict, c: dict, hom: date, anh_hlv: s
         kr = LT.khoang_trong(ds_f, dai)
         cls = (" hom" if d == hom else "") + (" qua" if qua else "")
         badge = ('<i class="kin">Đã qua</i>' if qua else
-                 (f'<i>{len(kr)} trống</i>' if kr else '<i class="kin">Kín</i>'))
+                 (f'<i>{len(kr)} trống</i>' if kr else
+                  '<i>Nhắn Zalo</i>' if d >= hom and LT.con_gio_sap_toi(K0.get(d, []), d) else '<i class="kin">Kín</i>'))
         items_html = []
         for x in tl:
             if x["loai"] == "trong":
@@ -192,6 +193,11 @@ def trang_khach(ma: str) -> None:
     st.markdown(CSS, unsafe_allow_html=True)
     db.tai_truoc(("KhachHang", "LichHen", "DinhDuong", "Anh", "HangCho"))
     c = LT.cai_dat()
+    if db.loi():                                        # thiếu dữ liệu thì giờ bận sẽ hiện thành trống → không hiện lịch
+        db.clear()
+        st.info("Lịch đang tải chưa được, bạn mở lại sau ít phút hoặc nhắn Zalo HLV nhé.")
+        st.link_button("💬 Nhắn HLV qua Zalo", ZALO)
+        return
     hien_anh = bool(c.get("hien_anh", True))
     logo = f'<img class="lg" src="data:image/png;base64,{pwa.logo_b64()}" alt="HA">'
     anh_hlv = ""
@@ -224,7 +230,12 @@ def trang_khach(ma: str) -> None:
     den_cuoi = t0 + timedelta(days=7 * (so_tuan + 1) - 1)
     with st.spinner("Đang tải lịch trống…"):
         items = LD.buoi_tuan(t0, den_cuoi)["items"]
+        if db.loi():
+            db.clear()
+            st.info("Lịch đang tải chưa được, bạn mở lại sau ít phút hoặc nhắn Zalo HLV nhé.")
+            return
         K = LT.khung(hom, t0 + timedelta(days=7 * so_tuan - 1), c, items=items)
+        K0 = LT.khung(hom, den_cuoi, {**c, "bao_truoc": 0}, items=items)    # trống nhưng quá sát giờ để đặt trên link
         if not any(d < t0 + timedelta(days=7) for d in K):
             K.update(LT.khung(t0 + timedelta(days=7 * so_tuan), den_cuoi, c, items=items))
     if hien_anh:
@@ -243,7 +254,7 @@ def trang_khach(ma: str) -> None:
             loc_buoi = st.segmented_control("Lọc nhanh theo buổi", ["Tất cả", "Sáng", "Trưa", "Chiều", "Tối"],
                                             default="Tất cả", format_func=lambda x: BUOI_ICON.get(x, "✨ Cả ngày"),
                                             key=f"lt_loc_buoi_{i}") or "Tất cả"
-            st.markdown(_lich_tuan(w0, K, ban_ngay, c, hom, anh_hlv, hien_anh, loc_buoi), unsafe_allow_html=True)
+            st.markdown(_lich_tuan(w0, K, K0, ban_ngay, c, hom, anh_hlv, hien_anh, loc_buoi), unsafe_allow_html=True)
             st.markdown("#### 👇 Bấm chọn giờ bạn muốn tập *(chọn được nhiều giờ)*")
             co = False
             for j in range(7):

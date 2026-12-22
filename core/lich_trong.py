@@ -85,6 +85,12 @@ def khung(tu: date, den: date, c: dict | None = None, items: list[dict] | None =
     return out
 
 
+def con_gio_sap_toi(ds: list[str], d: date) -> bool:
+    """Ngày d còn giờ trống chưa trôi qua (dù đã sát quá hạn đặt trước)."""
+    nay = db.now_vn().replace(tzinfo=None)
+    return any(datetime.combine(d, datetime.min.time()) + timedelta(minutes=_ph(g)) > nay for g in ds)
+
+
 def ban_theo_ngay(items: list[dict], c: dict | None = None) -> dict[date, list[dict]]:
     """{ngày: [{tu, den, anh, nhan}]} các buổi đã có lịch (đã ẩn hoàn toàn tên / mã khách — chỉ giữ giờ & ảnh đại diện).
     Cùng giờ có nhiều học viên (buổi nhóm) → gộp thành 1 khung có danh sách ảnh `anhs`."""
@@ -179,8 +185,14 @@ BUOI = [("Sáng", 0, 11 * 60), ("Trưa", 11 * 60, 14 * 60), ("Chiều", 14 * 60,
 
 
 def gui_yeu_cau(ten: str, sdt: str, chon: list[str], ghi_chu: str) -> bool:
+    so = "".join(ch for ch in sdt if ch.isdigit())
+    moc = (db.now_vn().replace(tzinfo=None) - timedelta(hours=1)).strftime("%Y-%m-%d %H:%M:%S")
+    gan = [v for _, v in yeu_cau(ca_cu=True) if str(v.get("gui_luc", "")) >= moc]
+    cung = [v for v in gan if "".join(ch for ch in str(v.get("sdt", "")) if ch.isdigit()) == so]
+    if len(cung) >= 3 or len(gan) >= 20:                 # tối đa 3 lần / số, 20 yêu cầu / giờ
+        return False
     k = "trong|" + secrets.token_hex(4)
-    return db.append("HangCho", k, {"ten": ten.strip(), "sdt": sdt.strip(), "chon": chon, "ghi_chu": ghi_chu.strip(),
+    return db.append("HangCho", k, {"ten": ten.strip()[:60], "sdt": sdt.strip()[:20], "chon": chon[:30], "ghi_chu": ghi_chu.strip()[:500],
                                     "gui_luc": db.now_str(), "trang_thai": "moi"}, "khach_trong")
 
 

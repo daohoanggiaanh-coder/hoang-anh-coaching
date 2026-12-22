@@ -131,11 +131,18 @@ def lich():
     by = {k["ma"]: k for k in DS}
     dang = [k for k in DS if (k.get("trang_thai") or "Đang tập") == "Đang tập"]
     tuan0 = hom - timedelta(days=hom.weekday())
-    B = store.buoi(DS, hom - timedelta(days=7), tuan0 + timedelta(days=13), H)
+    B = store.buoi(store.mo_han(DS, tuan0 + timedelta(days=13)), hom - timedelta(days=7), tuan0 + timedelta(days=13), H)
     homnay = [b for b in B if b["ngay"] == hom]
-    ui.hero(config.BRAND, f"{len(dang)} khách đang tập",
-            f"{len([b for b in homnay if b['trang_thai'] != 'huy'])} buổi hôm nay · "
-            f"{len([b for b in B if tuan0 <= b['ngay'] <= tuan0 + timedelta(days=6) and b['trang_thai'] != 'huy'])} buổi tuần này")
+    # v5.10: lịch cố định của khách ngoài app — hiện cùng để 2 trang lịch khớp nhau
+    from core import lich_day as _ld
+    _noi = _ld.cai_dat()["noi"]
+    co_b = {(b["ma"], b["ngay"]) for b in B}
+    NGOAI = [x for x in _ld.buoi_rieng(tuan0, tuan0 + timedelta(days=13))
+             if (_ld.khop(x["ten"], DS, _noi), x["ngay"]) not in co_b]
+    so_nay = len([b for b in homnay if b["trang_thai"] != "huy"]) + len([x for x in NGOAI if x["ngay"] == hom])
+    so_tuan = (len([b for b in B if tuan0 <= b["ngay"] <= tuan0 + timedelta(days=6) and b["trang_thai"] != "huy"])
+               + len([x for x in NGOAI if x["ngay"] <= tuan0 + timedelta(days=6)]))
+    ui.hero(config.BRAND, f"{len(dang)} khách đang tập", f"{so_nay} buổi hôm nay · {so_tuan} buổi tuần này")
     if dang:                                             # v4.9: đèn giao thông đầu ngày — bấm ô để mở bảng đầy đủ
         from views import den_ui
         den_ui.tom_tat(dang)
@@ -161,8 +168,16 @@ def lich():
         lp = st.pills("Lọc phòng", PH, selection_mode="multi", key="l_phong")
         if lp:
             L = [b for b in L if (store.phong(by.get(b["ma"], {})) or "Chưa ghi phòng") in lp]
+    khoang = {"Hôm nay": (hom, hom), "Ngày mai": (hom + timedelta(days=1),) * 2, "Tuần này": (tuan0, tuan0 + timedelta(days=6)),
+              "Tuần sau": (tuan0 + timedelta(days=7), tuan0 + timedelta(days=13))}.get(xem)
+    ng_ = sorted((x for x in NGOAI if khoang and khoang[0] <= x["ngay"] <= khoang[1]), key=lambda x: (x["ngay"], x["gio"]))
+    if ng_:
+        with st.container(border=True):
+            st.markdown(f"**Khách ngoài app · {len(ng_)} buổi** — thêm vào *Khách & tài khoản* để bấm ✅ và đếm buổi.")
+            st.markdown("  \n".join(f"{store.THU[x['ngay'].weekday()]} {x['ngay']:%d/%m} · **{store.gio_s(x['gio'])}** · {E(x['ten'])}"
+                                    for x in ng_), unsafe_allow_html=True)
     if not L:
-        st.caption("Không có buổi nào.")
+        st.caption("Không có buổi nào của khách trong app.")
     # v3.5: buổi giáo án dự kiến của từng buổi hẹn (tự nối tiếp; HLV đổi được ở nút ↻ Dời / đổi)
     from core import lich_tap as _lt
     KH_PLAN, KH_CK = {}, {}

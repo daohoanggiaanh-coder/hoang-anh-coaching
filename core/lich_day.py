@@ -81,6 +81,8 @@ def cai_dat() -> dict:
 def luu_cai_dat(ten_hlv: list[str], noi: dict, nguoi: str, **them) -> bool:
     """Gộp với cài đặt cũ (giữ lịch cố định khách ngoài app, cài đặt lịch trống…)."""
     v = {a: b for a, b in (db.latest("DinhDuong").get(KEY) or {}).items() if not str(a).startswith("_")}
+    if "DinhDuong" in db.loi():                          # chưa đọc được cài đặt cũ → không ghi đè
+        return False
     v.update({"ten_hlv": ten_hlv, "noi": noi, **them})
     return db.append("DinhDuong", KEY, v, nguoi)
 
@@ -350,7 +352,7 @@ def buoi_tuan(tu: date, den: date, ds: list[dict] | None = None, cd: dict | None
             KT[k["ma"]] = _goi.ngay_ket_thuc(k)
         except Exception:  # noqa: BLE001
             KT[k["ma"]] = None
-    ds_mo = [{**k, "ngay_ket_thuc": "2099-12-31"} if KT.get(k["ma"]) and KT[k["ma"]] < den else k for k in ds]
+    ds_mo = store.mo_han(ds, den)
     try:
         B = store.buoi(ds_mo, tu, den)
         for b in B:
@@ -430,7 +432,7 @@ def doc_thu(s: str) -> list[int]:
 
 
 def doc_dong(dong: str) -> list[dict]:
-    """"chú Peter 246 17h30" · "chị Hà thứ 3 17h30, thứ 7 13h30" · "Đông 356 18h30"
+    """"chú Nam 246 17h30" · "chị Hoa thứ 3 17h30, thứ 7 13h30" · "Tú 356 18h30"
     → [{ten, thu:[...], gio}] (mỗi cặp ngày–giờ 1 mục)."""
     s = str(dong or "").strip(" -•*\t")
     if not s:
@@ -466,6 +468,8 @@ def lich_rieng(cd: dict | None = None) -> list[dict]:
 
 def _luu_rieng(ds: list[dict], nguoi: str) -> bool:
     v = dict(db.latest("DinhDuong").get(KEY) or {})
+    if "DinhDuong" in db.loi():
+        return False
     v = {a: b for a, b in v.items() if not str(a).startswith("_")}
     v.setdefault("ten_hlv", TEN_HLV_MAC)
     v["rieng"] = ds

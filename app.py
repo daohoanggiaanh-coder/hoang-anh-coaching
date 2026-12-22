@@ -108,6 +108,12 @@ if not user:
     man_dang_nhap()
     st.stop()
 db.tai_truoc()                                          # v2.7: lần đầu mở web — tải song song mọi bảng (nhanh hơn tải lần lượt)
+if db.loi():                                            # v5.10: báo rõ thay vì hiện app trống
+    st.error("Chưa đọc được dữ liệu từ Google Sheets (mạng chập chờn). Đừng nhập hay lưu gì lúc này.")
+    if st.button("↻ Thử lại", type="primary"):
+        db.clear()
+        st.rerun()
+    st.stop()
 
 if user["role"] == "coach":
     from views import coach as V
@@ -143,7 +149,7 @@ else:
     from views import client as V
     from core import goi as _goi, store as _st
     _k = _st.client(user.get("ma_kh", ""))
-    from core import xung_ho as _xh                    # v2.4: "bạn" → cách HLV gọi khách (chị Ngân, anh Đại…)
+    from core import xung_ho as _xh                    # v2.4: "bạn" → cách HLV gọi khách (chị Hoa, anh Tú…)
     _xh.cai()
     st.session_state["_xung_goi"] = _st.xung(_k)[0] if _k else ""
     _t = _goi.trang_thai(_k) if _k else {"vao": False, "ly_do": "Không tìm thấy hồ sơ."}

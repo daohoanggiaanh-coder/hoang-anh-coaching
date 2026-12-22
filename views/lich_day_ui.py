@@ -226,7 +226,7 @@ def _them_lich(u: dict, ds: list[dict], hom):
         ma = st.selectbox("Khách", [NGOAI] + [k["ma"] for k in dang], key="ld_k",
                           format_func=lambda m: "✍️ Khách ngoài app (gõ tên)" if m == NGOAI else
                           f"{by[m].get('ho_ten', '')}" + (f" · {by[m].get('goi_khach')}" if by[m].get("goi_khach") else ""))
-        ten = st.text_input("Tên khách (như lễ tân ghi, vd chú Peter)", key="ld_ten_k") if ma == NGOAI else ""
+        ten = st.text_input("Tên khách (như lễ tân ghi, vd chú Nam)", key="ld_ten_k") if ma == NGOAI else ""
         thu = st.pills("Ngày trong tuần", LD.THU, selection_mode="multi", key="ld_thu") or []
         a, b = st.columns(2)
         gio = a.time_input("Giờ", value=None, step=900, key="ld_gio")
@@ -242,9 +242,9 @@ def _them_lich(u: dict, ds: list[dict], hom):
                 st.error(f"Chưa thêm được: {mo}")
     with t2:
         st.caption("Mỗi khách 1 dòng: **tên · ngày · giờ**. Ngày viết liền như 246 (T2-T4-T6), 357, hoặc “thứ 3”, CN. "
-                   "Khác giờ thì cách nhau dấu phẩy: *chị Hà thứ 3 17h30, thứ 7 13h30*.")
+                   "Khác giờ thì cách nhau dấu phẩy: *chị Hoa thứ 3 17h30, thứ 7 13h30*.")
         txt = st.text_area("Danh sách", key=f"ld_dan{st.session_state.get('ld_dan_n', 0)}", height=170,
-                           placeholder="chú Peter 246 17h30\nKiệt 246 16h30\nchị Hà thứ 3 17h30, thứ 7 13h30")
+                           placeholder="chú Nam 246 17h30\nVy 246 16h30\nchị Hoa thứ 3 17h30, thứ 7 13h30")
         ds_doc, loi = [], []
         for dong in (txt or "").splitlines():
             if not dong.strip():
@@ -313,7 +313,7 @@ def _link_nhanh(u: dict, ds: list[dict], hom):
         r_ = LD.doc_dong(l_)
         if r_:
             bo += r_
-        elif LD.gio_tu_chu(l_):                          # "chú Peter 6h" → bỏ mọi ngày lúc 6h
+        elif LD.gio_tu_chu(l_):                          # "chú Nam 6h" → bỏ mọi ngày lúc 6h
             g_ = LD._GIO.search(l_)
             bo.append({"ten": l_[:g_.start()].strip(" ,:-"), "thu": [], "gio": LD.gio_tu_chu(l_)})
     if not dong and not bo:

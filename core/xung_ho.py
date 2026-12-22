@@ -1,5 +1,5 @@
 # Hoàng Anh Coaching v2.4 (2026-11-05) — XƯNG HÔ CÁ NHÂN HOÁ trên cổng khách.
-"""Mọi chữ "bạn" trong nội dung khách thấy được đổi thành cách HLV gọi khách (ô "Gọi khách là" — VD "chị Ngân", "anh Đại").
+"""Mọi chữ "bạn" trong nội dung khách thấy được đổi thành cách HLV gọi khách (ô "Gọi khách là" — VD "chị Hoa", "anh Tú").
 Làm ở 1 chỗ: bọc các hàm hiển thị chữ của Streamlit; chỉ áp dụng cho phiên đăng nhập của khách (session_state["_xung_goi"])."""
 from __future__ import annotations
 

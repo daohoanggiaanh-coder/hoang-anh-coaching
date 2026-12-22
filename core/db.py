@@ -50,6 +50,7 @@ def backend() -> str:
 # ------------------------------------------------------------------ bộ nhớ đệm
 _CACHE: dict[str, tuple[float, list[dict]]] = {}
 _LOCK = threading.Lock()
+_LOI: set[str] = set()                                   # v5.10: bảng chưa đọc được (mất kết nối, không có bản cũ)
 
 
 def _local_path(bang: str):
@@ -107,7 +108,12 @@ def rows(bang: str, max_age: float = TTL) -> list[dict]:
         return hit[1]
     got = _fetch(bang)
     if got is None:
-        got = hit[1] if hit else []
+        if not hit:                                      # không đệm danh sách rỗng — lần sau đọc lại
+            _LOI.add(bang)
+            return []
+        got = hit[1]
+    else:
+        _LOI.discard(bang)
     with _LOCK:
         _CACHE[bang] = (_time.time(), got)
     return got
@@ -125,12 +131,21 @@ def tai_truoc(bangs: tuple[str, ...] = BANG) -> None:
         kq = dict(zip(can, ex.map(_fetch, can)))
     with _LOCK:
         for b, got in kq.items():
-            if got is not None and b not in _CACHE:
+            if got is None:
+                _LOI.add(b)
+            elif b not in _CACHE:
+                _LOI.discard(b)
                 _CACHE[b] = (_time.time(), got)
+
+
+def loi() -> set[str]:
+    """Các bảng lần đọc gần nhất thất bại và không có dữ liệu cũ để dùng."""
+    return set(_LOI)
 
 
 def clear(bang: str | None = None):
     with _LOCK:
+        _LOI.discard(bang) if bang else _LOI.clear()
         if bang:
             _CACHE.pop(bang, None)
         else:

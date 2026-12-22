@@ -411,8 +411,8 @@ def test_wow_ky_luc_va_xung_ho():
     assert pr and pr[0]["kg"] == 60 and pr[0]["tang"] > 0
     assert not wow.ky_luc_moi(hist[0]["bai"], [{"bai": moi}])
     assert wow.the_ky_luc_png("A", pr[0], __import__("datetime").date(2026, 11, 5))[:4] == b"\x89PNG"
-    assert xung_ho.doi("Chào bạn, kế hoạch của bạn. Bạn giỏi lắm. bạn bè", "chị Ngân") == \
-        "Chào chị Ngân, kế hoạch của chị Ngân. Chị Ngân giỏi lắm. bạn bè"
+    assert xung_ho.doi("Chào bạn, kế hoạch của bạn. Bạn giỏi lắm. bạn bè", "chị Hoa") == \
+        "Chào chị Hoa, kế hoạch của chị Hoa. Chị Hoa giỏi lắm. bạn bè"
 
 
 def test_telegram_lien_ket(monkeypatch):
@@ -454,7 +454,7 @@ def test_nhap_kh_atlas():
     B = NA.buoi_atlas([{"ma_kh": "KH1", "id": "g1", "ngay": "2026-10-01"}, {"ma_kh": "KH1", "id": "g2", "ngay": "2026-10-02"},
                        {"ma_kh": "", "huy_id": "g2", "ngay": "", "xoa": "1"}])
     assert [r["id"] for r in B["KH1"]] == ["g1"]
-    a = {"ma_kh": "KH1", "ho_ten": "Chị Ngân", "gioi_tinh": "Nữ", "so_buoi_goi": "24", "buoi_da_tap_truoc": "3",
+    a = {"ma_kh": "KH1", "ho_ten": "Chị Hoa", "gioi_tinh": "Nữ", "so_buoi_goi": "24", "buoi_da_tap_truoc": "3",
          "moc_buoi_web": "1", "trang_thai": "Đã kết thúc", "ngay_het_han": "2026-12-31", "sdt": "'0901"}
     k = NA.chuyen_khach(a, [{"ma": "R004"}], "Atlas", 5, L["KH1"])
     assert k["ma"] == "R005" and k["da_tap_truoc"] == 7 and k["trang_thai"] == "Ngưng tập"
@@ -735,7 +735,7 @@ def test_v47_khung_gio_dong_ho_the_buoi():
     assert dh.giay("60–90 giây") == 90 and dh.giay("2–3 phút") == 180 and dh.giay("→ A2") == 0
     bai = [{"id": "smith_squat", "ten": "Smith Machine Squat", "hiep": [{"kg": 60, "lan": 8}] * 4},
            {"id": "lat_pulldown", "ten": "Lat Pulldown", "hiep": [{"kg": 40, "lan": 10}] * 3}]
-    png = wow.the_buoi_png("Phạm Quỳnh Giao", "Buổi A · Chuỗi trước", date(2026, 12, 7), bai,
+    png = wow.the_buoi_png("Phạm Thị Hoa", "Buổi A · Chuỗi trước", date(2026, 12, 7), bai,
                            [{"bai": "Smith Machine Squat", "kg": 60, "lan": 8, "e1rm": 76, "cu": 72, "tang": 4}], 12, 20)
     assert png[:8] == b"\x89PNG\r\n\x1a\n" and len(png) > 20000
 
@@ -814,7 +814,7 @@ def test_v58_lich_trong_khoang_va_anh():
     assert LT.khoang_trong([]) == []
     items = [
         {"ngay": d1, "gio": "07:00", "ten": "Chị Lan", "ma": "KH1", "anh": "data:image/jpeg;base64,AAA", "trang_thai": "hen"},
-        {"ngay": d1, "gio": "18:00", "ten": "Chú Peter", "ma": None, "anh": "data:image/jpeg;base64,BBB", "trang_thai": "hen"},
+        {"ngay": d1, "gio": "18:00", "ten": "Chú Nam", "ma": None, "anh": "data:image/jpeg;base64,BBB", "trang_thai": "hen"},
         {"ngay": d2, "gio": "07:00", "ten": "Chị Lan", "ma": "KH1", "anh": "data:image/jpeg;base64,AAA", "trang_thai": "hen"},
         {"ngay": d2, "gio": "09:00", "ten": "Anh B", "ma": "KH2", "anh": "data:image/jpeg;base64,CCC", "trang_thai": "huy"},
     ]
@@ -828,3 +828,23 @@ def test_v58_lich_trong_khoang_va_anh():
         ("ban", "7h – 8h"), ("trong", "8h – 10h"), ("ban", "18h – 19h"), ("trong", "19h – 20h")
     ]
     assert LT.moc_gio_tron({"tu": "06:00", "den": "21:00", "phut": 60}) == list(range(360, 1201, 60))
+
+
+def test_v510_mo_han_mat_ket_noi_chan_rac(monkeypatch):
+    from core import lich_trong as LT
+    k = _khach(ngay_bat_dau="2026-09-01", ngay_ket_thuc="2026-10-01")
+    tu, den = date(2026, 11, 2), date(2026, 11, 8)
+    assert store.buoi([k], tu, den) == []
+    assert len(store.buoi(store.mo_han([k], den), tu, den)) == 2
+    assert store.client(k["ma"])["ngay_ket_thuc"] == "2026-10-01"          # hồ sơ giữ nguyên
+    for _ in range(3):
+        assert LT.gui_yeu_cau("A", "0900000000", ["T2"], "")
+    assert not LT.gui_yeu_cau("A", "0900000000", ["T2"], "")
+    db.clear()
+    monkeypatch.setattr(db, "_fetch", lambda b: None)                      # mất kết nối
+    assert db.rows("DinhDuong") == [] and "DinhDuong" in db.loi()
+    from core import lich_day as LD
+    assert not LD.luu_cai_dat(["H.Anh"], {}, "HLV")
+    monkeypatch.setattr(db, "_fetch", lambda b: [])
+    db.rows("DinhDuong")
+    assert "DinhDuong" not in db.loi()

@@ -228,6 +228,20 @@ def buoi(ds: list[dict], tu: date, den: date, H: dict[str, dict] | None = None) 
     return sorted(out.values(), key=lambda b: (b["ngay"], str(b["gio"])))
 
 
+def mo_han(ds: list[dict], den: date) -> list[dict]:
+    """v5.10 — bản sao dùng RIÊNG cho lịch của HLV: khách còn "Đang tập" mà đã quá ngày hết gói vẫn hiện buổi (để bấm ✅).
+    Không dùng để lưu hồ sơ hay hiển thị hạn gói."""
+    from core import goi as _goi
+    out = []
+    for k in ds:
+        try:
+            kt = _goi.ngay_ket_thuc(k)
+        except Exception:  # noqa: BLE001
+            kt = None
+        out.append({**k, "ngay_ket_thuc": "2099-12-31"} if kt and kt < den else k)
+    return out
+
+
 def da_tap(k: dict, H: dict[str, dict] | None = None) -> int:
     H = hens() if H is None else H
     bd = _d(k.get("ngay_bat_dau")) or date.min

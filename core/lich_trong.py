@@ -11,7 +11,7 @@ from core import db, lich_day as LD
 
 BASE = "https://hoang-anh-coaching.streamlit.app/"
 MAC = {"bat": True, "ma": "", "tu": "06:00", "den": "21:00", "nghi": [6], "trua": "", "phut": 60, "tuan": 2, "bao_truoc": 12,
-       "hien_anh": True}
+       "hien_anh": False}
 
 
 def cai_dat() -> dict:

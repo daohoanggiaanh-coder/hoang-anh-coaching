@@ -87,6 +87,21 @@ def luu_cai_dat(ten_hlv: list[str], noi: dict, nguoi: str, **them) -> bool:
     return db.append("DinhDuong", KEY, v, nguoi)
 
 
+BASE = "https://hoang-anh-coaching.streamlit.app/"
+
+
+def le_tan() -> dict:
+    """v5.11: link lịch chỉ xem cho lễ tân {bat, ma}."""
+    return dict((db.latest("DinhDuong").get(KEY) or {}).get("le_tan") or {})
+
+
+def luu_le_tan(bat: bool, nguoi: str, moi: bool = False) -> bool:
+    import secrets
+    c, cd = le_tan(), cai_dat()
+    ma = secrets.token_urlsafe(12).replace("-", "x").replace("_", "y") if moi or not c.get("ma") else c["ma"]
+    return luu_cai_dat(cd["ten_hlv"], cd["noi"], nguoi, le_tan={"bat": bat, "ma": ma})
+
+
 def _khop_cuoi(full: str, toks: list[str]) -> bool:
     """"h anh" ~ "dao hoang anh": chữ cuối trùng, các chữ trước là chữ đầu (luật Atlas)."""
     w = norm(full).split()

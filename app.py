@@ -99,6 +99,9 @@ if st.query_params.get("trong"):                    # v5.7: lịch trống cho k
     from views import lich_trong_ui as _lt_ui
     _lt_ui.trang_khach(str(st.query_params.get("trong")))
     st.stop()
+if st.query_params.get("letan"):                    # v5.11: lịch chỉ xem cho lễ tân
+    _ld_ui.trang_le_tan(str(st.query_params.get("letan")))
+    st.stop()
 if st.query_params.get("dan") or st.query_params.get("bo"):   # v5.5.1: link thêm / bỏ nhanh lịch — giữ qua bước đăng nhập
     st.session_state["_ld_dan"] = (str(st.query_params.get("dan") or ""), str(st.query_params.get("tu") or ""),
                                    str(st.query_params.get("bo") or ""))

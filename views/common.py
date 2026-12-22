@@ -581,11 +581,14 @@ def xem_giao_an(k: dict, g: dict, L: list[dict]):
     if not buoi:
         st.caption("Giáo án chưa có buổi nào.")
         return
+    from views import cue_ui
+    cue_ui.cai()
     tabs = st.tabs([b.get("ten") or f"Buổi {i + 1}" for i, b in enumerate(buoi)])
     for t, b in zip(tabs, buoi):
         with t:
             for x in b.get("bai", []):
-                st.markdown(_the_bai(x, ga.lan_truoc(k["ma"], x["bai"], L)), unsafe_allow_html=True)
+                st.markdown(_the_bai(x, ga.lan_truoc(k["ma"], x["bai"], L)) + cue_ui.bai(x.get("id"), x.get("bai"), loi=False),
+                            unsafe_allow_html=True)
                 minh_hoa(x)
 
 
@@ -766,12 +769,14 @@ def ghi_buoi(k: dict, vai: str, nguoi: str, G: list[dict], L: list[dict]):
                     S[f"gb_ln_{ma}_{vai}_{chon}_{j_}_{si_}"] = int(ln_)
     st.button("⚡ Điền sẵn cả buổi theo mục tiêu", on_click=_dien, key=f"gb_dien_{ma}_{vai}_{chon}",
               help="1 chạm điền kg × lần cho mọi hiệp — tập xong hiệp nào chỉ cần sửa nếu khác. Bấm ô ⏱ nghỉ để đếm giờ nghỉ.")
+    from views import cue_ui
+    cue_ui.cai()
     with st.form(f"gb_f_{ma}_{vai}_{chon}"):
         ket = []
         for j, x in enumerate(bai_ga):
             tr = ga.lan_truoc(ma, x["bai"], L)
             kg_g, loi = ga.goi_y(x, tr)
-            st.markdown(_the_bai(x, tr), unsafe_allow_html=True)
+            st.markdown(_the_bai(x, tr) + cue_ui.bai(x.get("id"), x.get("bai"), loi=False), unsafe_allow_html=True)
             if loi:
                 st.caption(f"💡 {loi}")
             n = int(x.get("hiep") or 3)

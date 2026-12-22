@@ -180,7 +180,7 @@ def _lich_tuan(w0: date, K: dict, K0: dict, ban_ngay: dict, c: dict, hom: date, 
         cols.append(f'<div class="lt-col{cls}"><div class="hd"><span><b>{LD.THU[d.weekday()]}</b>'
                     f'<small>{d:%d/%m}</small></span>{badge}</div>{body}</div>')
     lg_ban = ('<span><i class="av-dot"></i>Đã có học viên (ẩn tên)</span>' if hien_anh
-              else '<span><b style="background:#FFFFFF;border:1px solid #C8A458"></b>Đã có lịch tập</span>')
+              else '<span><b style="background:#C9C2B4;border:1px solid #A8A091"></b>Đã có lịch tập</span>')
     return (f'<div class="lt-week-wrap"><div class="lt-week" style="grid-template-columns:repeat({len(ngay)},minmax(136px,1fr))">{"".join(cols)}</div></div>'
             '<div class="lt-swipe">⇠ Vuốt ngang để so sánh các thứ trong tuần ⇢</div>'
             '<div class="lt-lg">'
@@ -198,14 +198,13 @@ def trang_khach(ma: str) -> None:
         st.info("Lịch đang tải chưa được, bạn mở lại sau ít phút hoặc nhắn Zalo HLV nhé.")
         st.link_button("💬 Nhắn HLV qua Zalo", ZALO)
         return
-    hien_anh = bool(c.get("hien_anh", True))
+    hien_anh = bool(c.get("hien_anh"))
     logo = f'<img class="lg" src="data:image/png;base64,{pwa.logo_b64()}" alt="HA">'
     anh_hlv = ""
-    if hien_anh:
-        try:
-            anh_hlv = hinh.avatar_hlv() or LD.atlas_anh_hlv(LD.cai_dat()["ten_hlv"])
-        except Exception:  # noqa: BLE001
-            anh_hlv = ""
+    try:
+        anh_hlv = hinh.avatar_hlv() or LD.atlas_anh_hlv(LD.cai_dat()["ten_hlv"])
+    except Exception:  # noqa: BLE001
+        anh_hlv = ""
     av_hlv_html = f'<img class="av-hlv" src="{anh_hlv}" alt="HLV Hoàng Anh">' if anh_hlv else ""
     if not c.get("bat") or not c.get("ma") or ma != c["ma"]:
         st.markdown(f'<div class="lt-xong">{logo}<h2>Link đã hết hiệu lực</h2><p>Bạn nhắn HLV Hoàng Anh để nhận lịch trống mới nhất nhé.</p>'
@@ -220,8 +219,9 @@ def trang_khach(ma: str) -> None:
         return
     st.markdown(f'<div class="lt-hero"><div class="lt-brand">{logo}{av_hlv_html}</div>'
                 '<div class="k">HOÀNG ANH COACHING</div><h1>Lịch tập 1 kèm 1<br>cùng HLV Hoàng Anh</h1>'
-                '<p>Xem nhanh cả tuần bên dưới: <b>thẻ màu vàng ✓ là khung giờ còn trống</b>, thẻ có <b>ảnh học viên là giờ HLV đang dạy</b>. '
-                'Chọn giờ thuận tiện ở bên dưới rồi để lại tên &amp; SĐT, HLV nhắn xác nhận qua Zalo trong ngày.</p>'
+                '<p>Xem nhanh cả tuần bên dưới: <b>thẻ màu vàng ✓ là khung giờ còn trống</b>, '
+                + ('thẻ có <b>ảnh học viên là giờ HLV đang dạy</b>. ' if hien_anh else 'thẻ trắng là giờ đã có lịch. ')
+                + 'Chọn giờ thuận tiện ở bên dưới rồi để lại tên &amp; SĐT, HLV nhắn xác nhận qua Zalo trong ngày.</p>'
                 f'<div class="lt-cam"><span>🏋️ Buổi {int(c.get("phut") or 60)} phút · 1 kèm 1</span><span>✅ Xác nhận qua Zalo</span>'
                 '<span>🔄 Lịch thật cập nhật liên tục</span></div></div>', unsafe_allow_html=True)
     hom = db.now_vn().date()
@@ -348,7 +348,7 @@ def cai_dat_hlv(nguoi: str) -> None:
     ui_ = __import__("core.ui", fromlist=["x"])
     ui_.sec("🌐 Lịch trống cho khách tiềm năng")
     c = LT.cai_dat()
-    st.caption("Link công khai hiện **lịch cả tuần dạng cột (T2 → T7/CN)**: thẻ vàng ✓ là giờ trống, thẻ có ảnh đại diện tròn học viên là giờ đã kín (tuyệt đối không lộ tên / SĐT). "
+    st.caption("Link công khai hiện **lịch cả tuần dạng cột (T2 → T7/CN)**: thẻ vàng ✓ là giờ trống, thẻ trắng là giờ đã kín, không hiện tên và ảnh học viên (bật ảnh ở cài đặt nếu học viên đã đồng ý). "
                "Khách chọn giờ + để lại tên, SĐT → hiện thông báo ở đầu trang này.")
     if c.get("bat") and c.get("ma"):
         url = LT.link(c["ma"])
@@ -372,8 +372,8 @@ def cai_dat_hlv(nguoi: str) -> None:
                          if int(c.get("bao_truoc") or 12) in [0, 2, 6, 12, 24] else 3, key="lt_bt", format_func=lambda x: f"{x} giờ")
         a, b = st.columns(2)
         bat = a.toggle("Bật link công khai", value=bool(c.get("bat")), key="lt_bat")
-        hien_anh = b.toggle("🖼️ Hiện ảnh học viên đang dạy", value=bool(c.get("hien_anh", True)), key="lt_anh",
-                            help="Hiện ảnh đại diện tròn của các học viên trên từng buổi đã kín & dải tổng quan (tuyệt đối không lộ tên / SĐT)")
+        hien_anh = b.toggle("🖼️ Hiện ảnh học viên đang dạy", value=bool(c.get("hien_anh")), key="lt_anh",
+                            help="Ai có link cũng thấy mặt học viên kèm giờ tập — chỉ bật khi học viên đã đồng ý")
         a, b = st.columns(2)
         if a.button("💾 Lưu cài đặt", type="primary", use_container_width=True, key="lt_luu"):
             moi = {**c, "tu": LD.gio_tu_chu(tu) or c["tu"], "den": LD.gio_tu_chu(den) or c["den"],

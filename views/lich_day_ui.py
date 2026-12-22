@@ -97,6 +97,81 @@ def _chip(x: dict, anh_hlv: str = "") -> str:
             f'<div class="f"><span>{E(nhan)}</span><span style="color:{col};font-weight:700">{E(nguon)}</span></div></div>')
 
 
+def _luoi(it: list[dict], W0, hom, anh_hlv: str) -> str:
+    cols = []
+    for i in range(7):
+        dd = W0 + timedelta(days=i)
+        day = [x for x in it if x["ngay"] == dd]
+        n = len([x for x in day if x["trang_thai"] != "huy"])
+        cols.append(f'<div class="ld-day{" hom" if dd == hom else ""}"><div class="h"><span>{LD.THU[i]} <small>{dd:%d/%m}</small></span>'
+                    + (f"<i>{n}</i>" if n else "") + "</div>"
+                    + ("".join(_chip(x, anh_hlv) for x in day) or '<div class="ld-empty">Trống</div>') + "</div>")
+    return '<div class="ld-week">' + "".join(cols) + "</div>"
+
+
+def _dai_hom_nay(hn: list[dict], anh_hlv: str) -> str:
+    return ('<div class="ld-hn">' + "".join(
+        f'<div class="c" style="display:flex;gap:10px;align-items:center">{_duo(x, XANH if not x.get("ma") else VANG, anh_hlv, 38)}'
+        f'<div><b>{E(store.gio_s(x["gio"]) or "—")}</b><span>{E(x["ten"])}</span></div></div>' for x in hn) + "</div>")
+
+
+# ================================================================== LỄ TÂN (v5.11) — link riêng ?letan=<mã>, chỉ xem
+def trang_le_tan(ma: str) -> None:
+    import hmac
+    st.markdown(CSS + "<style>[data-testid=stSidebar],[data-testid=stSidebarCollapsedControl],[data-testid=stExpandSidebarButton],"
+                "header [data-testid=stLogo]{display:none!important}.block-container{max-width:1180px!important}</style>", unsafe_allow_html=True)
+    db.tai_truoc(("KhachHang", "LichHen", "DinhDuong", "Anh"))
+    c = LD.le_tan()
+    if db.loi():
+        db.clear()
+        st.info("Chưa tải được lịch, bạn mở lại sau ít phút nhé.")
+        return
+    if not c.get("bat") or not c.get("ma") or not hmac.compare_digest(ma.encode(), str(c["ma"]).encode()):
+        st.info("Link lịch đã hết hiệu lực. Bạn hỏi HLV Hoàng Anh để nhận link mới nhé.")
+        return
+    S = st.session_state
+    hom = db.now_vn().date()
+    t0 = LD.tuan_dau(hom)
+    W0 = max(min(S.get("_lt_tuan", t0), t0 + timedelta(days=28)), t0 - timedelta(days=7))
+    it = LD.buoi_tuan(W0, W0 + timedelta(days=6))["items"]
+    try:
+        from core import hinh
+        anh_hlv = hinh.avatar_hlv() or LD.atlas_anh_hlv(LD.cai_dat()["ten_hlv"])
+    except Exception:  # noqa: BLE001
+        anh_hlv = ""
+    hd = [x for x in it if x["trang_thai"] != "huy"]
+    hn = [x for x in hd if x["ngay"] == hom]
+    ui.hero("LỊCH DẠY · LỄ TÂN", "HLV Hoàng Anh", f"{W0:%d/%m} – {W0 + timedelta(days=6):%d/%m/%Y} · {len(hd)} buổi"
+            + (f" · hôm nay {len(hn)} buổi" if W0 == t0 else ""))
+    if hn:
+        st.markdown(_dai_hom_nay(hn, anh_hlv), unsafe_allow_html=True)
+    a, b, d = st.container(key="ld_nav").columns(3)
+    for cot, nhan, w in ((a, "‹ Trước", W0 - timedelta(days=7)), (b, "Tuần này", t0), (d, "Sau ›", W0 + timedelta(days=7))):
+        if cot.button(nhan, use_container_width=True, key=f"let_{nhan}", type="primary" if nhan == "Tuần này" and W0 == t0 else "secondary"):
+            S["_lt_tuan"] = w
+            st.rerun()
+    st.markdown(_luoi(it, W0, hom, anh_hlv), unsafe_allow_html=True)
+    st.caption("Chỉ xem · lịch tự cập nhật khi HLV đổi, bấm tải lại trang để thấy bản mới nhất. Link nội bộ, vui lòng không chuyển ra ngoài.")
+
+
+def _cai_le_tan(nguoi: str) -> None:
+    ui.sec("🛎 Link lịch cho lễ tân")
+    c = LD.le_tan()
+    st.caption("Chỉ xem: ảnh, tên, giờ của khách trong tuần. Không có SĐT, không vào được phần nào khác của app. "
+               "Ai có link đều xem được, nên chỉ gửi trong nội bộ; lỡ lộ thì bấm đổi link.")
+    if c.get("bat") and c.get("ma"):
+        st.code(f"{LD.BASE}?letan={c['ma']}", language=None)
+    a, b = st.columns(2)
+    if a.button("🔄 Đổi link mới (link cũ hết hiệu lực)" if c.get("ma") else "✨ Tạo link lễ tân", key="let_tao", use_container_width=True):
+        if LD.luu_le_tan(True, nguoi, moi=True):
+            st.rerun()
+        st.error("Chưa lưu được, thử lại.")
+    if c.get("bat") and c.get("ma") and b.button("Tắt link", key="let_tat", use_container_width=True):
+        if LD.luu_le_tan(False, nguoi):
+            st.rerun()
+        st.error("Chưa lưu được, thử lại.")
+
+
 def trang():
     from views.coach import _user
     u = _user()
@@ -140,10 +215,7 @@ def trang():
     if W0 <= hom <= W0 + timedelta(days=6):
         hn = [x for x in hd if x["ngay"] == hom]
         if hn:
-            st.markdown('<div class="ld-hn">' + "".join(
-                f'<div class="c" style="display:flex;gap:10px;align-items:center">{_duo(x, XANH if not x.get("ma") else VANG, anh_hlv, 38)}'
-                f'<div><b>{E(store.gio_s(x["gio"]) or "—")}</b><span>{E(x["ten"])}</span></div></div>' for x in hn)
-                + "</div>", unsafe_allow_html=True)
+            st.markdown(_dai_hom_nay(hn, anh_hlv), unsafe_allow_html=True)
 
     nav = st.container(key="ld_nav")
     a, b, c, d = nav.columns([1, 1.1, 1, 1], vertical_alignment="bottom")
@@ -160,15 +232,7 @@ def trang():
         LD.xoa_cache()
         st.rerun()
 
-    cols = []
-    for i in range(7):
-        dd = W0 + timedelta(days=i)
-        day = [x for x in it if x["ngay"] == dd]
-        n = len([x for x in day if x["trang_thai"] != "huy"])
-        cols.append(f'<div class="ld-day{" hom" if dd == hom else ""}"><div class="h"><span>{LD.THU[i]} <small>{dd:%d/%m}</small></span>'
-                    + (f"<i>{n}</i>" if n else "") + "</div>"
-                    + ("".join(_chip(x, anh_hlv) for x in day) or '<div class="ld-empty">Trống</div>') + "</div>")
-    st.markdown('<div class="ld-week">' + "".join(cols) + "</div>", unsafe_allow_html=True)
+    st.markdown(_luoi(it, W0, hom, anh_hlv), unsafe_allow_html=True)
     st.markdown('<div class="ld-lg"><span><b style="background:#C8A458"></b>Khách trong app</span>'
                 '<span><b style="background:#5B7A99"></b>Chỉ có trên lịch Atlas</span>'
                 '<span><b style="background:#2E7D4F"></b>Đã tập</span>'
@@ -179,6 +243,7 @@ def trang():
                 "là lịch tự hiện ở đây.")
 
     _them_lich(u, ds, hom)
+    _cai_le_tan(u.get("name", "HLV"))
     LTU.cai_dat_hlv(u.get("name", "HLV"))
 
     # ------------------------------------------------------------ cài đặt

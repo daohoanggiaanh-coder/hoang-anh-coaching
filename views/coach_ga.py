@@ -258,6 +258,8 @@ def trang(user: dict, k: dict):
                "RPE": _cc(st.column_config.TextColumn, "RPE", width="small"),
                "Nghỉ": _cc(st.column_config.TextColumn, "Nghỉ", width="small")}
         new_plan = []
+        from views import cue_ui as _cue
+        _cue.cai(True)
         for bu in work["buoi"]:
             st.markdown(f'<div class="gs-h"><span class="gs-ma">BUỔI {E(str(bu["ma"]))}</span><span class="gs-t">{E(bu["ten"])}</span>'
                         f'<span class="gs-n">{len(bu["bai"])} bài' + (" · mạch bài" if bu.get("circuit") else "") + "</span></div>",
@@ -267,6 +269,7 @@ def trang(user: dict, k: dict):
                                 hide_index=True, use_container_width=True, key=f"de_{ma}_{bu['ma']}_{ver}_{wk}")
             nb = ga.tu_bang(bu, ed.to_dict("records"), goal, wk, lv)
             st.markdown(f'<div class="gs-flow">{_flow(nb["bai"])}</div>', unsafe_allow_html=True)
+            st.markdown(_cue.ca_buoi(nb["ma"], nb["bai"]), unsafe_allow_html=True)
             new_plan.append(nb)
         live = {**work, **params, "ngay_bat_dau": start.isoformat(), "buoi": new_plan}
         S[LKEY] = live
@@ -355,6 +358,8 @@ def ghi_buoi(k: dict, P_: dict, nguoi: str, vai: str = "hlv", chua_luu: bool = F
     st.markdown(CSS, unsafe_allow_html=True)
     from views import dong_ho_nghi as _dhn
     _dhn.cai()                                          # v4.7: đồng hồ nghỉ giữa hiệp (bấm ô "Nghỉ")
+    from views import cue_ui as _cue                    # v5.11: cue kỹ thuật + English thu gọn
+    _cue.cai(vai == "hlv")
     ma = k["ma"]
     km = ma if vai == "hlv" else f"{ma}_kh"
     hlv = vai == "hlv"
@@ -466,6 +471,8 @@ def ghi_buoi(k: dict, P_: dict, nguoi: str, vai: str = "hlv", chua_luu: bool = F
                 unsafe_allow_html=True)
     st.caption("Bấm vào **tên bài** để đổi bài: đầu danh sách là bài **cùng biến thể, cùng độ khó** (＝), sau đó **dễ dần** (↓). "
                "Ghi kg và số lần thực tế từng hiệp; để trống hiệp không tập.")
+    if hlv:
+        st.markdown(_cue.cau_chung(), unsafe_allow_html=True)
     nhan = ga.nhan_ss(bu["bai"])
     ids = {it["id"] for it in bu["bai"]}
     lau_cur = None
@@ -509,6 +516,8 @@ def ghi_buoi(k: dict, P_: dict, nguoi: str, vai: str = "hlv", chua_luu: bool = F
             st.markdown('<div class="gx-chips">' + _chip("Mục tiêu", r["lieu"], "hiệp × lần")
                         + _chip("Cường độ", rpe_ or ("—" if not rir else "Kỹ thuật"), rir)
                         + _chip("Nghỉ", nghi, phu_n, _dhn.giay(nghi)) + "</div>", unsafe_allow_html=True)
+            if (cue_ := _cue.bai(eid, it.get("ten"), en=hlv, lieu=r["lieu"], nghi=nghi)):
+                st.markdown(cue_, unsafe_allow_html=True)
             giay = "giây" in r["lieu"]
             try:
                 n_set = int(r["lieu"].split("×")[0].split("–")[-1])

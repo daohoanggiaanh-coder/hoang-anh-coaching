@@ -1,0 +1,284 @@
+# Cue kỹ thuật ngắn Việt = Anh (v5.11 · 2026-12-22). Mỗi dòng: mã bài|cơ cần cảm nhận|câu Việt = câu Anh|…  Sửa thẳng được.
+# --- squat
+smith_squat|q g|Chân hơi trước thanh = Feet slightly in front of the bar|Ngồi xuống như ngồi ghế = Sit down like you're sitting on a chair|Gối theo hướng mũi chân = Knees follow your toes
+smith_sumo|ad g|Chân rộng, mũi chân xoay ngoài = Wide stance, toes out|Mở gối ra ngoài = Push your knees out|Ngực mở, lưng thẳng = Chest up, back straight
+db_goblet|q g|Ôm tạ sát ngực = Hold the weight close to your chest|Ngồi giữa hai gối = Sit down between your knees|Gót bám sàn = Keep your heels down
+leg_press|q g|Mông và lưng áp đệm = Keep your hips and back on the pad|Hạ chậm tới gối 90° = Lower slowly to ninety degrees|Đẩy cả bàn chân, không khoá gối = Push through your whole foot, don't lock your knees
+bb_back_squat|q g|Hít sâu, gồng bụng = Big breath, brace your core|Ngồi xuống giữa hai gót = Sit down between your heels|Đẩy sàn đứng lên = Push the floor away
+bb_front_squat|q ab|Khuỷu tay nâng cao = Elbows up high|Thân thẳng đứng = Stay tall|Đẩy cả bàn chân = Push through your whole foot
+smith_front_squat|q|Khuỷu tay nâng cao = Elbows up high|Thân thẳng đứng = Stay tall|Gối theo hướng mũi chân = Knees follow your toes
+hack_squat|q|Lưng áp sát đệm = Keep your back flat on the pad|Hạ chậm tới gối 90° = Lower slowly to ninety degrees|Đẩy cả bàn chân = Push through your whole foot
+db_sumo_squat|ad g|Chân rộng, mũi chân xoay ngoài = Wide stance, toes out|Thả tạ thẳng giữa hai chân = Let the weight hang between your legs|Mở gối ra ngoài = Push your knees out
+db_goblet_heel|q|Kê gót, ôm tạ sát ngực = Heels up, weight close to your chest|Cho gối đi về trước = Let your knees travel forward|Thân thẳng đứng = Stay tall
+kb_goblet|q g|Ôm tạ sát ngực = Hold the kettlebell close to your chest|Ngồi giữa hai gối = Sit down between your knees|Gót bám sàn = Keep your heels down
+db_squat|q g|Tạ thả dọc thân = Weights by your sides|Ngồi xuống như ngồi ghế = Sit down like you're sitting on a chair|Đẩy cả bàn chân = Push through your whole foot
+box_squat|g q|Đẩy hông ra sau = Push your hips back|Chạm nhẹ ghế, không thả lỏng = Touch the box lightly, stay tight|Đứng lên ngay = Stand right back up
+bw_squat|q g|Đẩy hông ra sau, ngồi xuống = Hips back and sit down|Ngực mở, lưng thẳng = Chest up, back straight|Gót bám sàn = Keep your heels down
+leg_press_narrow|q|Chân hẹp, đặt thấp = Feet narrow and low|Mông áp sát đệm = Keep your hips on the pad|Hạ chậm, đẩy đều = Lower slowly, push smoothly
+sl_leg_press|q g|Một chân đặt giữa bàn đạp = One foot in the middle|Gối thẳng hướng mũi chân = Keep your knee in line with your toes|Hông không xoay = Don't let your hips twist
+smith_squat_pause|q g|Xuống đáy, dừng 2 giây = Pause two seconds at the bottom|Vẫn gồng bụng = Stay braced|Đứng lên thật mạnh = Drive up hard
+# --- hinge
+db_rdl|h g|Đẩy hông ra sau = Push your hips back|Tạ trượt sát đùi = Keep the weights close to your legs|Lưng thẳng, gối hơi chùng = Flat back, soft knees
+bb_rdl|h g|Đẩy hông ra sau = Push your hips back|Thanh đòn sát đùi = Keep the bar close to your legs|Căng đùi sau thì đứng lên = Stand up when you feel the stretch
+bb_deadlift|g h lb|Thanh đòn trên giữa bàn chân = Bar over the middle of your feet|Ngực mở, lưng phẳng = Chest up, flat back|Đẩy sàn đứng lên = Push the floor away
+bb_hip_thrust|g|Thu cằm, mắt nhìn trước = Chin down, eyes forward|Đẩy hông lên bằng gót = Drive up through your heels|Siết mông 1 giây = Squeeze your glutes for one second
+glute_trainer|g|Đẩy bằng gót = Push through your heels|Siết mông ở trên cùng = Squeeze your glutes at the top|Hạ chậm = Lower slowly
+back_ext|lb g|Gập ở hông = Bend at your hips|Lên tới thân thẳng là dừng = Stop when your body is straight|Không ngửa quá = Don't lean back too far
+b_stance_rdl|h g|Dồn lực vào chân trước = Put your weight on the front leg|Đẩy hông ra sau = Push your hips back|Hông vuông, lưng phẳng = Hips square, flat back
+cable_pull_through|g h|Đẩy hông ra sau = Push your hips back|Siết mông đẩy hông tới = Squeeze your glutes and drive forward|Tay chỉ giữ dây = Your arms just hold the rope
+sl_hip_thrust|g|Hông giữ ngang = Keep your hips level|Đẩy bằng gót chân trụ = Drive through your working heel|Siết mông 1 giây = Squeeze for one second
+bb_sumo_deadlift|g ad|Chân rộng, tay trong chân = Wide stance, hands inside your legs|Mở gối, ngực mở = Knees out, chest up|Đẩy sàn đứng lên = Push the floor away
+trap_bar_deadlift|g q|Đứng giữa đòn = Stand in the middle of the bar|Ngực mở, lưng phẳng = Chest up, flat back|Đẩy sàn đứng lên = Push the floor away
+db_deadlift|g h|Đẩy hông ra sau = Push your hips back|Tạ sát chân = Keep the weights close to your legs|Đứng lên, siết mông = Stand tall, squeeze your glutes
+db_sumo_deadlift|g ad|Chân rộng, mũi chân xoay ngoài = Wide stance, toes out|Ngực mở, lưng phẳng = Chest up, flat back|Đứng lên, siết mông = Stand tall, squeeze your glutes
+kb_deadlift|g h|Đẩy hông ra sau, nắm quai = Hips back, grab the handle|Ngực mở, lưng phẳng = Chest up, flat back|Đứng lên, siết mông = Stand tall, squeeze your glutes
+smith_rdl|h g|Đẩy hông ra sau = Push your hips back|Thanh sát đùi = Keep the bar close to your legs|Lưng thẳng, gối hơi chùng = Flat back, soft knees
+sl_rdl|h g|Gối trụ hơi chùng = Soft knee on the standing leg|Chân sau duỗi thẳng theo thân = Reach your back leg long behind you|Hông vuông với sàn = Keep your hips square
+good_morning|h lb|Gồng bụng trước khi cúi = Brace before you bend|Đẩy hông ra sau = Push your hips back|Lưng luôn thẳng = Keep your back flat
+db_hip_thrust|g|Thu cằm, mắt nhìn trước = Chin down, eyes forward|Đẩy hông lên bằng gót = Drive up through your heels|Siết mông 1 giây = Squeeze your glutes for one second
+smith_hip_thrust|g|Thu cằm, mắt nhìn trước = Chin down, eyes forward|Đẩy hông lên bằng gót = Drive up through your heels|Siết mông 1 giây = Squeeze your glutes for one second
+bb_glute_bridge|g|Gót gần mông = Heels close to your hips|Đẩy hông lên, siết mông = Lift your hips and squeeze|Hạ chậm = Lower slowly
+db_glute_bridge|g|Gót gần mông = Heels close to your hips|Đẩy hông lên, siết mông = Lift your hips and squeeze|Giữ 1 giây ở đỉnh = Hold one second at the top
+back_ext_45|g h|Thu cằm, lưng trên hơi tròn = Chin tucked, upper back slightly rounded|Ép hông vào đệm = Push your hips into the pad|Lên bằng mông, không bằng lưng = Lift with your glutes, not your back
+reverse_hyper|g lb|Bám chắc ghế = Hold the bench tight|Nâng chân bằng mông = Lift your legs with your glutes|Hạ chậm, không vung = Lower slowly, no swinging
+cable_rdl|h g|Đẩy hông ra sau = Push your hips back|Lưng thẳng, gối hơi chùng = Flat back, soft knees|Đứng lên, siết mông = Stand tall, squeeze your glutes
+# --- một chân
+db_reverse_lunge|g q|Bước lùi, hạ thẳng xuống = Step back and drop straight down|Đẩy bằng gót chân trước = Push through your front heel|Thân thẳng = Stay tall
+db_walking_lunge|q g|Bước dài vừa phải = Take a medium step|Hạ thẳng xuống = Drop straight down|Đứng vững rồi bước tiếp = Get stable, then take the next step
+db_bulgarian|g q|Chân trước đặt đủ xa = Front foot far enough forward|Hạ thẳng xuống = Drop straight down|Đẩy bằng gót chân trước = Push through your front heel
+db_stepup|q g|Đặt cả bàn chân lên bục = Whole foot on the box|Đẩy bằng chân trên = Push with your top leg|Bước xuống chậm = Step down slowly
+curtsy_lunge|gm g|Bước chéo ra sau = Step back and across|Hông hướng thẳng trước = Keep your hips facing forward|Hạ chậm = Lower slowly
+bw_reverse_lunge|g q|Bước lùi, hạ thẳng xuống = Step back and drop straight down|Đẩy bằng gót chân trước = Push through your front heel|Thân thẳng = Stay tall
+bw_split_squat|q g|Chân cố định, không bước = Keep your feet where they are|Hạ thẳng xuống = Drop straight down|Đẩy bằng gót chân trước = Push through your front heel
+bw_stepup|q g|Đặt cả bàn chân lên bục = Whole foot on the box|Đẩy bằng chân trên = Push with your top leg|Bước xuống chậm = Step down slowly
+db_split_squat|q g|Chân cố định, không bước = Keep your feet where they are|Hạ thẳng xuống = Drop straight down|Đẩy bằng gót chân trước = Push through your front heel
+db_forward_lunge|q g|Bước dài ra trước = Take a long step forward|Hạ thẳng xuống = Drop straight down|Đẩy gót trước để lùi về = Push off your front heel to come back
+db_lateral_lunge|ad g|Bước ngang thật rộng = Take a wide step to the side|Đẩy hông ra sau = Push your hips back|Chân kia duỗi thẳng = Keep the other leg straight
+smith_reverse_lunge|g q|Bước lùi, hạ thẳng xuống = Step back and drop straight down|Đẩy bằng gót chân trước = Push through your front heel|Gối theo hướng mũi chân = Knee follows your toes
+smith_split_squat|q g|Chân cố định, không bước = Keep your feet where they are|Hạ thẳng xuống = Drop straight down|Đẩy bằng gót chân trước = Push through your front heel
+smith_bulgarian|g q|Chân trước đặt đủ xa = Front foot far enough forward|Hạ thẳng xuống = Drop straight down|Đẩy bằng gót chân trước = Push through your front heel
+bb_reverse_lunge|g q|Gồng bụng, thân vững = Brace and stay stable|Bước lùi, hạ thẳng xuống = Step back and drop straight down|Đẩy bằng gót chân trước = Push through your front heel
+db_deficit_lunge|g|Bước lùi khỏi bục = Step back off the box|Hạ sâu, có kiểm soát = Go deep with control|Đẩy bằng gót chân trên bục = Push through the heel on the box
+pistol_squat|q g|Tay đưa ra trước = Reach your arms forward|Ngồi xuống chậm = Sit down slowly|Gót bám sàn = Keep your heel down
+skater_squat|q g|Thân hơi đổ trước = Lean forward a little|Gối sau chạm nhẹ đệm = Touch the pad lightly with your back knee|Đẩy cả bàn chân đứng lên = Push through your whole foot
+# --- đẩy ngang
+bb_bench|ch tri|Siết bả vai ra sau = Squeeze your shoulder blades back|Hạ thanh tới giữa ngực = Lower the bar to mid chest|Chân đạp chắc sàn = Keep your feet planted
+db_bench|ch tri|Siết bả vai ra sau = Squeeze your shoulder blades back|Hạ tạ ngang ngực = Lower the weights to chest level|Đẩy lên, hơi chụm lại = Press up and slightly together
+bb_incline|uc fd|Siết bả vai ra sau = Squeeze your shoulder blades back|Hạ thanh tới ngực trên = Lower the bar to your upper chest|Mông không rời ghế = Keep your hips on the bench
+db_incline|uc fd|Cổ tay thẳng trên khuỷu = Wrists stacked over your elbows|Hạ chậm tới ngang ngực = Lower slowly to chest level|Đẩy lên, hơi chụm lại = Press up and slightly together
+push_up|ch tri|Thân thẳng như tấm ván = Body straight like a plank|Khuỷu khoảng 45° = Elbows at forty-five degrees|Hạ ngực gần sàn = Bring your chest close to the floor
+chest_press|ch tri|Lưng áp đệm, ngực mở = Back on the pad, chest up|Tay cầm ngang giữa ngực = Handles at mid chest|Đẩy ra, về chậm = Push out, come back slowly
+knee_push_up|ch tri|Thân thẳng từ đầu tới gối = Straight line from head to knees|Khuỷu khoảng 45° = Elbows at forty-five degrees|Hạ ngực gần sàn = Bring your chest close to the floor
+incline_push_up|ch tri|Thân thẳng như tấm ván = Body straight like a plank|Hạ ngực chạm mép ghế = Bring your chest to the edge|Siết bụng và mông = Squeeze your abs and glutes
+decline_push_up|uc fd|Siết bụng và mông = Squeeze your abs and glutes|Hông không võng = Don't let your hips drop|Hạ ngực gần sàn = Bring your chest close to the floor
+smith_bench|ch tri|Siết bả vai ra sau = Squeeze your shoulder blades back|Hạ thanh tới giữa ngực = Lower the bar to mid chest|Đẩy thẳng lên = Press straight up
+smith_incline|uc fd|Siết bả vai ra sau = Squeeze your shoulder blades back|Hạ thanh tới ngực trên = Lower the bar to your upper chest|Đẩy thẳng lên = Press straight up
+decline_bench|ch tri|Móc chân chắc = Lock your legs in|Hạ thanh tới ngực dưới = Lower the bar to your lower chest|Đẩy lên có kiểm soát = Press up with control
+db_decline_bench|ch tri|Siết bả vai ra sau = Squeeze your shoulder blades back|Hạ tạ ngang ngực dưới = Lower to your lower chest|Đẩy lên, hơi chụm lại = Press up and slightly together
+close_grip_bench|tri ch|Tay rộng bằng vai = Hands shoulder-width|Khuỷu sát thân = Keep your elbows close|Duỗi thẳng tay, siết tay sau = Straighten your arms, squeeze your triceps
+db_floor_press|ch tri|Khuỷu chạm sàn nhẹ = Touch the floor softly with your elbows|Dừng 1 giây = Pause for one second|Đẩy thẳng lên = Press straight up
+db_squeeze_press|ch|Ép hai tạ vào nhau = Press the weights together|Giữ ép suốt động tác = Keep squeezing the whole time|Hạ chậm xuống ngực = Lower slowly to your chest
+incline_chest_press|uc fd|Bả vai ép vào đệm = Shoulder blades into the pad|Tay cầm ngang ngực trên = Handles at your upper chest|Đẩy ra, về chậm = Push out, come back slowly
+cable_chest_press|ch|Đứng tấn, gồng bụng = Split stance, brace your core|Đẩy ra trước, hơi chụm lại = Push forward and slightly together|Về chậm = Come back slowly
+assisted_dips|ch tri|Thân hơi đổ trước = Lean forward a little|Hạ tới vai ngang khuỷu = Lower until your shoulders reach elbow level|Vai không nhún lên tai = Keep your shoulders away from your ears
+dips|ch tri|Thân hơi đổ trước = Lean forward a little|Hạ tới vai ngang khuỷu = Lower until your shoulders reach elbow level|Vai không nhún lên tai = Keep your shoulders away from your ears
+# --- kéo ngang
+db_row|lat ub|Lưng phẳng, không xoay người = Flat back, don't twist|Kéo khuỷu về hông = Pull your elbow to your hip|Hạ chậm, duỗi hết tay = Lower slowly, full stretch
+bb_row|ub lat|Lưng phẳng, gồng bụng = Flat back, brace your core|Kéo thanh về bụng dưới = Pull the bar to your lower belly|Không giật người = Don't jerk your body
+cable_row|ub lat|Ngồi thẳng, ngực mở = Sit tall, chest up|Kéo về bụng = Pull to your belly|Siết bả vai 1 giây = Squeeze your shoulder blades for one second
+smith_inverted|ub bi|Thân thẳng như tấm ván = Body straight like a plank|Kéo ngực chạm thanh = Pull your chest to the bar|Siết bả vai = Squeeze your shoulder blades
+chest_supported_row|ub|Ngực áp ghế = Keep your chest on the bench|Kéo khuỷu về hông = Pull your elbows to your hips|Siết bả vai ở đỉnh = Squeeze your shoulder blades at the top
+db_bent_row|lat ub|Lưng phẳng, gồng bụng = Flat back, brace your core|Kéo khuỷu về hông = Pull your elbows to your hips|Không giật người = Don't jerk your body
+smith_row|ub lat|Lưng phẳng, gồng bụng = Flat back, brace your core|Kéo thanh về rốn = Pull the bar to your belly button|Siết bả vai ở đỉnh = Squeeze your shoulder blades at the top
+tbar_row|ub lat|Ngực mở, lưng phẳng = Chest up, flat back|Kéo về sát bụng = Pull to your belly|Hạ chậm = Lower slowly
+pendlay_row|ub lat|Thân gần song song sàn = Torso almost parallel to the floor|Kéo dứt khoát lên bụng = Pull fast to your belly|Mỗi lần đặt thanh xuống sàn = Reset the bar on the floor each rep
+meadows_row|lat ub|Kéo khuỷu lên cao về sau = Pull your elbow up and back|Hông không xoay = Don't let your hips twist|Hạ chậm, căng xô = Lower slowly, feel the stretch
+machine_row|ub lat|Ngực tựa đệm = Keep your chest on the pad|Kéo về sau, siết bả vai = Pull back and squeeze your shoulder blades|Duỗi hết tay khi về = Reach all the way forward
+cable_row_single|lat|Ngồi thẳng, không xoay = Sit tall, don't twist|Kéo khuỷu về hông = Pull your elbow to your hip|Cho vai duỗi ra trước = Let your shoulder reach forward
+cable_wide_row|ub rd|Ngồi thẳng, ngực mở = Sit tall, chest up|Khuỷu mở ngang = Elbows out wide|Siết bả vai = Squeeze your shoulder blades
+trx_row|ub bi|Thân thẳng như tấm ván = Body straight like a plank|Kéo ngực tới tay cầm = Pull your chest to the handles|Siết bả vai = Squeeze your shoulder blades
+band_row|ub|Ngồi thẳng, ngực mở = Sit tall, chest up|Kéo khuỷu về hông = Pull your elbows to your hips|Siết bả vai = Squeeze your shoulder blades
+kb_row|lat ub|Lưng phẳng, không xoay người = Flat back, don't twist|Kéo khuỷu về hông = Pull your elbow to your hip|Hạ chậm, duỗi hết tay = Lower slowly, full stretch
+# --- kéo dọc
+lat_pulldown|lat|Ngực hướng lên = Chest up|Kéo khuỷu xuống sàn = Drive your elbows down|Lên chậm, căng xô = Go up slowly, feel the stretch
+assisted_pullup|lat bi|Hạ vai xuống trước = Shoulders down first|Kéo ngực lên = Pull your chest up|Xuống chậm, duỗi hết tay = Lower slowly, full stretch
+pull_up|lat bi|Hạ vai xuống trước = Shoulders down first|Kéo ngực về thanh = Pull your chest to the bar|Không đung đưa = No swinging
+wide_lat_pulldown|lat|Ngực hướng lên = Chest up|Kéo thanh về ngực trên = Pull the bar to your upper chest|Kéo bằng khuỷu, không bằng tay = Pull with your elbows, not your hands
+close_grip_pulldown|lat|Ngực hướng lên = Chest up|Khuỷu sát thân đi xuống = Drive your elbows down by your sides|Lên chậm = Go up slowly
+reverse_pulldown|lat bi|Tay ngửa, rộng bằng vai = Palms facing you, shoulder-width|Kéo khuỷu về hông = Pull your elbows to your hips|Không ngả người ra sau = Don't lean back
+single_arm_pulldown|lat|Kéo khuỷu về hông = Pull your elbow to your hip|Thân đứng yên = Keep your body still|Lên chậm, căng xô = Go up slowly, feel the stretch
+kneeling_pulldown|lat|Gồng bụng, thân thẳng = Brace, stay tall|Kéo khuỷu xuống = Drive your elbows down|Lên chậm = Go up slowly
+straight_arm_pulldown|lat|Tay gần thẳng = Keep your arms almost straight|Kéo thanh xuống đùi = Pull the bar down to your thighs|Siết xô, không đu người = Squeeze your lats, don't rock
+db_pullover|lat ch|Khuỷu hơi chùng = Soft elbows|Đưa tạ qua đầu tới khi căng = Lower behind your head until you feel a stretch|Sườn thu xuống = Keep your ribs down
+band_pullup|lat bi|Hạ vai xuống trước = Shoulders down first|Kéo cằm qua xà = Get your chin over the bar|Xuống chậm = Lower slowly
+negative_pullup|lat bi|Bắt đầu ở trên cùng = Start at the top|Hạ thật chậm 3–5 giây = Lower for three to five seconds|Giữ vai xuống = Keep your shoulders down
+chin_up|lat bi|Tay ngửa, rộng bằng vai = Palms facing you, shoulder-width|Kéo ngực về xà = Pull your chest to the bar|Xuống chậm = Lower slowly
+# --- đẩy dọc
+db_shoulder|fd sd|Siết bụng, không ưỡn lưng = Tight core, don't arch your back|Đẩy thẳng lên = Press straight up|Hạ chậm tới ngang tai = Lower slowly to ear level
+smith_ohp|fd sd|Ngồi thẳng, lưng áp đệm = Sit tall, back on the pad|Hạ thanh ngang cằm = Lower the bar to your chin|Đẩy thẳng lên = Press straight up
+shoulder_press|fd sd|Lưng áp đệm = Back on the pad|Đẩy thẳng lên = Press straight up|Hạ chậm tới ngang vai = Lower slowly to shoulder level
+bb_ohp|fd tri|Siết bụng và mông = Squeeze your abs and glutes|Đẩy thanh thẳng lên = Press the bar straight up|Thanh qua rồi đưa đầu về giữa = Head through at the top
+standing_db_press|fd sd|Siết bụng và mông = Squeeze your abs and glutes|Đẩy thẳng lên = Press straight up|Không ưỡn lưng = Don't arch your back
+arnold_press|fd sd|Bắt đầu lòng bàn tay hướng mặt = Start with your palms facing you|Vừa đẩy vừa xoay = Rotate as you press|Hạ chậm, xoay về = Lower slowly and rotate back
+db_push_press|fd q|Nhún gối nhẹ = Small dip in your knees|Bật hông, đẩy tạ lên = Drive with your legs and press|Hạ có kiểm soát = Lower with control
+landmine_press|fd uc|Gồng bụng = Brace your core|Đẩy chéo lên trước = Press up and forward|Hạ chậm về vai = Lower slowly to your shoulder
+half_kneeling_press|fd ab|Siết mông bên quỳ = Squeeze the glute on the kneeling side|Đẩy thẳng lên = Press straight up|Thân không nghiêng = Don't lean to the side
+pike_push_up|fd tri|Hông nâng cao = Hips up high|Hạ đầu về trước tay = Lower your head in front of your hands|Đẩy sàn lên = Push the floor away
+cable_shoulder_press|fd sd|Lưng áp đệm = Back on the pad|Đẩy thẳng lên = Press straight up|Hạ chậm = Lower slowly
+band_ohp|fd sd|Siết bụng và mông = Squeeze your abs and glutes|Đẩy thẳng lên = Press straight up|Hạ chậm, giữ dây căng = Lower slowly, keep the band tight
+# --- cô lập chân
+leg_curl|h|Hông áp sát đệm = Keep your hips on the pad|Cuộn gót về mông = Curl your heels to your glutes|Thả chậm 2–3 giây = Lower for two to three seconds
+leg_ext|q|Lưng áp đệm = Back on the pad|Duỗi thẳng gối, giữ 1 giây = Straighten your knees, hold one second|Hạ chậm = Lower slowly
+abduction|gm|Mở gối ra ngoài = Push your knees out|Giữ 1 giây = Hold for one second|Khép về chậm = Come back slowly
+cable_kickback|g|Gồng bụng, hơi gập người = Brace, lean forward a little|Đá ra sau bằng mông = Kick back with your glute|Không ưỡn lưng = Don't arch your back
+frog_pump|g|Hai lòng bàn chân chạm nhau = Soles of your feet together|Đẩy hông lên, siết mông = Lift your hips and squeeze|Thu cằm = Keep your chin down
+seated_leg_curl|h|Ngồi sát lưng ghế = Sit all the way back|Gập gót về sau hết cỡ = Curl your heels all the way back|Thả chậm = Return slowly
+lying_leg_curl|h|Hông áp xuống đệm = Keep your hips down|Cuộn gót về mông = Curl your heels to your glutes|Thả chậm = Lower slowly
+db_leg_curl|h|Kẹp chắc tạ giữa hai chân = Hold the weight tight between your feet|Hông áp xuống ghế = Keep your hips down|Gập và thả thật chậm = Curl and lower very slowly
+ball_leg_curl|h g|Giữ hông cao = Keep your hips high|Kéo bóng về mông = Pull the ball to your glutes|Duỗi ra chậm = Roll out slowly
+nordic_curl|h|Thân thẳng từ gối tới đầu = Straight line from knees to head|Hạ xuống thật chậm = Lower as slowly as you can|Dùng tay đỡ ở cuối = Catch yourself with your hands
+single_leg_ext|q|Duỗi thẳng gối, giữ 1 giây = Straighten your knee, hold one second|Hạ chậm = Lower slowly|Mông không nhấc = Keep your hips down
+sissy_squat|q|Bám chắc cột = Hold on to the post|Đẩy gối về trước = Push your knees forward|Thân thẳng từ gối tới vai = Straight line from knees to shoulders
+wall_sit|q|Lưng áp tường = Back flat on the wall|Đùi song song sàn = Thighs parallel to the floor|Thở đều = Keep breathing
+adduction|ad|Khép đùi vào chậm = Squeeze your legs together slowly|Dừng 1 giây = Hold for one second|Mở ra có kiểm soát = Open with control
+cable_adduction|ad|Đứng thẳng, bám chắc = Stand tall, hold on|Kéo chân qua trước chân trụ = Pull your leg across your body|Về chậm = Come back slowly
+cable_abduction|gm|Đứng thẳng, không nghiêng = Stand tall, don't lean|Dạng chân ra ngang = Lift your leg out to the side|Về chậm = Come back slowly
+band_lateral_walk|gm|Nửa ngồi, thân thẳng = Half squat, chest up|Bước ngang ngắn, đều = Small steps to the side|Dây luôn căng = Keep the band tight
+monster_walk|gm g|Nửa ngồi, ngực mở = Half squat, chest up|Bước chéo ra trước = Step forward and out|Gối luôn mở = Keep your knees out
+donkey_kick|g|Gối gập 90° = Knee bent at ninety degrees|Đẩy gót lên trần = Push your heel to the ceiling|Không võng lưng = Don't let your back sag
+fire_hydrant|gm|Nâng gối sang ngang = Lift your knee to the side|Hông không nghiêng = Keep your hips level|Hạ chậm = Lower slowly
+sl_glute_bridge|g|Đẩy bằng gót chân trụ = Push through your working heel|Hông giữ ngang = Keep your hips level|Siết mông 1 giây = Squeeze for one second
+standing_calf|c|Hạ gót thật sâu = Drop your heels low|Nhón cao hết cỡ = Rise as high as you can|Dừng 1 giây = Hold for one second
+seated_calf|c|Hạ gót thật sâu = Drop your heels low|Nhón cao hết cỡ = Rise as high as you can|Không nhún nảy = No bouncing
+smith_calf|c|Hạ gót thật sâu = Drop your heels low|Nhón cao hết cỡ = Rise as high as you can|Dừng 1 giây = Hold for one second
+leg_press_calf|c|Gối hơi chùng = Soft knees|Đẩy mũi chân hết cỡ = Push through your toes all the way|Về chậm, căng bắp chân = Come back slowly, feel the stretch
+# --- cô lập vai ngực
+db_lateral|sd|Khuỷu dẫn lên trước = Lead with your elbows|Nâng tới ngang vai = Lift to shoulder height|Hạ chậm, không vung = Lower slowly, no swinging
+rear_delt|rd|Ngực áp đệm = Chest on the pad|Mở tay ra sau bằng vai sau = Open your arms with your rear shoulders|Về chậm = Come back slowly
+cable_face_pull|rd tr|Kéo dây về trán = Pull the rope to your forehead|Khuỷu cao, xoay tay ra ngoài = Elbows high, rotate your hands back|Siết 1 giây = Squeeze for one second
+pec_deck|ch|Lưng áp đệm, ngực mở = Back on the pad, chest up|Ôm lại như ôm cây = Hug a big tree|Siết ngực 1 giây = Squeeze your chest for one second
+cable_crossover|ch|Khuỷu hơi chùng, cố định = Soft elbows, keep them fixed|Ép tay về trước ngực = Bring your hands together in front|Siết ngực 1 giây = Squeeze your chest for one second
+cable_lateral|sd|Khuỷu dẫn lên trước = Lead with your elbow|Nâng tới ngang vai = Lift to shoulder height|Thân đứng yên = Keep your body still
+machine_lateral|sd|Đẩy khuỷu ra ngang = Push your elbows out|Lên tới ngang vai = Lift to shoulder height|Vai không nhún = Don't shrug
+seated_lateral|sd|Ngồi thẳng, gồng bụng = Sit tall, brace your core|Khuỷu dẫn lên trước = Lead with your elbows|Hạ chậm = Lower slowly
+db_upright_row|sd tr|Khuỷu dẫn lên trước = Lead with your elbows|Kéo tạ sát thân = Keep the weights close to your body|Dừng ở ngang vai = Stop at shoulder height
+db_front_raise|fd|Nâng thẳng trước mặt = Lift straight in front of you|Dừng ở ngang vai = Stop at shoulder height|Hạ chậm, không đu người = Lower slowly, don't rock
+plate_front_raise|fd|Nâng tới ngang mắt = Lift to eye level|Gồng bụng, không ngả sau = Brace, don't lean back|Hạ chậm = Lower slowly
+db_rear_delt_fly|rd|Lưng phẳng, cúi người = Flat back, lean over|Dang tay ra ngang = Open your arms wide|Nhẹ và chậm = Light and slow
+cable_rear_delt|rd|Khuỷu hơi chùng = Soft elbows|Kéo dang tay ra sau = Pull your arms out and back|Vai không nhún = Don't shrug
+y_raise|tr rd|Ngón cái hướng lên = Thumbs up|Nâng tay thành chữ Y = Lift your arms into a Y|Vai xa tai = Shoulders away from your ears
+db_shrug|tr|Nhún vai thẳng lên tai = Lift your shoulders to your ears|Dừng 1 giây = Hold for one second|Không xoay vai = Don't roll your shoulders
+db_fly|ch|Khuỷu hơi chùng, cố định = Soft elbows, keep them fixed|Mở tay tới khi căng ngực = Open until you feel a stretch|Ôm lại như ôm cây = Hug a big tree
+incline_db_fly|uc|Khuỷu hơi chùng, cố định = Soft elbows, keep them fixed|Mở tay tới khi căng ngực = Open until you feel a stretch|Ôm lại trên ngực = Bring them together over your chest
+low_high_fly|uc|Kéo từ dưới lên chéo = Pull from low to high|Khuỷu hơi chùng = Soft elbows|Siết ngực trên 1 giây = Squeeze your upper chest for one second
+high_low_fly|ch|Ép tay xuống chéo trước bụng = Pull down and together|Khuỷu hơi chùng = Soft elbows|Siết ngực 1 giây = Squeeze your chest for one second
+# --- cô lập tay
+db_curl|bi|Khuỷu sát thân = Keep your elbows by your sides|Cuộn lên, siết tay trước = Curl up and squeeze your biceps|Hạ chậm = Lower slowly
+db_hammer|bi fa|Hai lòng bàn tay đối nhau = Palms facing each other|Khuỷu cố định = Keep your elbows still|Hạ chậm = Lower slowly
+cable_pushdown|tri|Khuỷu sát thân = Keep your elbows by your sides|Đẩy xuống tới thẳng tay = Push down until your arms are straight|Lên chậm = Come up slowly
+cable_overhead_ext|tri|Khuỷu hướng lên trước = Elbows pointing forward|Duỗi thẳng tay qua đầu = Straighten your arms overhead|Không ưỡn lưng = Don't arch your back
+bb_curl|bi|Khuỷu sát thân = Keep your elbows by your sides|Không đu người = Don't swing your body|Hạ chậm = Lower slowly
+ez_curl|bi|Khuỷu sát thân = Keep your elbows by your sides|Cuốn lên, siết tay trước = Curl up and squeeze your biceps|Hạ chậm = Lower slowly
+cable_curl|bi|Khuỷu cố định = Keep your elbows still|Cuốn lên, siết tay trước = Curl up and squeeze your biceps|Hạ chậm = Lower slowly
+incline_db_curl|bi|Lưng áp ghế, tay thả thẳng = Back on the bench, arms hanging|Khuỷu không đưa ra trước = Don't let your elbows move forward|Hạ chậm, căng tay trước = Lower slowly, feel the stretch
+preacher_curl|bi|Bắp tay áp sát đệm = Keep your upper arms on the pad|Cuốn lên, siết tay trước = Curl up and squeeze your biceps|Hạ chậm, không thả rơi = Lower slowly, don't drop it
+concentration_curl|bi|Khuỷu tựa đùi trong = Elbow against your inner thigh|Cuốn lên, siết 1 giây = Curl up, squeeze for one second|Hạ chậm = Lower slowly
+rope_hammer|bi fa|Hai lòng bàn tay đối nhau = Palms facing each other|Khuỷu cố định = Keep your elbows still|Hạ chậm = Lower slowly
+rope_pushdown|tri|Khuỷu sát thân = Keep your elbows by your sides|Tách dây ở cuối = Spread the rope at the bottom|Siết tay sau 1 giây = Squeeze your triceps for one second
+db_overhead_ext|tri|Khuỷu chỉ lên trần = Elbows pointing up|Duỗi thẳng tay = Straighten your arms|Hạ chậm sau đầu = Lower slowly behind your head
+skull_crusher|tri|Khuỷu cố định = Keep your elbows still|Hạ chậm về trán = Lower slowly to your forehead|Duỗi thẳng, siết tay sau = Straighten and squeeze your triceps
+db_skull_crusher|tri|Khuỷu cố định = Keep your elbows still|Hạ tạ cạnh tai = Lower the weights beside your ears|Duỗi thẳng, siết tay sau = Straighten and squeeze your triceps
+db_kickback|tri|Cánh tay áp thân, giữ yên = Upper arm by your side, keep it still|Duỗi thẳng ra sau = Straighten your arm back|Dừng 1 giây = Hold for one second
+bench_dip|tri|Mông sát ghế = Keep your hips close to the bench|Hạ tới khuỷu 90° = Lower to ninety degrees|Vai xa tai = Shoulders away from your ears
+diamond_push_up|tri ch|Hai tay chụm hình kim cương = Hands in a diamond shape|Khuỷu sát thân = Keep your elbows close|Thân thẳng như tấm ván = Body straight like a plank
+# --- core
+weighted_plank|ab|Siết bụng và mông = Squeeze your abs and glutes|Hông không võng = Don't let your hips drop|Thở đều = Keep breathing
+lying_leg_raise|ab|Lưng dưới ép xuống ghế = Press your lower back down|Nâng chân chậm = Lift your legs slowly|Hạ chậm, không thả rơi = Lower slowly, don't drop
+cable_crunch|ab|Hông đứng yên = Keep your hips still|Cuộn khuỷu về gối = Curl your elbows to your knees|Thở ra khi cuộn = Breathe out as you crunch
+dead_bug|ab|Lưng dưới ép sàn = Press your lower back into the floor|Duỗi tay chân đối diện = Reach your opposite arm and leg|Chậm, thở ra khi duỗi = Go slow, breathe out as you reach
+side_plank|ob|Khuỷu ngay dưới vai = Elbow under your shoulder|Nâng hông cao = Lift your hips up|Thân thẳng một đường = Body in a straight line
+pallof_press|ab ob|Gồng bụng, đứng vững = Brace and stand strong|Đẩy tay thẳng ra trước = Press your hands straight out|Không để thân xoay = Don't let your body twist
+mcgill_curl_up|ab|Tay đỡ lưng dưới = Hands under your lower back|Chỉ nâng đầu và vai một chút = Lift your head and shoulders just a little|Giữ 8–10 giây, thở đều = Hold eight to ten seconds, keep breathing
+bird_dog_core|ab lb|Duỗi tay chân đối diện = Reach your opposite arm and leg|Hông giữ ngang = Keep your hips level|Di chuyển chậm = Move slowly
+plank|ab|Khuỷu ngay dưới vai = Elbows under your shoulders|Siết bụng và mông = Squeeze your abs and glutes|Thở đều = Keep breathing
+crunch|ab|Cuộn vai lên bằng bụng = Curl your shoulders up with your abs|Không kéo cổ = Don't pull your neck|Thở ra khi lên = Breathe out on the way up
+reverse_crunch|ab|Cuộn hông khỏi sàn = Curl your hips off the floor|Kéo gối về ngực = Bring your knees to your chest|Hạ chậm = Lower slowly
+machine_crunch|ab|Cuộn người bằng bụng = Curl down with your abs|Thở ra khi gập = Breathe out as you crunch|Về chậm = Come back slowly
+decline_situp|ab hf|Móc chân chắc = Lock your feet in|Cuộn người lên bằng bụng = Curl up with your abs|Hạ chậm = Lower slowly
+bicycle_crunch|ab ob|Khuỷu về gối đối diện = Elbow to the opposite knee|Đổi bên chậm = Switch sides slowly|Không kéo cổ = Don't pull your neck
+heel_touch|ob|Vai nhấc khỏi sàn = Keep your shoulders off the floor|Nghiêng sang chạm gót = Reach to touch your heel|Chậm, đều hai bên = Slow and even on both sides
+russian_twist|ob ab|Ngả người, lưng thẳng = Lean back, keep your back straight|Xoay cả thân trên = Turn your whole upper body|Chậm, có kiểm soát = Slow and controlled
+db_side_bend|ob|Nghiêng sang bên có tạ = Bend toward the weight|Kéo về bằng eo bên kia = Pull back up with your other side|Không cúi ra trước = Don't lean forward
+cable_woodchop|ob|Tay gần thẳng = Keep your arms almost straight|Kéo chéo xuống, xoay hông = Pull down and across, turn your hips|Về chậm = Come back slowly
+flutter_kick|ab hf|Lưng dưới ép sàn = Press your lower back into the floor|Đá chân nhỏ và nhanh = Small, fast kicks|Thở đều = Keep breathing
+plank_shoulder_tap|ab|Chân mở rộng = Feet wide|Chạm vai đối diện = Tap the opposite shoulder|Hông không lắc = Don't let your hips move
+hollow_hold|ab|Lưng dưới ép sàn = Press your lower back into the floor|Nâng vai và chân = Lift your shoulders and legs|Giữ, thở đều = Hold and keep breathing
+v_up|ab hf|Nâng tay và chân cùng lúc = Lift your arms and legs together|Chạm tay vào chân = Reach for your toes|Hạ chậm = Lower slowly
+captain_chair|ab hf|Lưng tựa đệm = Back on the pad|Co gối, cuộn hông lên = Bring your knees up and curl your hips|Hạ chậm, không vung = Lower slowly, no swinging
+hanging_leg_raise|ab hf|Gồng bụng, không đung đưa = Brace, no swinging|Nâng chân ngang hông = Lift your legs to hip height|Hạ chậm = Lower slowly
+ab_wheel|ab|Siết bụng và mông = Squeeze your abs and glutes|Lăn ra tới khi còn giữ được lưng = Roll out only as far as you can control|Không võng lưng = Don't let your back sag
+copenhagen_plank|ad ob|Khuỷu ngay dưới vai = Elbow under your shoulder|Ép chân trên xuống ghế = Press your top leg into the bench|Nâng hông thành đường thẳng = Lift your hips into a straight line
+toes_to_bar|ab hf|Gồng bụng, không đung đưa = Brace, no swinging|Cuộn hông, đưa chân lên xà = Curl your hips, bring your toes to the bar|Hạ chậm = Lower slowly
+# --- strongman
+sled_push|q g|Thân đổ 45°, tay thẳng = Lean in, arms straight|Bước ngắn và nhanh = Short, fast steps|Đẩy mạnh mũi chân = Drive through the balls of your feet
+sled_pull|q|Hơi ngồi, lưng thẳng = Sit back a little, back straight|Đi lùi bước ngắn = Short steps backward|Kéo bằng chân = Pull with your legs
+ball_slam|ab full|Nâng bóng qua đầu = Lift the ball overhead|Ném mạnh xuống sàn = Slam it down hard|Gập hông khi nhặt bóng = Use your hips to pick it up
+farmer_carry|fa tr|Đứng thật thẳng = Stand tall|Vai hạ, gồng bụng = Shoulders down, core tight|Bước ngắn, đều = Short, steady steps
+suitcase_carry|ob fa|Đứng thẳng, không nghiêng = Stand tall, don't lean|Gồng bụng = Brace your core|Bước ngắn, đều = Short, steady steps
+front_plate_carry|ab fd|Ôm tạ sát ngực = Hold the plate close to your chest|Không ngửa ra sau = Don't lean back|Bước ngắn, đều = Short, steady steps
+overhead_carry|sd ab|Khoá tay, tạ ngay trên vai = Lock your arm, weight over your shoulder|Sườn thu xuống = Ribs down|Bước chậm = Walk slowly
+kb_rack_carry|ab ub|Tạ tựa trước vai, cổ tay thẳng = Weight on your shoulder, wrist straight|Đứng thật thẳng = Stand tall|Bước ngắn, đều = Short, steady steps
+ball_carry|ab full|Ôm bóng sát ngực = Hug the ball to your chest|Lưng thẳng, gồng bụng = Back straight, core tight|Bước ngắn, đều = Short, steady steps
+sandbag_carry|ab full|Ôm bao sát ngực = Hug the bag to your chest|Lưng thẳng, gồng bụng = Back straight, core tight|Bước ngắn, đều = Short, steady steps
+lateral_sled_drag|gm ad|Đứng ngang, thân thẳng = Stand sideways, stay tall|Bước ngang đều = Steady steps to the side|Hơi ngồi, gối mở = Slight squat, knees out
+med_ball_throw|ch full|Đứng tấn, gồng bụng = Athletic stance, brace your core|Đẩy bóng ra thật nhanh = Throw it fast|Bắt bóng, gối mềm = Catch it with soft knees
+# --- phục hồi
+band_pull_apart|rd ub|Tay thẳng ngang vai = Arms straight at shoulder height|Kéo dây ra hai bên = Pull the band apart|Siết bả vai = Squeeze your shoulder blades
+chin_tuck|nk|Thu cằm ra sau = Pull your chin straight back|Tạo cằm đôi = Make a double chin|Giữ 3–5 giây = Hold three to five seconds
+wall_angel|ub rd|Lưng và tay áp tường = Back and arms on the wall|Trượt tay lên xuống chậm = Slide your arms up and down slowly|Không ưỡn lưng = Don't arch your back
+open_book|tho|Hông đứng yên = Keep your hips still|Mở tay ra sau, mắt nhìn theo = Open your arm, follow it with your eyes|Thở ra khi mở = Breathe out as you open
+cat_cow|tho lb|Thở ra, cuộn lưng lên = Breathe out, round your back|Hít vào, võng lưng xuống = Breathe in, arch your back|Chậm theo nhịp thở = Move slowly with your breath
+bird_dog|ab lb|Duỗi tay chân đối diện = Reach your opposite arm and leg|Hông giữ ngang = Keep your hips level|Di chuyển chậm = Move slowly
+glute_bridge|g|Gót gần mông = Heels close to your hips|Đẩy hông lên, siết mông = Lift your hips and squeeze|Không ưỡn lưng = Don't arch your back
+side_lying_clam|gm|Hai gót chạm nhau = Keep your heels together|Mở gối trên = Open your top knee|Hông không xoay = Don't roll your hips
+hip_flexor_stretch|hf|Siết mông chân sau = Squeeze your back glute|Đẩy hông nhẹ về trước = Push your hips gently forward|Không ưỡn lưng = Don't arch your back
+pec_stretch|ch|Cẳng tay áp khung cửa = Forearm on the door frame|Bước nhẹ về trước = Step gently forward|Giữ, thở sâu = Hold and breathe deeply
+dead_hang|lat fa|Nắm chắc xà = Grip the bar tight|Thả lỏng người = Relax your body|Thở đều = Keep breathing
+foam_roll|full|Lăn chậm = Roll slowly|Dừng ở điểm căng = Stop on the tight spots|Thở sâu = Breathe deeply
+hamstring_stretch|h|Kéo chân thẳng lên = Pull your straight leg up|Dừng khi thấy căng, không đau = Stop at a stretch, not pain|Thở sâu = Breathe deeply
+figure4_stretch|g|Gác cổ chân lên gối = Put your ankle on your other knee|Kéo đùi về ngực = Pull your thigh to your chest|Thở sâu = Breathe deeply
+hip_90_90|hip|Ngồi thẳng lưng = Sit tall|Xoay gối đổi bên = Rotate your knees to the other side|Di chuyển chậm = Move slowly
+child_pose|lb lat|Ngồi mông lên gót = Sit back on your heels|Vươn tay dài về trước = Reach your arms long|Thở chậm = Breathe slowly
+worlds_greatest|hip tho|Bước lunge thật sâu = Take a deep lunge|Xoay người, mở tay lên trần = Rotate and reach to the ceiling|Thở ra khi xoay = Breathe out as you turn
+scap_push_up|sa|Tay luôn thẳng = Keep your arms straight|Khép bả vai lại = Let your shoulder blades come together|Đẩy sàn ra xa = Push the floor away
+calf_stretch|c|Chân sau thẳng, gót sát sàn = Back leg straight, heel down|Dồn hông về trước = Move your hips forward|Giữ, thở đều = Hold and keep breathing
+thoracic_ext|tho|Tay đỡ đầu = Support your head|Ngả lưng trên ra sau chậm = Lean your upper back over the roller|Hông không nhấc = Keep your hips down
+band_dislocate|sm|Cầm dây rộng, tay thẳng = Wide grip, arms straight|Đưa qua đầu ra sau chậm = Move slowly over your head and back|Đau thì cầm rộng hơn = Go wider if it hurts
+# --- bật nhảy
+box_jump|q g|Vung tay, bật mạnh = Swing your arms and jump|Tiếp đất êm = Land softly|Bước xuống, không nhảy xuống = Step down, don't jump down
+jump_squat|q g|Ngồi nửa chừng rồi bật = Half squat, then jump|Tiếp đất êm, gối mềm = Land softly with soft knees|Gối không chụm = Don't let your knees cave in
+broad_jump|g q|Vung tay, đẩy hông = Swing your arms, drive your hips|Bật xa ra trước = Jump forward|Tiếp đất êm, giữ 1 giây = Land softly, hold one second
+jump_rope|c heart|Bật thấp bằng mũi chân = Small jumps on the balls of your feet|Quay dây bằng cổ tay = Turn the rope with your wrists|Gối mềm = Keep your knees soft
+skater_jump|gm q|Bật ngang sang bên = Jump to the side|Tiếp đất êm một chân = Land softly on one foot|Giữ thăng bằng rồi bật tiếp = Get your balance, then go again
+tuck_jump|q hf|Bật cao = Jump high|Kéo gối về ngực = Bring your knees to your chest|Tiếp đất êm = Land softly
+pogo_jump|c|Gối gần thẳng = Keep your knees almost straight|Bật bằng cổ chân = Bounce from your ankles|Chạm đất thật nhanh = Quick off the floor
+lateral_bound|gm g|Bật ngang bằng một chân = Jump sideways off one leg|Tiếp đất êm chân kia = Land softly on the other leg|Giữ 1 giây = Hold for one second
+sl_hop|q c|Bật một chân ra trước = Hop forward on one leg|Tiếp đất êm cùng chân = Land softly on the same leg|Gối hướng mũi chân = Knee over your toes
+step_jump|q g|Đẩy mạnh chân trên bục = Drive through the foot on the box|Đổi chân trên không = Switch legs in the air|Tiếp đất êm = Land softly
+# --- thể lực
+hang_knee_raise|ab hf|Gồng bụng, không đung đưa = Brace, no swinging|Cuộn hông, kéo gối lên = Curl your hips, bring your knees up|Hạ chậm = Lower slowly
+kb_swing|g h|Đẩy hông ra sau = Push your hips back|Bật hông tới trước = Snap your hips forward|Tay chỉ giữ tạ = Your arms just hold on
+battle_rope|sd full|Hơi ngồi, lưng thẳng = Slight squat, back straight|Đánh sóng nhanh, đều = Fast, even waves|Thở đều = Keep breathing
+air_bike_sprint|q heart|Đạp và đẩy tay cùng lúc = Push with your legs and arms|Đạp hết sức = Go as hard as you can|Hết giờ đạp nhẹ = Easy pace when the time is up
+mountain_climber|ab heart|Hông thấp, vai trên cổ tay = Hips low, shoulders over your wrists|Kéo gối về ngực = Drive your knees to your chest|Nhanh và đều = Fast and steady
+burpee|full heart|Đặt tay xuống, bật chân ra sau = Hands down, jump your feet back|Giữ thân thẳng = Keep your body straight|Thu chân, đứng lên bật = Jump in, stand up and jump
+db_thruster|q fd|Squat xuống sâu = Squat down deep|Đứng lên thật mạnh = Drive up hard|Đẩy tạ lên liền mạch = Press overhead in one motion
+jumping_jack|heart|Mũi chân, gối mềm = On your toes, soft knees|Tay chân mở cùng lúc = Arms and legs out together|Giữ nhịp đều = Keep a steady rhythm
+high_knees|hf heart|Gối lên ngang hông = Knees up to hip height|Thân thẳng = Stay tall|Đổi chân nhanh = Quick feet
+squat_thrust|full heart|Chống tay xuống sàn = Hands on the floor|Bật chân ra sau thành plank = Jump back into a plank|Hông không võng = Don't let your hips drop
+treadmill_sprint|h heart|Thân hơi đổ trước = Lean forward a little|Bước nhanh, vung tay = Quick steps, swing your arms|Bám tay khi bước ra = Hold the rails when you step off
+bear_crawl|ab fd|Gối sát sàn, không chạm = Knees low, not touching the floor|Tay chân đối diện cùng bước = Move your opposite hand and foot|Lưng phẳng = Keep your back flat
+plank_jack|ab heart|Thân thẳng như tấm ván = Body straight like a plank|Bật mở khép chân = Jump your feet out and in|Hông không nhô = Keep your hips down
+db_snatch|g sd|Đẩy hông, lưng phẳng = Hips back, flat back|Bật hông kéo tạ sát thân = Snap your hips, keep the weight close|Khoá tay trên đầu = Lock your arm overhead
+shadow_box|sd heart|Đứng tấn, tay che mặt = Athletic stance, hands up|Đấm nhanh, thu tay về = Punch fast, bring your hand back|Gồng bụng mỗi cú = Tighten your core on every punch
+step_up_fast|q heart|Đặt cả bàn chân = Whole foot on the box|Lên xuống nhanh, đều = Up and down, fast and steady|Đổi chân đều = Switch legs evenly

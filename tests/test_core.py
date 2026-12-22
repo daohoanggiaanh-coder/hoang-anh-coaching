@@ -848,3 +848,27 @@ def test_v510_mo_han_mat_ket_noi_chan_rac(monkeypatch):
     monkeypatch.setattr(db, "_fetch", lambda b: [])
     db.rows("DinhDuong")
     assert "DinhDuong" not in db.loi()
+
+
+def test_v511_cue_va_le_tan():
+    from core import cue, lich_day as LD, tu_van as tv
+    from views import cue_ui
+    ids = {b["id"] for n in config.load_json("thu_vien_bai_tap.json")["nhom"].values() for b in n["bai"]}
+    assert ids == set(cue._bang())
+    for i in ids:
+        c = cue.tim(i)
+        assert len(c["cue"]) == 3 and c["co_vi"] and all(a and b for a, b in c["cue"]), i
+    assert cue.tim(None, "Leg Press (máy)")["co_vi"] == "đùi trước, mông" and cue.tim("tu_bai_la", "Bài lạ") is None
+    assert cue.lieu_en("4×8–12", "60–90 giây")[0] == "4 sets of 8 to 12 reps. Rest 60 to 90 seconds."
+    assert cue.lieu_en("3×40 giây", "→ A2")[0] == "3 sets of 40 seconds." and cue.lieu_en("AMRAP") is None
+    assert "English" in cue_ui.bai("leg_press", None, en=True) and "English" not in cue_ui.bai("leg_press", None)
+    assert LD._luu_rieng([{"ten": "A", "thu": [0], "gio": "07:00"}], "HLV") and LD.luu_le_tan(True, "HLV", moi=True)
+    m1 = LD.le_tan()["ma"]
+    assert LD.luu_le_tan(True, "HLV", moi=True) and LD.le_tan()["ma"] != m1 and LD.lich_rieng()      # đổi link không mất lịch
+
+
+def test_moi_file_dung_cu_phap():
+    import ast
+    for thu_muc in ("core", "views", "scripts"):
+        for f in (config.ROOT / thu_muc).glob("*.py"):
+            ast.parse(f.read_text(encoding="utf-8"), str(f))

@@ -564,6 +564,8 @@ def ghi_buoi(k: dict, P_: dict, nguoi: str, vai: str = "hlv", chua_luu: bool = F
                     ln_mt = day_ or ln0
                 elif ln0:
                     ln_mt = min(ln0 + 1, top_) if top_ else ln0 + 1
+                if pt_["muc"] == "giam" and pt_["lan"]:   # v5.11: nghỉ lâu → về đáy khoảng lần, không +1
+                    ln_mt = pt_["lan"][0]
                 kg_mt = tk if tk is not None else kg0
                 if kg0 > 0 and kg_mt and ln_mt:
                     st.markdown(f'<div class="gx-pr">🎯 Mục tiêu hôm nay: <b>{kg_mt:g} kg × {ln_mt}</b> '

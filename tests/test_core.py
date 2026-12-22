@@ -872,3 +872,13 @@ def test_moi_file_dung_cu_phap():
     for thu_muc in ("core", "views", "scripts"):
         for f in (config.ROOT / thu_muc).glob("*.py"):
             ast.parse(f.read_text(encoding="utf-8"), str(f))
+
+
+def test_v511_loi_nhac_nghi_lau():
+    from core import tang_tien as tt
+    it = {"id": "smith_squat", "ten": "Smith Machine Squat", "dung_cu": "Smith"}
+    ls = lambda kg: [{"ngay": date(2026, 10, 10), "hiep": [{"kg": kg, "lan": 10}] * 2}]
+    a = tt.phan_tich(it, "4×8–12", ls(5), date(2026, 12, 22))
+    assert "giữ 5 kg" in a["ngan"] and "10%" not in a["ngan"] and a["lan"][0] == 8
+    assert "bắt đầu lại 35 kg" in tt.phan_tich(it, "4×8–12", ls(40), date(2026, 12, 22))["ngan"]
+    assert "tạ" not in tt.phan_tich({"id": "burpee", "ten": "Burpee", "dung_cu": "Không dụng cụ"}, "4×30 giây", [])["ngan"]

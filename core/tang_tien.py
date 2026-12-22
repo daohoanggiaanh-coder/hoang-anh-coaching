@@ -66,6 +66,9 @@ def mo_ta(x: dict, giay_: bool = False) -> str:
     return f"{x['ngay']:%d/%m} " + " · ".join(f"{h['kg']:g}×{h['lan']}" for h in hs)
 
 
+KHONG_TA = {"Không cần", "Không dụng cụ", "Thảm", "Tường", "Ghế", "Xà", "Xà đơn", "Xà kép", "Bục", "Hộp nhảy", "Dây nhảy", "Foam roller"}
+
+
 def _tron(kg: float, buoc: float) -> float:
     return max(round(round(kg / buoc) * buoc, 2), 0)
 
@@ -78,8 +81,11 @@ def phan_tich(item: dict, lieu: str, ls: list[dict], hom: date | None = None) ->
     giay = "giây" in str(lieu)
     buoc = bt._step(item)
     if not ls:
-        return {"muc": "moi", "icon": ICON["moi"], "kg": None, "lan": [],
-                "ngan": "Buổi đầu với bài này: chọn mức tạ làm đủ số lần mà vẫn còn dư 2–3 lần.", "chu_y": []}
+        khong_ta = str(item.get("dung_cu") or ga.ex(item["id"]).get("dung_cu") if item.get("id") else "") in KHONG_TA
+        ngan = ("Buổi đầu với bài này: làm vừa sức, giữ đúng kỹ thuật tới hết giờ." if giay else
+                "Buổi đầu với bài này: làm chậm, đúng kỹ thuật, còn dư 2–3 lần thì dừng." if khong_ta else
+                "Buổi đầu với bài này: chọn mức tạ làm đủ số lần mà vẫn còn dư 2–3 lần.")
+        return {"muc": "moi", "icon": ICON["moi"], "kg": None, "lan": [], "ngan": ngan, "chu_y": []}
     x = ls[0]
     hs = x["hiep"]
     kg = max(h["kg"] for h in hs)
@@ -107,7 +113,8 @@ def phan_tich(item: dict, lieu: str, ls: list[dict], hom: date | None = None) ->
     if cach >= 14 and kg:
         moi = _tron(kg * 0.9, buoc)
         return {"muc": "giam", "icon": ICON["giam"], "kg": moi, "lan": [bot or min(lans)] * n_set, "chu_y": chu_y,
-                "ngan": f"Đã {cach} ngày chưa tập bài này (lần cuối {kg:g} kg) → bắt đầu lại {moi:g} kg (≈ −10%), lấy lại cảm giác."}
+                "ngan": f"Đã {cach} ngày chưa tập bài này (lần cuối {kg:g} kg) → "
+                + (f"bắt đầu lại {moi:g} kg (nhẹ hơn khoảng 10%), lấy lại cảm giác." if moi < kg else f"giữ {kg:g} kg, làm ít lần hơn để lấy lại cảm giác.")}
     # ---- đau
     if dau:
         return {"muc": "chu_y", "icon": ICON["chu_y"], "kg": kg or None, "lan": lans, "chu_y": chu_y,

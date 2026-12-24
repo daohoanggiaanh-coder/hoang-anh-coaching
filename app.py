@@ -99,6 +99,10 @@ if st.query_params.get("trong"):                    # v5.7: lịch trống cho k
     from views import lich_trong_ui as _lt_ui
     _lt_ui.trang_khach(str(st.query_params.get("trong")))
     st.stop()
+if st.query_params.get("dy"):                       # v5.12: khách tự chọn đồng ý dữ liệu, không cần tài khoản
+    from views import dong_y_ui as _dy_ui
+    _dy_ui.trang_link(str(st.query_params.get("dy")))
+    st.stop()
 if st.query_params.get("letan"):                    # v5.11: lịch chỉ xem cho lễ tân
     _ld_ui.trang_le_tan(str(st.query_params.get("letan")))
     st.stop()
@@ -133,7 +137,8 @@ if user["role"] == "coach":
                          st.Page(V.thong_ke_buoi, title="Thống kê buổi tập", icon="📊", url_path="thong_ke_buoi"),
                          st.Page("views/f1_ui.py", title="Tư vấn F1 · F2", icon="🎯", url_path="f1"),
                          st.Page(V.thau_hieu, title="Thấu hiểu khách 🔒", icon="🧠", url_path="thau_hieu"),
-                         st.Page(V.khach_thay, title="Khách thấy gì", icon="👁", url_path="khach_thay")],
+                         st.Page(V.khach_thay, title="Khách thấy gì", icon="👁", url_path="khach_thay"),
+                         st.Page(V.dong_y, title="Đồng ý dữ liệu", icon="🔒", url_path="dong_y")],
         "🏋️ Tập luyện": [st.Page(V.tap, title="Giáo án khách", icon="🏋️", url_path="tap"),
                         st.Page(V.lo_trinh, title="Lộ trình & mục tiêu 🔒", icon="🗺", url_path="lo_trinh"),
                         st.Page(V.volume, title="Volume & bản đồ cơ", icon="💪", url_path="volume"),
@@ -145,6 +150,7 @@ if user["role"] == "coach":
                          st.Page(V.thuc_pham, title="Bảng thực phẩm", icon="🥗", url_path="thuc_pham")],
         "🛠 Công cụ": [st.Page(V.soan_tin, title="Soạn tin Zalo", icon="✉️", url_path="soan_tin"),
                       st.Page(V.email_bao_cao, title="Email báo cáo", icon="📧", url_path="email"),
+                      st.Page(V.sao_luu, title="Sao lưu dữ liệu", icon="💾", url_path="sao_luu"),
                       st.Page(V.ho_so, title="Hồ sơ HLV & thành quả", icon="🏆", url_path="ho_so"),
                       st.Page(V.nhap_atlas, title="Chép khách từ Atlas", icon="📥", url_path="nhap_atlas")],
     }

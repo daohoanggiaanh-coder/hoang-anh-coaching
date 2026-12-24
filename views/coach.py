@@ -764,28 +764,30 @@ def tien_do():
         else:
             st.info("Chưa có lần đo nào — đợt đầu tiên chọn **Đầu khoá**.")
     with s3:
-        with st.form(f"anh_{ma}", clear_on_submit=True):
-            a, b = st.columns(2)
-            na = a.date_input("Ngày chụp", hom, format="DD/MM/YYYY", max_value=hom)
-            dota = b.selectbox("Đợt", list(td.DOT), format_func=td.DOT.get, index=0 if not ANH else 1, key=f"dota_{ma}")
-            cs = st.columns(3)
-            ups = {g: cs[i].file_uploader(f"Ảnh {ten.lower()}", type=["jpg", "jpeg", "png", "webp"], key=f"up_{g}_{ma}")
-                   for i, (g, ten) in enumerate(td.GOC.items())}
-            st.caption("Chụp cùng chỗ, cùng ánh sáng, cùng trang phục, đứng thẳng cách máy 2–3 m — so trước / sau mới rõ.")
-            if st.form_submit_button("💾 Lưu ảnh", type="primary", use_container_width=True):
-                files = {g: _anh.shrink(f.getvalue(), 1600) for g, f in ups.items() if f is not None}
-                if not files:
-                    st.error("Chọn ít nhất 1 ảnh.")
-                else:
-                    with st.spinner(f"Đang lưu {len(files)} ảnh lên Google Drive…"):
-                        up = db.upload_images(files, f"HAC_{ma}_")
-                    if not up:
-                        st.error("Chưa lưu được ảnh — kiểm tra quyền Google Drive của Apps Script (chạy hàm capQuyenAnh).")
-                    else:
-                        for g, i_ in up.items():
-                            td.luu_anh(ma, na, dota, g, i_, u)
-                        st.toast(f"Đã lưu {len(up)} ảnh")
-                        st.rerun()
+        from views import dong_y_ui
+        if not dong_y_ui.tu_choi_anh(ma):
+          with st.form(f"anh_{ma}", clear_on_submit=True):
+              a, b = st.columns(2)
+              na = a.date_input("Ngày chụp", hom, format="DD/MM/YYYY", max_value=hom)
+              dota = b.selectbox("Đợt", list(td.DOT), format_func=td.DOT.get, index=0 if not ANH else 1, key=f"dota_{ma}")
+              cs = st.columns(3)
+              ups = {g: cs[i].file_uploader(f"Ảnh {ten.lower()}", type=["jpg", "jpeg", "png", "webp"], key=f"up_{g}_{ma}")
+                     for i, (g, ten) in enumerate(td.GOC.items())}
+              st.caption("Chụp cùng chỗ, cùng ánh sáng, cùng trang phục, đứng thẳng cách máy 2–3 m — so trước / sau mới rõ.")
+              if st.form_submit_button("💾 Lưu ảnh", type="primary", use_container_width=True):
+                  files = {g: _anh.shrink(f.getvalue(), 1600) for g, f in ups.items() if f is not None}
+                  if not files:
+                      st.error("Chọn ít nhất 1 ảnh.")
+                  else:
+                      with st.spinner(f"Đang lưu {len(files)} ảnh lên Google Drive…"):
+                          up = db.upload_images(files, f"HAC_{ma}_")
+                      if not up:
+                          st.error("Chưa lưu được ảnh — kiểm tra quyền Google Drive của Apps Script (chạy hàm capQuyenAnh).")
+                      else:
+                          for g, i_ in up.items():
+                              td.luu_anh(ma, na, dota, g, i_, u)
+                          st.toast(f"Đã lưu {len(up)} ảnh")
+                          st.rerun()
         if ANH:
             IMG = db.get_images([v["id"] for v in ANH])
             dot_ngay = sorted({(str(v["ngay"]), v.get("dot", "")) for v in ANH})
@@ -1427,3 +1429,13 @@ def email_bao_cao():
             "5. Quay lại trang này, tải lại — dòng trên cùng chuyển sang màu xanh là xong.\n\n"
             "Mail chỉ gửi về **Gmail chủ Sheet** (code không cho gửi địa chỉ khác). Gmail cá nhân giới hạn ~100 email / ngày.")
         st.code((config.ROOT / "apps_script" / "Code.gs").read_text(encoding="utf-8"), language="javascript", wrap_lines=True)
+
+
+def dong_y():
+    from views import dong_y_ui
+    dong_y_ui.trang()
+
+
+def sao_luu():
+    from views import sao_luu_ui
+    sao_luu_ui.trang()

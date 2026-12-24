@@ -199,7 +199,11 @@ def trang_hlv(nguoi: str):
             a.image(db.get_images([t["anh_truoc"]]).get(t["anh_truoc"]) or b"", width=180)
         if t.get("anh_sau") and fb is None:
             b.image(db.get_images([t["anh_sau"]]).get(t["anh_sau"]) or b"", width=180)
+        from core import dong_y
+        KH = {k["ma"]: k["ho_ten"] for k in store.clients()}
         with st.form(f"tq_f_{chon}"):
+            mk = st.selectbox("Khách trong app (để tự ẩn khi khách rút đồng ý)", ["", *KH], format_func=lambda m: KH.get(m, "— Chưa gắn —"),
+                              index=["", *KH].index(t["ma_kh"]) if t.get("ma_kh") in KH else 0)
             c1, c2 = st.columns(2)
             ten = c1.text_input("Tên hiển thị", t.get("ten") or "", placeholder="VD Chị N. · 38 tuổi (có thể viết tắt)")
             tg = c2.text_input("Thời gian", t.get("thoi_gian") or "", placeholder="VD 12 tuần")
@@ -214,7 +218,10 @@ def trang_hlv(nguoi: str):
             ok = st.form_submit_button("💾 Lưu ca này", type="primary", use_container_width=True)
         if ok:
             t2_ = {**t, "ten": ten.strip(), "thoi_gian": tg.strip(), "mo_ta": mt.strip(), "ket_qua": kq.strip(), "loi": loi.strip(),
-                   "dong_y": dy, "hien": hien, "thu_tu": tt}
+                   "dong_y": dy, "hien": hien, "thu_tu": tt, "ma_kh": mk}
+            if dy and mk and mk in dong_y.da_tu_choi("quang_ba"):
+                st.error(f"{KH[mk]} không đồng ý dùng ảnh để giới thiệu. Khách cần đổi lại lựa chọn trước.")
+                st.stop()
             if fa is not None:
                 t2_["anh_truoc"] = _anh_moi(fa)
             if fb is not None:
@@ -264,7 +271,7 @@ def trang_hlv(nguoi: str):
 
 def nhap_zip(nguoi: str):
     """ZIP gồm manifest.json + ảnh: {"hlv": {"file", "y", "r"}, "transforms": [{"ten", "files": [...], "mo_ta", "thoi_gian",
-    "ket_qua", "loi", "thu_tu"}]}. Mỗi ca lưu = học viên đã đồng ý (HLV chọn đưa lên) + hiện cho khách."""
+    "ket_qua", "loi", "thu_tu"}]}. v5.12: HLV phải xác nhận mọi học viên trong file đã đồng ý đăng ảnh."""
     import json
     import zipfile
     st.caption("Tải file ZIP chuẩn bị sẵn (có manifest.json) — web tự tải ảnh lên Drive và tạo từng ca. Ca trùng tên sẽ được cập nhật.")
@@ -281,7 +288,8 @@ def nhap_zip(nguoi: str):
     st.markdown(f"Tìm thấy **{len(ds)} ca** thành quả" + (" + **ảnh đại diện HLV**" if mf.get("hlv") else "") + ":")
     for t in ds:
         st.markdown(f"- {E(t.get('ten', ''))} · {len(t.get('files') or [])} ảnh")
-    if not st.button("⬆️ Nhập tất cả", type="primary"):
+    xn = not ds or st.checkbox(f"Cả {len(ds)} học viên trong file ĐÃ ĐỒNG Ý đăng ảnh")
+    if not st.button("⬆️ Nhập tất cả", type="primary", disabled=not xn):
         return
     cu = {t.get("ten"): t for t in hinh.transforms(ca_an=True)}
     tien = st.progress(0.0, text="Đang tải ảnh lên…")

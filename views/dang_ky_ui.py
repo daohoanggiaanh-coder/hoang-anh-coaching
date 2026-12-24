@@ -5,7 +5,7 @@ from datetime import date
 
 import streamlit as st
 
-from core import config, dang_ky as dk, db, pwa, ui
+from core import config, dang_ky as dk, db, dong_y, pwa, ui
 from core.ui import E
 
 G, NEN, VIEN, NGA = "#C8A458", "#111111", "#3D331E", "#F5F2EB"
@@ -159,11 +159,16 @@ def phieu(ma: str) -> None:
             ll = st.radio("Liên lạc chủ yếu qua", dk.LIEN_LAC, horizontal=True, index=dk.LIEN_LAC.index(cu["lien_lac"]) if cu.get("lien_lac") in dk.LIEN_LAC else 0)
             them = st.text_area("Điều bạn muốn HLV biết thêm", cu.get("ghi_them", ""), height=80,
                                 placeholder="VD hay đi công tác cuối tháng, tối thứ 4 bận đón con…")
-        dy = st.checkbox("Tôi đồng ý cung cấp thông tin trên để HLV Hoàng Anh thiết kế giáo án. Thông tin được bảo mật, chỉ HLV xem. *",
-                         value=bool(cu))
+        with st.container(border=True):                  # v5.12: 3 mục riêng, không chọn sẵn (kể cả khi sửa lại hồ sơ)
+            _sec(7, "Dữ liệu của bạn", "Chỉ mục đầu là cần thiết để lên giáo án")
+            chon = {}
+            for m, (t_, nd) in dong_y.MUC.items():
+                chon[m] = st.checkbox(f"**{t_}**" + (" *" if m == "suc_khoe" else " (không bắt buộc)"), value=False)
+                st.caption(nd)
+        dy = chon["suc_khoe"]
         gui = st.form_submit_button("Gửi hồ sơ cho HLV  →", type="primary", use_container_width=True)
     if gui:
-        thieu = [t for t, ok in (("Họ và tên", ho_ten.strip()), ("Số điện thoại / Zalo", len(sdt.strip()) >= 9), ("Đồng ý bảo mật", dy)) if not ok]
+        thieu = [t for t, ok in (("Họ và tên", ho_ten.strip()), ("Số điện thoại / Zalo", len(sdt.strip()) >= 9), ("Đồng ý lưu hồ sơ sức khoẻ (mục 7)", dy)) if not ok]
         if thieu:
             st.error("Còn thiếu: " + " · ".join(thieu))
             return
@@ -174,7 +179,8 @@ def phieu(ma: str) -> None:
                 "noi_tap": noi, "bai_thich": bai.strip(), "dau": dau, "dau_mo_ta": dau_mt.strip(), "benh": benh, "thuoc": thuoc.strip(),
                 "dac_biet": db_, "bs_han_che": bs, "so_bua": so_bua, "an_ngoai": an_ng, "che_do": cd, "ruou": ruou, "khong_an": khong_an.strip(),
                 "nuoc": nuoc, "tpbs": tpbs.strip(), "giac_ngu": gn, "stress": stress, "buoc": buoc, "phong_cach": pc, "bo_cuoc": bc,
-                "lien_lac": ll, "ghi_them": them.strip(), "_goi": lk.get("goi", "")}
+                "lien_lac": ll, "ghi_them": them.strip(), "_goi": lk.get("goi", ""),
+                "dong_y": dong_y.goi_phieu(chon)}
         if dk.gui(ma, lk, data):
             S[f"dk_xong_{ma}"] = ho_ten.strip()
             S.pop(f"dk_sua_{ma}", None)

@@ -108,6 +108,8 @@ def tao_khach(v: dict, nguoi: str) -> str | None:
          "ghi_chu": f"Hồ sơ đăng ký online {v.get('gui_luc', '')[:10]} · cân {v.get('can_nang', '')} kg · nơi tập: {v.get('noi_tap', '')}"}
     if not store.save_client(k, nguoi):
         return None
+    from core import dong_y
+    dong_y.tu_phieu(ma, v.get("dong_y"), nguoi)            # v5.12: chuyển 3 mục đồng ý, giữ giờ khách bấm
     pc = PHONG_CACH.get(v.get("phong_cach", ""))
     th.luu(ma, {"rao_can": [x for x in v.get("bo_cuoc", []) if x in th.RAO_CAN],
                 "ks_diem": {pc: 2} if pc else {}, "nhan": th.NHAN[1],

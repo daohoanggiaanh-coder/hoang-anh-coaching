@@ -118,7 +118,9 @@ def avatar_hlv(hs: dict | None = None) -> str:
 def transforms(ca_an: bool = False) -> list[dict]:
     ds = [v for k, v in db.latest("DinhDuong").items() if k.startswith("transform|") and not v.get("xoa")]
     if not ca_an:
-        ds = [v for v in ds if v.get("hien") and v.get("dong_y")]
+        from core import dong_y                          # v5.12: khách rút đồng ý quảng bá → ca gắn với khách tự ẩn
+        rut = dong_y.da_tu_choi("quang_ba")
+        ds = [v for v in ds if v.get("hien") and v.get("dong_y") and v.get("ma_kh") not in rut]
     return sorted(ds, key=lambda v: (int(v.get("thu_tu") or 99), str(v.get("_luc", ""))))
 
 

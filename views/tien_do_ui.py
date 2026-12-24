@@ -79,6 +79,9 @@ def nhap_anh(k: dict, nguoi: str, vai: str = "khach"):
         st.markdown(f"**📸 Đến hạn chụp ảnh 4 tuần** (từ {han:%d/%m}) — chụp hôm nay nhé!")
     else:
         st.markdown(f"**📸 Ảnh tiến độ** — lần chụp tiếp theo: **{han:%d/%m/%Y}** (mỗi 4 tuần)")
+    from views import dong_y_ui
+    if dong_y_ui.tu_choi_anh(ma):
+        return
     with st.form(f"anhk_{ma}_{vai}", clear_on_submit=True):
         a, b = st.columns(2)
         na = a.date_input("Ngày chụp", hom, format="DD/MM/YYYY", max_value=hom, min_value=hom - timedelta(days=30))

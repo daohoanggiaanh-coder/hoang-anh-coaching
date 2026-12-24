@@ -7,8 +7,8 @@ import os
 from functools import lru_cache
 from pathlib import Path
 
-VERSION = "v5.11.1"
-VERSION_DATE = "2026-12-22"
+VERSION = "v5.12"
+VERSION_DATE = "2026-12-24"
 VERSION_LABEL = f"{VERSION} · {VERSION_DATE}"
 BRAND = "HOÀNG ANH COACHING"
 

@@ -152,9 +152,10 @@ def clear(bang: str | None = None):
             _CACHE.clear()
 
 
-def append(bang: str, khoa: str, du_lieu: dict, nguoi: str = "", ma_kh: str = "") -> bool:
+def append(bang: str, khoa: str, du_lieu: dict, nguoi: str = "", ma_kh: str = "", bo_qua_khoa: bool = False) -> bool:
+    """bo_qua_khoa: chỉ dùng cho việc khách hết gói vẫn được làm (v5.12: đồng ý / rút đồng ý dữ liệu)."""
     assert bang in BANG, bang
-    if bang != "TaiKhoan":                               # v5.0: khoá mềm — phiên khách hết gói chỉ xem, máy chủ chặn ghi mới
+    if bang != "TaiKhoan" and not bo_qua_khoa:                               # v5.0: khoá mềm — phiên khách hết gói chỉ xem, máy chủ chặn ghi mới
         try:
             import streamlit as _st
             if _st.session_state.get("_khoa_mem"):

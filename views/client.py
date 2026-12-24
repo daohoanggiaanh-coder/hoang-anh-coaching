@@ -302,6 +302,8 @@ def tai_khoan():
     ho_so_ui.form(k, k["ho_ten"], "khach")
     from views import khao_sat_ui
     khao_sat_ui.cho_khach(k)
+    from views import dong_y_ui
+    dong_y_ui.cho_khach(k, k["ho_ten"])
     from core import thong_bao as tb
     if tb.san_sang():
         st.divider()
